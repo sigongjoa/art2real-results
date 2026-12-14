@@ -1,0 +1,165 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>실험 m2_tr0429_h185_둘러싼보임</title><style>
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap");
+:root{--paper:#f6f4ef;--sheet:#fffdf8;--ink:#1d2129;--muted:#585e68;--rule:#dcd7cc;--soft:#ece8de;--pass:#1f7a3e;--pass-bg:#e3f1e6;--fail:#b3261e;--fail-bg:#f7e2de;--tool:#8a5f00;--tool-bg:#f6ecd4;--line1:#2d5fa8;--line2:#c0661b}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Pretendard Variable",Pretendard,"Malgun Gothic",system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all}
+::selection{background:#1d2129;color:#fffdf8}
+a{color:var(--line1);text-underline-offset:3px}a:focus-visible{outline:2px solid var(--line1);outline-offset:2px;border-radius:2px}
+main{max-width:1040px;margin:0 auto;padding:56px 32px 96px}
+header{padding-bottom:28px;border-bottom:1px solid var(--rule);margin-bottom:8px}
+h1{font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.15;letter-spacing:-.025em;margin:0 0 10px;font-weight:800;text-wrap:balance}
+.lead{font-size:1.15rem;color:var(--muted);margin:0 0 22px;max-width:62ch;text-wrap:pretty}
+.판정{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:1.05rem;padding:7px 14px 7px 11px;border-radius:999px}
+.판정 svg{width:18px;height:18px}.통과{color:var(--pass);background:var(--pass-bg)}.실패{color:var(--fail);background:var(--fail-bg)}.탐색{color:var(--tool);background:var(--tool-bg)}
+dl.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 28px;margin:26px 0 0}
+dl.meta div{min-width:0}dl.meta dt{font-size:.82rem;color:var(--muted)}dl.meta dd{margin:2px 0 0;font-weight:600;overflow-wrap:anywhere}
+h2{font-size:1.35rem;letter-spacing:-.015em;margin:56px 0 14px;font-weight:750}
+h3{font-size:1.02rem;margin:30px 0 8px;font-weight:700}
+p,li{max-width:72ch}
+.표{overflow-x:auto;margin:6px 0 4px;border:1px solid var(--rule);border-radius:10px;background:var(--sheet)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{padding:9px 14px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--soft)}
+th:first-child,td:first-child{text-align:left}tr:last-child td{border-bottom:0}
+thead th{font-size:.8rem;font-weight:600;color:var(--muted);background:var(--paper);border-bottom:1px solid var(--rule)}
+td.결과{text-align:center}td.결과 span{display:inline-flex;width:24px;height:24px;border-radius:50%;align-items:center;justify-content:center}td.결과 svg{width:15px;height:15px}
+td.결과 .o{color:var(--pass);background:var(--pass-bg)}td.결과 .x{color:var(--fail);background:var(--fail-bg)}
+.차{color:var(--muted);font-size:.88rem}
+.주석{font-size:.88rem;color:var(--muted);margin:8px 2px 0}.주석 code{overflow-wrap:anywhere}
+.줄글{display:flex;flex-wrap:wrap;gap:6px 26px;margin:4px 0}.줄글 b{font-weight:700}.줄글 span{color:var(--muted)}
+figure{margin:18px 0 0}figure img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:10px;background:#fff}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:8px}
+.곡선{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:14px 12px 6px}
+.곡선 svg{display:block;width:100%;height:auto}.곡선 text{font:15px "Pretendard Variable",Pretendard,sans-serif;fill:var(--muted)}
+.사람{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:6px 22px}
+.사람 ul{padding-left:1.1em}.사람 li{margin:8px 0}.비어{color:var(--muted);font-style:italic;padding:12px 0}
+code,pre{font-family:"JetBrains Mono",D2Coding,Consolas,monospace;font-size:.86rem}
+pre{background:#1d2129;color:#f3efe6;padding:16px 18px;border-radius:10px;overflow-x:auto;line-height:1.55}
+td.열{background:color-mix(in oklab,var(--line1) calc(var(--v)*1%),var(--sheet))}td.열.진{color:#fff}
+main{max-width:1240px;display:grid;grid-template-columns:300px minmax(0,1fr);column-gap:48px;align-items:start}
+main>*{grid-column:2}header{grid-column:1;grid-row:1/200;position:sticky;top:28px;border:1px solid var(--rule);border-radius:14px;background:var(--sheet);padding:24px 22px;margin:0}
+header h1{font-size:1.32rem;line-height:1.4;letter-spacing:-.01em;font-weight:750;margin-bottom:16px}header .lead{font-size:1rem}dl.meta{grid-template-columns:1fr 1fr;gap:12px 16px}main>h2:first-of-type{margin-top:0}
+@media (max-width:900px){main{display:block}header{position:static;margin-bottom:8px}main>h2:first-of-type{margin-top:44px}}
+nav.뒤{margin:0 0 14px}nav.뒤 a{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:.9rem;color:var(--muted);text-decoration:none}nav.뒤 a:hover{color:var(--ink)}nav.뒤 svg{width:16px;height:16px}
+td.왼{text-align:left;white-space:normal}tr.깊2 td:first-child{padding-left:30px;color:var(--muted)}.흐름{max-width:72ch}ul.목표 li{max-width:72ch;margin:6px 0}ul.고리{list-style:none;padding:0;margin:0;display:grid;gap:8px}ul.고리 li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:baseline;padding:10px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--sheet)}ul.고리 li span{font-weight:700}ul.고리 a{overflow-wrap:anywhere}ul.고리 em{color:var(--muted);font-style:normal}
+article.분석{max-width:70ch;font-size:1.02rem;line-height:1.8}article.분석 h3{font-size:1.12rem;margin:28px 0 8px}article.분석 p{margin:0 0 14px}article.분석 ul,article.분석 ol{margin:0 0 14px;padding-left:1.3em}article.분석 li{margin:4px 0}article.분석 img{max-width:100%;height:auto;border:1px solid var(--rule);border-radius:10px;margin:8px 0 4px}article.분석 em{color:var(--muted)}article.분석 figure{margin:8px 0 18px}article.분석 figcaption{font-size:.95rem;color:var(--ink);font-weight:600;margin-top:6px;padding-left:10px;border-left:3px solid var(--rule)}article.분석 table{border-collapse:collapse;margin:0 0 14px}article.분석 td,article.분석 th{border-bottom:1px solid var(--rule);padding:6px 12px;text-align:left}
+.명제{margin:0 0 12px;color:var(--muted);font-size:.95rem;max-width:72ch}.명제 span{font-weight:700;color:var(--ink);margin-right:6px}.쇼츠틀{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start}.쇼츠{width:260px;max-width:100%;border-radius:12px;border:1px solid var(--rule);background:#000}.쇼츠글 td{white-space:normal}@media (max-width:640px){.쇼츠틀{grid-template-columns:1fr}}.구조틀{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:12px;overflow-x:auto}.구조도{display:block;width:100%;min-width:720px;height:auto}.구조틀{background:#fbfaf6}.구조도 text{font-family:inherit;fill:var(--ink)}.구조도 .제{font-size:15px;font-weight:700}.구조도 .작{font-size:12px;fill:var(--muted)}.구조도 .작진{font-size:13px;font-weight:600}.구조도 .묶{font-size:13px;font-weight:600;fill:var(--muted)}
+@media (max-width:640px){main{padding:32px 16px 64px}th,td{padding:8px 10px}h2{margin-top:44px}}
+.실험번호{color:var(--muted);margin:0 0 6px;font-weight:600}.목표줄{margin:0 0 10px;padding:8px 12px;border-radius:8px;background:#eef1f6;font-size:14px;line-height:1.5}.목표줄.경고{background:#fff4e5;border-left:4px solid #ec8a12}.판정{display:block;border-radius:10px;padding:10px 14px;font-weight:600;line-height:1.55;max-width:none}details{margin-top:18px}summary{cursor:pointer;font-weight:700}ul.결정 li{margin:8px 0}td.결과{font-weight:700;white-space:nowrap}td.지지{color:#1f7a3e}td.기각{color:#b42318}td.일부{color:#b25e09}td.약함{color:#b25e09}td.보류{color:#3d5a80}td.미검증{color:var(--muted)}img{max-width:100%;height:auto;border:1px solid var(--rule);border-radius:8px;background:#fff}</style></head><body><main><header><p class="실험번호">실험 m2_tr0429_h185_둘러싼보임</p><p class="목표줄 경고">목표 G1.2 view 모음 → 파츠별 CAD code(CadQuery · 그 전 「3 면도 → 파츠별 CAD」 · 지금 M2 는 위 · 앞 · 옆 고정 세 장만 받음 → 아무 각도 N 장으로 바꿀 것 · 11-20) · G1 첫 제품 — 피규어 · 메카 사진 여러 장 + 치수 → 숨은선 3 면도 + 파츠별 CAD · G0 임의의 이미지 → CAD 코드 · 빌린 가정 1: 정답3D · 갚는 계획: 지지면 _바닥보임 을 둘러싼 구멍에서 P1 대리로 계속 씀 · 터진 구멍 어긋남이 크면 식에 「벽 터짐 → 보임」 갈래를 넣고 tr0409 · tr0427 숫자를 다시 셈 · 기각이면 tr0428 범위 나눔이 그 시험지 우연이었음 — 식 정의부터 다시 · 목표 시험지 값: 안 잼 (!)</p><h1>벽이 둘러싼 구멍에서 바닥 보임 식(tr0405 _바닥보임)은 처음 보는 표본의 128² 렌더 바닥 화소와 맞는가?</h1><p class="판정 탐색">판정 · 지지 — 둘러싼 구멍 식 대 렌더 128² κ 0.9559 [0.9102, 0.9910](≥ 0.80 · 아래 끝 ≥ 0.70) · κ1024 0.9911 · 처음 보는 시험지(학습 쪽 앞 2,000 · 구멍 312 · 둘러싼 232) · 결과 전에 얼린 꼬리표 · 법선 조건 · 반대 가름(결과 전 문턱) — ① 터짐 몫 0.2564 ≥ 0.20 → 「식을 라벨로 그대로 씀」 결론은 막음(식은 둘러싼 구멍 74 % 에서만 믿음) · ② 조건 없는 tr0428 정의 전체 κ128 0.8090 · ③ 식 안 보임 중 렌더1024 보임 둘러싼 0/96 · 터진 12/41(0.293) · 터진 구멍 κ128 0.6515 · κ1024 0.6520 · 조건 쓴 전체 κ128 0.8761 · 식 보임 → 렌더128 안 [둘러싼 · 터진] 화소 [4, 1] · 1024 에서도 안 [1, 2] · 검토(맥락 없음 · 검토.md) — 코드는 결과 전 카드대로 · 판정 바꿀 버그 없음 · 시험지 tr0428 과 겹침 0 · 법선 조건 없이도 둘러싼 κ 0.965 → 지지는 결과 전에 얼린 둘러쌈 나눔에서 옴(반대 「범위 줄임」 예측 중 ① 터짐 몫만 맞음 · ② 전체 0.809 · ③ 전체 0.088 은 빗나감) · 터진 쪽 식x렌o 11 은 모두 벽 점 29 ~ 54 % 가 상자 밖 · h·tanθ/지름 1.12 ~ 11 → 옆 틈 진짜 바닥 해석 섬 · 지지 범위 = 둘러싼 구멍에서 P1 구현 · 렌더 일치뿐 — 터진 구멍 · 포켓 · 슬롯 · 홈 · 망 출력 · 끝에서 끝 이득에는 안 씀 · 자기시험 실행 기록이 폴더에 없었음 → 데이터 세션이 14:04 다시 돌려 자기시험.log(넷 + 시점 3/3 통과 · 숫자 안 바뀜)</p><p class="목표줄">판정범위 · 합성 대리 — 학습 쪽 앞 2,000 표본(씨 8,100,000 ~ · tr0428 검증 293 과 안 겹침)의 구멍 깊이 항목 · 정답 메시 · 데이터 세트와 같은 정규 · 시점</p><p class="목표줄 경고">얼린 자료 학습_Y쓴.json 를 연 곳 22 · m2_tr0394_h150_둘째단 · m2_tr0396_h152_둘째단긴학습 · m2_tr0397_h153_학습자리오차 · m2_tr0398_h154_새시점 · m2_tr0399_h155_입력천장 · m2_tr0400_h156_기준점다듬기 · m2_tr0401_h157_렌더틀자리 · m2_tr0402_h158_렌더틀둘째단 · m2_tr0403_h159_숫자다듬기 · m2_tr0404_h160_씨둘 · m2_tr0406_h162_숫자자감사 · m2_tr0409_h165_깊이바닥 · m2_tr0410_h166_여러시점 · m2_tr0411_h167_긴학습240 · m2_tr0412_h168_여덟시점 · m2_tr0413_h169_증강대조 · m2_tr0414_h170_숫자조각 · m2_tr0415_h171_절대깊이 · m2_tr0416_h172_깊이천장 · m2_tr0422_h178_보이는것만 · m2_tr0423_h179_실물닮은합성 · m2_tr0424_h180_섞어배우기</p><p class="목표줄 경고">얼린 자료 학습_각.npy 를 연 곳 24 · m2_tr0378_h134_view입력 · m2_tr0379_h135_깊이view · m2_tr0380_h136_시점합치기 · m2_tr0385_h141_긴학습 · m2_tr0394_h150_둘째단 · m2_tr0396_h152_둘째단긴학습 · m2_tr0397_h153_학습자리오차 · m2_tr0398_h154_새시점 · m2_tr0400_h156_기준점다듬기 · m2_tr0401_h157_렌더틀자리 · m2_tr0402_h158_렌더틀둘째단 · m2_tr0403_h159_숫자다듬기 · m2_tr0404_h160_씨둘 · m2_tr0409_h165_깊이바닥 · m2_tr0410_h166_여러시점 · m2_tr0411_h167_긴학습240 · m2_tr0412_h168_여덟시점 · m2_tr0413_h169_증강대조 · m2_tr0414_h170_숫자조각 · m2_tr0415_h171_절대깊이 · m2_tr0416_h172_깊이천장 · m2_tr0422_h178_보이는것만 · m2_tr0423_h179_실물닮은합성 · m2_tr0424_h180_섞어배우기</p><p class="목표줄">얼린 자료 보임일치.py 를 연 곳 0 · </p><dl class="meta"><div><dt>종류</dt><dd>진단</dd></div><div><dt>쓰임새</dt><dd>tr0428 검토 「다음 가장 싼 것」 — 둘러싼 구멍 κ128 0.953 은 결과 뒤 범위 나눔이라 판정 못 씀 · 꼬리표와 렌더 정의를 결과 전에 얼려 다른 시험지로 다시 잼 · 사용자 「ㄱㄱ」(12-14)</dd></div><div><dt>코드</dt><dd></dd></div></dl><div class="표"><table class="가설"><thead><tr><th>가설</th><th>주장</th><th>결과</th><th>근거</th></tr></thead><tbody><tr><td>m2-H185</td><td>벽이 둘러싼 구멍에서 바닥 보임 식은 처음 보는 표본의 128² 렌더 바닥 화소와 κ 0.80 이상으로 맞는다</td><td class="결과 지지">지지</td><td>잼.json(데이터 세션 · 관문 도장 카드커밋 0ad33b85 · 완료_데이터.json 종료 0 · 179 초) — 구멍 항목 312 · 표본 291 · 둘러싼 232(몫 0.7436) · 둘러싼 κ1024 0.9911 · 일치128 0.9784 · 우연 0.5043 · 2×2 둘러싼128 131 · 5 · 0 · 96 · 배관 통과</td></tr></tbody></table></div></header><h2>분석</h2>
+<h3>한 줄로</h3>
+<p><strong>물음</strong>: 벽이 둘러싼 구멍에서 바닥 보임 식(tr0405 <code>_바닥보임</code>)은 처음 보는 표본의 128² 렌더 바닥 화소와 맞는가?</p>
+<p><strong>답</strong>: 맞다. <strong>지지</strong>다. 둘러싼 구멍에서 식 대 렌더 128² 일치(코헨 κ)가 0.9559 [0.9102, 0.9910] 로 지지선 0.80 을 넘었다. 1024² 에서는 0.9911 이다. 다만 시험지 구멍의 26 % 는 벽이 터진 구멍이고, 거기서는 κ128 0.6515 에 그친다. 그래서 「식을 라벨로 그대로 쓴다」 는 결론은 내지 않는다.</p>
+<h3>왜 이 실험을 했나</h3>
+<p>tr0428 에서 식 대 렌더 κ 는 보류 구간이었다. 검토가 구멍을 나눠 보니 어긋남 38 이 전부 벽이 상자 밖으로 터진 구멍이었고, 둘러싼 구멍만 보면 κ128 0.953 이었다. 하지만 이 나눔은 결과를 본 뒤에 한 것이라 판정에 쓸 수 없었다. 그래서 같은 나눔을 결과 전에 카드에 얼리고, 겹치지 않는 새 시험지에서 다시 쟀다. 우리 목표는 view 모음에서 파츠별 CAD code 를 뽑는 것이고, 이 식은 어떤 구멍 깊이를 「보인다」 고 볼지 정하는 데 쓰인다.</p>
+<h3>바꾼 것 하나</h3>
+<p>「둘러싼 구멍」 꼬리표를 결과 전에 얼렸다. 구멍 벽 둘레의 표본점 72 개와 바닥 아래 점이 모두 몸통 상자 안이면 둘러싼 구멍이다. 렌더 바닥 화소에는 법선 조건(바닥을 앞에서 본 view 만)을 더했다. 시험지는 학습 쪽 앞 2,000 표본(구멍 312 · 표본 291)으로 바꿨고, tr0428 시험지와 겹치는 것은 없다. 식 · 광선 추적 · κ · 붓스트랩은 tr0428 과 같다. 망과 학습은 쓰지 않았다.</p>
+<h3>결과</h3>
+<p><img alt="둘러싼 구멍의 2×2 에서 「식 안 보임 → 렌더 보임」 칸이 0 이다 — 왼쪽 위 표와 오른쪽 첫 막대를 보라" src="결과_pc.png" /></p>
+<div class="표"><table>
+<thead>
+<tr>
+<th></th>
+<th>이 실험</th>
+<th>대조(우연 일치)</th>
+<th>목표</th>
+<th>넘었나</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>둘러싼 구멍 κ128(232 개)</td>
+<td>0.9559 [0.9102, 0.9910]</td>
+<td>일치 0.5043</td>
+<td>κ ≥ 0.80 · 아래 끝 ≥ 0.70</td>
+<td>넘음(지지)</td>
+</tr>
+<tr>
+<td>둘러싼 구멍 κ1024</td>
+<td>0.9911</td>
+<td></td>
+<td>0.95(정리 검사 · 판정 아님)</td>
+<td>넘음</td>
+</tr>
+<tr>
+<td>터진 구멍 κ128</td>
+<td>0.6515</td>
+<td></td>
+<td>판정 아님</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>코헨 κ 는 두 라벨이 맞은 몫에서 우연히 맞을 몫을 뺀 값이다(1 = 완전 일치 · 0 = 우연 수준). 둘러싼 128² 2×2 는 둘 다 보임 131 · 식만 보임 5 · 렌더만 보임 0 · 둘 다 안 보임 96 이다.</p>
+<h3>왜 이렇게 나왔나</h3>
+<p><strong>확인한 것</strong></p>
+<ul>
+<li>둘러싼 구멍에서 「식 안 보임 → 렌더 보임」 은 0/96 이다. 식이 안 보인다고 한 구멍을 렌더가 본 적이 없다.</li>
+<li>「식 보임 → 렌더 안 보임」 5 개 가운데 4 개는 화소 탓이다. 1024² 에서는 보인다. 나머지 1 개는 1024² 에서도 안 보인다.</li>
+<li>법선 조건이 점수를 올린 것은 아니다. 조건 없이 재도 둘러싼 κ 는 0.965 다(검토). 높은 κ 는 결과 전에 얼린 둘러쌈 나눔에서 나왔다.</li>
+<li>반대 가설(「범위를 줄였을 뿐」)의 결과 전 예측 셋 가운데 ① 터짐 몫 ≥ 0.20 만 맞았다(0.2564). ② 조건 없는 tr0428 정의 전체 κ128 은 0.809 였고 ③ 식 안 보임 중 렌더1024 보임은 둘러싼 0/96 · 터진 12/41 이었다.</li>
+<li>터진 쪽 「식 안 보임 → 렌더 보임」 11 개는 모두 벽 점의 29 ~ 54 % 가 상자 밖이고, h·tanθ/지름 이 1.12 ~ 11 이다. 입구로는 바닥에 닿을 수 없는 각도다(검토).</li>
+</ul>
+<p><strong>짐작 (아직 확인 안 함)</strong></p>
+<ul>
+<li>터진 구멍에서 렌더가 본 바닥은 벽이 없는 옆 틈으로 들어온 광선 같다. 광선이 입구 원판을 지났는지는 직접 세지 않았다.</li>
+<li>1024² 에서도 안 보인 둘러싼 1 개는 틈이 1024 화소보다도 좁아서인 것 같다.</li>
+</ul>
+<h3>한계</h3>
+<ul>
+<li>시험지 하나 · 씨 하나 · 정답 메시 · 합성 생성기 분포다. 망 출력과 실물은 재지 않았다.</li>
+<li>둘러쌈 꼬리표는 표본점 근사라 경계 근처 구멍은 틀릴 수 있다.</li>
+<li>평평한 바닥의 원통 구멍만 쟀다. 포켓 · 슬롯 · 홈 · 카운터보어 갈래는 빠졌다.</li>
+<li>이 지지는 정리 P1 이 우리 식과 렌더에 바르게 구현됐다는 확인이다. 새 기하 지식이 아니고, 끝에서 끝 이득에도 쓰지 않는다.</li>
+<li>검토 때는 자기시험 기록이 폴더에 없었다. 지금은 자기시험.log 에 있다.</li>
+</ul>
+<h3>배운 것과 다음</h3>
+<p><strong>바닥 보임 식은 벽이 둘러싼 구멍(시험지 74 %)에서는 렌더와 맞고, 벽이 터진 구멍(26 %)에서는 옆 틈으로 보이는 바닥을 모른다.</strong></p>
+<ol>
+<li>둘러싼 구멍에서는 <code>_바닥보임</code> 을 그대로 쓴다.</li>
+<li>식에 「벽 터짐 → 렌더 판정」 갈래를 넣고, tr0409 · tr0427 의 안 보임 집합을 다시 센다.</li>
+</ol>
+<h2>검토</h2>
+<h1>tr0429 m2-H185 검토 (맥락 없는 검토 · 12-14)</h1>
+<p>읽은 것: 카드.yaml(지금 판 · 결과 전 0ad33b85 판과 diff) · 반대가설.yaml · 이론검사.yaml · 둘러싼보임.py · tr0428 보임일치.py · tr0405 기하숫자.py <code>_바닥보임</code> · 둘째단.py(<code>디하나</code> · <code>짓기</code> · <code>몸다시</code>) · 잼.json · 낱.json · 전부.log · 결과_pc.png · 어긋남_crop.png.
+내가 따로 돌린 것: 낱.json 을 다시 세는 스크립트 둘(파일 안 고침 · 스크래치). open3d 가 이 셸 파이썬에 없어 <strong>렌더를 다시 돌리는 검사(디 규칙 대조 · 입구 지남 화소 · 자기시험)는 못 했다.</strong></p>
+<h2>1. 채점 코드 = 결과 전 카드인가</h2>
+<ul>
+<li>[잼] 카드 diff: 0ad33b85 뒤 바뀐 줄은 <code>결과대조</code> · <code>결과: 지지</code> · <code>잼</code> · <code>구간</code> · <code>근거</code> · <code>판정</code> · <code>세줄</code> 뿐. 설정 · 판정 식 · 반대 문턱은 결과 전 그대로다. 잼.json 관문 도장 카드커밋 = 0ad33b85.</li>
+<li>[잼] 둘러쌈 꼬리표: 벽 점 = 자리 − t·h·n + 1.08 r(cos φ u + sin φ w), t ∈ {0.2, 0.5, 0.8}, φ 24 각 = 72 점 · 바닥 아래 점 = 축 깊이 1.05 h 에 반지름 0 하나 + 0.5 r × 8 각. 상자 합집합(축 정렬 · <code>몸다시</code> 도 축 정렬 상자만 합침) 안 검사. 카드 문장 그대로.</li>
+<li>[잼] 렌더 조건: tr0428 정의(반지름 ≤ r · |축 깊이 + h| ≤ max(0.02 h, 1e-4)) 에 <code>primitive_normals · n &gt; 0.9</code> 그리고 그 view <code>c = −n·d &gt; 0</code> 이 아니면 0. c 는 식과 같은 <code>J.카메라(a, e)[0]</code> 로 셈. 디보 view 만 더함(식과 같음). 카드 문장 그대로. 정규가 평행이동 + 균일 배율이라 법선 비교는 정규 좌표에서 해도 같다.</li>
+<li>[잼] 판정 산수: κ128둘러싼 0.9559 ≥ 0.80 · 붓스트랩(표본 묶음 · 1000 · rng 0) 아래 끝 0.9102 ≥ 0.70 → <strong>지지 맞음</strong>. 우연 일치는 순열 rng 0 · 2,000 번.</li>
+<li>[잼] 판정을 뒤집을 버그는 못 찾았다. 꼬리표 근사가 다른 디테일(이웃 구멍 · 홈)이 벽을 판 경우를 못 보는 틈은 있으나, 둘러싼 어긋남 5 개는 모두 비 0.96 ~ 0.99(아래 4)라 이 틈 탓이 아니다.</li>
+<li>[잼] 법선 조건은 둘러싼 κ 를 올리지 않았다: 같은 둘러싼 232 를 <strong>조건 없는 tr0428 정의</strong>로 재면 κ128 0.9647(조건 쓴 0.9559 보다 오히려 높음 · 1 항목 b1265 가 법선 조건으로 0 이 됨). 법선 조건이 바꾼 것은 터진 쪽뿐(옛 &gt; 0 · 새 = 0 이 터진 11 · 둘러싼 1, 터진 κ128 0.382 → 0.652).</li>
+<li>[짐작] 자기시험 넷이 돌았다는 기록이 폴더에 없다(전부.log 는 <code>전부</code> 만). 배관검사는 잼.json 에 통과로 있다. 판정을 바꿀 일은 아니지만 「돌리기」 칸 순서(배관 → 자기시험)의 증거가 빠졌다.</li>
+<li>[짐작] <code>_식</code> 은 tr0428 에서 <code>_바닥보임</code> 과 40/40 같다고 단언된 복제다 — 구멍(폭 = 지름) · <code>깊이</code> 키에선 코드를 줄 단위로 읽어도 같다 [잼]. 이번 실험에서 다시 단언하진 않았다.</li>
+</ul>
+<h2>2. 시험지가 tr0428 과 안 겹치나 · 디보 같은 규칙인가</h2>
+<ul>
+<li>[잼] 씨: 학습 앞 2,000 = 8,100,000 ~ 8,101,999 · 검증 = 9,100,000 ~ 9,101,999 · 겹침 0. 상자들 + 디테일 JSON 이 같은 형상도 0.</li>
+<li>[잼] 학습_각 = W8.시점들(씨) 는 자기시험 함수에 단언이 있다(돈 기록은 없음 · 위).</li>
+<li>[짐작] 디보: 이번엔 <code>D2.디하나(y)</code> 로 새로 셈(선 화소 ≥ 10 · 보문 = 10). 검증_디.npy 도 <code>라벨만들기 → _렌일 → 디하나</code> 로 만든 것으로 코드상 보이나, 그 npy 가 지금 코드판으로 만든 것인지는 open3d 가 없어 몇 표본 대조를 못 했다. 간접 근거: 구멍 항목 수 312/2,000 대 tr0428 293/2,000 · 둘러싼 몫 0.744 대 0.730(214/293) · 식 보임 몫 비슷 — 같은 규칙이면 나올 숫자다.</li>
+</ul>
+<h2>3. 「범위를 줄였을 뿐」 반대에 이 결과가 답하는 것</h2>
+<ul>
+<li>[잼] 반대의 세 예측: ① 터짐 몫 ≥ 0.20 → <strong>맞음</strong>(0.256) ② 조건 없는 전체 κ128 ≤ 0.78 → <strong>틀림</strong>(0.809) ③ 식 안 보임 중 렌더1024 보임 ≥ 0.20 → 전체로는 <strong>틀림</strong>(12/137 = 0.088) · 터진 쪽만 0.293. 결과 전 문턱으로는 반대 기각 조건(터짐 &lt; 0.10)도 안 맞아 반대는 「보류」, 「식 그대로 라벨」 결론은 막힘 — 카드 판정이 이 규칙대로 적었다.</li>
+<li>[잼] 「법선 조건이 tr0428 어긋남을 걸러 냈다」 쪽 주장은 둘러싼 범위에선 서지 않는다: 조건 없이 재도 둘러싼 κ 0.965. 즉 둘러싼 κ 는 조건이 아니라 꼬리표(전제 안 / 밖 나눔)에서 나온다. 꼬리표는 결과 전에 얼렸고 새 표본에서 tr0428 결과 뒤 나눔(0.953)이 다시 섰다 — 「그 시험지 우연」 은 아니다.</li>
+<li>읽어도 되는 범위 [잼에 기댄 짐작]: 벽이 상자 합집합 안에서 온전한 평평 바닥 구멍 · 합성 생성기 분포 · 정답 메시 · 디보 view(무작위 4 장) · 128² 에서 「식 = 렌더 보임」 이 κ ≈ 0.96 로 맞는다. 이것은 정리 P1(원통 · 불투명 벽 · 정사영에서 보임 ⟺ h·tanθ &lt; 2r)의 <strong>구현 · 렌더 배관이 맞다는 확인</strong>이지 새 기하 지식은 아니다 — 전제 안에선 정리가 이미 답을 준다.</li>
+<li>읽으면 안 되는 범위 [짐작]: (가) 터진 구멍 26 %(κ 0.65 · 식이 옆 틈을 모름) (나) <code>_바닥보임</code> 의 다른 갈래 — 포켓 · 슬롯 · 홈(폭 = 짧은 변) · 카운터보어 <code>머리깊이</code> — 는 이번에 안 쟀다 (다) 망 출력 · 실물 형상(꼬리표가 정답 라벨에 기댐) (라) 「식 라벨로 학습하면 이득」 같은 끝에서 끝 주장.</li>
+</ul>
+<h2>4. 어긋남 까닭 나눔 · 터진 구멍 해석</h2>
+<ul>
+<li>[잼] 둘러싼 5(식 o · 렌128 x): 식이 본 view 중 가장 작은 h·tanθ/지름 = 0.958 · 0.963 · 0.969 · 0.982 · 0.993 — 모두 보임 경계 띠. 4 개는 1024 에서 보임(8 ~ 29 화소), b783(비 0.993)만 1024 에서도 0. 「1 화소보다 좁은 틈」 나눔이 숫자로 선다. 둘러싼 식 보임 중 비 &gt; 0.9 인 12 개 가운데 5 개가 128 에서 놓쳤다 — 띠 효과와 맞다. b783 이 1024 에서도 안 보이는 까닭(틈이 1024 화소보다도 좁음)은 [짐작] — 열린 폭 ≈ 0.007 × 지름 0.069 ≈ 5e-4 로 작긴 하다.</li>
+<li>[잼] 터진 식 x · 렌 o 11(1024 는 12): 꼬리표 벽 점 중 상자 밖 몫이 모두 0.29 ~ 0.54(바닥 아래 점은 전부 상자 안), 식이 본 view 의 가장 작은 비가 1.12 ~ 11.15. 비 ≥ 1 이면 온전한 원통 입구로는 바닥에 닿는 광선이 없으므로(P1) 렌더가 본 바닥은 벽이 없는 쪽으로 들어온 광선이다 — 비 2.6 ~ 11 인 5 개는 입구로는 불가능에 가깝다. 어긋남_crop 의 b109 그림도 빨간 바닥 화소가 입구 원 오른쪽 밖에 붙어 있다. 「옆 틈 진짜 바닥」 해석은 <strong>숫자 · 그림으로 선다</strong> [잼 · 다만 광선이 입구 원판을 안 지났는지는 이번 낱.json 에 없어 직접 세진 못함 — tr0428 <code>입구바닥</code> 칸을 법선 조건과 같이 세면 바로 잼이 된다].</li>
+<li>[잼] 터진 식 o · 렌 x 3(1024 는 2): b1460 은 화소(비 0.985 · 1024 보임), b1096(비 0.978) · b1427(비 0.831) 은 1024 에서도 0. [짐작] 구멍이 상자 밖으로 걸쳐 바닥 원판 일부가 없거나 · 남은 바닥이 법선 · 0.02 h 띠 조건에서 빠졌을 것. 카드가 이 둘을 「터진 1024 에서도 안 2」 로만 적고 까닭은 안 적었다 — 판정 밖이라 문제는 아님.</li>
+<li>[잼] 덤: 터진 식 x · 렌 x 41 중 18 은 디보 view 가 전부 뒤 view(c ≤ 0)라 식 비가 없다 — 벽이 터져 옆에서만 선이 보이는 구멍이 많다는 뜻. 터진 갈래를 넣을 때 이 18 도 같은 갈래에 든다.</li>
+</ul>
+<h2>5. 다음으로 가장 싼 것 하나</h2>
+<p>이번 <code>둘러싼보임.표본</code>(꼬리표 + 법선 · 앞 view 조건 + <code>입구바닥</code> 칸 하나 덧붙임)을 <strong>tr0428 검증 쪽 293 항목에 그대로 다시 돌려</strong> — 디는 검증_디.npy 와 <code>디하나</code> 를 같이 써서 디 규칙 대조도 겸함 — 「둘러싼 → 식 · 터진 → 렌더1024 바닥 화소」 섞은 라벨로 tr0427 안 보임 구멍 112 를 다시 센다. CPU 1 ~ 3 분(이번 2,000 표본 179 초) · 망 없음. 갚는계획 「터진 갈래 → tr0427 · tr0409 다시 셈」 의 첫 칸이고, 4 절의 입구 지남 잼과 2 절의 디 규칙 짐작을 같은 판에서 닫는다.</p>
+<h2>다섯 줄 요약</h2>
+<ol>
+<li>[잼] 채점은 결과 전 카드(0ad33b85)대로 — 꼬리표 72 + 9 점 · 법선 &gt; 0.9 · c &gt; 0 · 붓스트랩 · 순열 모두 문장 그대로, 지지(κ 0.956 [0.910, 0.991])를 바꿀 버그 없음 · 자기시험 돈 기록만 없음.</li>
+<li>[잼] 시험지 씨 8.10M 대 검증 9.10M 겹침 0 · 형상 중복 0 · [짐작] 디보는 같은 <code>디하나</code> 코드지만 npy 대조는 open3d 없어 못 함(구멍 수 · 둘러싼 몫이 tr0428 과 비슷한 건 잼).</li>
+<li>[잼] 법선 조건 없이 재도 둘러싼 κ 0.965 → 둘러싼 κ 는 조건이 아니라 결과 전에 얼린 전제 안/밖 나눔에서 나옴 · 반대 예측은 ①만 맞고 ② 0.809 · ③ 0.088 은 틀림 — 다만 이 지지는 P1 구현 확인일 뿐, 터진 26 % · 포켓/슬롯/홈 갈래 · 망 출력 · 끝에서 끝 이득엔 못 씀.</li>
+<li>[잼] 둘러싼 어긋남 5 는 모두 비 0.96 ~ 0.99 경계 띠 · 터진 식x렌o 11 은 모두 벽 점 29 ~ 54 % 가 상자 밖이고 비 1.12 ~ 11 이라 입구로는 못 닿는 바닥 → 옆 틈 해석이 선다(입구 지남 화소는 직접 안 셈) · 터진 식o렌x 2 는 까닭 [짐작].</li>
+<li>다음 가장 싼 것: 같은 표본 함수(+ 입구 지남 칸)를 tr0428 검증 293 에 다시 돌려 「둘러싼 = 식 · 터진 = 렌더」 섞은 라벨로 tr0427 안 보임 112 를 다시 셈 — CPU 몇 분, 디 규칙 대조도 겸함.</li>
+</ol></main></body></html>
