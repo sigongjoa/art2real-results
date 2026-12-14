@@ -1,0 +1,158 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>실험 m2_tr0433_h189_합의장부</title><style>
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap");
+:root{--paper:#f6f4ef;--sheet:#fffdf8;--ink:#1d2129;--muted:#585e68;--rule:#dcd7cc;--soft:#ece8de;--pass:#1f7a3e;--pass-bg:#e3f1e6;--fail:#b3261e;--fail-bg:#f7e2de;--tool:#8a5f00;--tool-bg:#f6ecd4;--line1:#2d5fa8;--line2:#c0661b}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Pretendard Variable",Pretendard,"Malgun Gothic",system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all}
+::selection{background:#1d2129;color:#fffdf8}
+a{color:var(--line1);text-underline-offset:3px}a:focus-visible{outline:2px solid var(--line1);outline-offset:2px;border-radius:2px}
+main{max-width:1040px;margin:0 auto;padding:56px 32px 96px}
+header{padding-bottom:28px;border-bottom:1px solid var(--rule);margin-bottom:8px}
+h1{font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.15;letter-spacing:-.025em;margin:0 0 10px;font-weight:800;text-wrap:balance}
+.lead{font-size:1.15rem;color:var(--muted);margin:0 0 22px;max-width:62ch;text-wrap:pretty}
+.판정{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:1.05rem;padding:7px 14px 7px 11px;border-radius:999px}
+.판정 svg{width:18px;height:18px}.통과{color:var(--pass);background:var(--pass-bg)}.실패{color:var(--fail);background:var(--fail-bg)}.탐색{color:var(--tool);background:var(--tool-bg)}
+dl.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 28px;margin:26px 0 0}
+dl.meta div{min-width:0}dl.meta dt{font-size:.82rem;color:var(--muted)}dl.meta dd{margin:2px 0 0;font-weight:600;overflow-wrap:anywhere}
+h2{font-size:1.35rem;letter-spacing:-.015em;margin:56px 0 14px;font-weight:750}
+h3{font-size:1.02rem;margin:30px 0 8px;font-weight:700}
+p,li{max-width:72ch}
+.표{overflow-x:auto;margin:6px 0 4px;border:1px solid var(--rule);border-radius:10px;background:var(--sheet)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{padding:9px 14px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--soft)}
+th:first-child,td:first-child{text-align:left}tr:last-child td{border-bottom:0}
+thead th{font-size:.8rem;font-weight:600;color:var(--muted);background:var(--paper);border-bottom:1px solid var(--rule)}
+td.결과{text-align:center}td.결과 span{display:inline-flex;width:24px;height:24px;border-radius:50%;align-items:center;justify-content:center}td.결과 svg{width:15px;height:15px}
+td.결과 .o{color:var(--pass);background:var(--pass-bg)}td.결과 .x{color:var(--fail);background:var(--fail-bg)}
+.차{color:var(--muted);font-size:.88rem}
+.주석{font-size:.88rem;color:var(--muted);margin:8px 2px 0}.주석 code{overflow-wrap:anywhere}
+.줄글{display:flex;flex-wrap:wrap;gap:6px 26px;margin:4px 0}.줄글 b{font-weight:700}.줄글 span{color:var(--muted)}
+figure{margin:18px 0 0}figure img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:10px;background:#fff}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:8px}
+.곡선{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:14px 12px 6px}
+.곡선 svg{display:block;width:100%;height:auto}.곡선 text{font:15px "Pretendard Variable",Pretendard,sans-serif;fill:var(--muted)}
+.사람{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:6px 22px}
+.사람 ul{padding-left:1.1em}.사람 li{margin:8px 0}.비어{color:var(--muted);font-style:italic;padding:12px 0}
+code,pre{font-family:"JetBrains Mono",D2Coding,Consolas,monospace;font-size:.86rem}
+pre{background:#1d2129;color:#f3efe6;padding:16px 18px;border-radius:10px;overflow-x:auto;line-height:1.55}
+td.열{background:color-mix(in oklab,var(--line1) calc(var(--v)*1%),var(--sheet))}td.열.진{color:#fff}
+main{max-width:1240px;display:grid;grid-template-columns:300px minmax(0,1fr);column-gap:48px;align-items:start}
+main>*{grid-column:2}header{grid-column:1;grid-row:1/200;position:sticky;top:28px;border:1px solid var(--rule);border-radius:14px;background:var(--sheet);padding:24px 22px;margin:0}
+header h1{font-size:1.32rem;line-height:1.4;letter-spacing:-.01em;font-weight:750;margin-bottom:16px}header .lead{font-size:1rem}dl.meta{grid-template-columns:1fr 1fr;gap:12px 16px}main>h2:first-of-type{margin-top:0}
+@media (max-width:900px){main{display:block}header{position:static;margin-bottom:8px}main>h2:first-of-type{margin-top:44px}}
+nav.뒤{margin:0 0 14px}nav.뒤 a{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:.9rem;color:var(--muted);text-decoration:none}nav.뒤 a:hover{color:var(--ink)}nav.뒤 svg{width:16px;height:16px}
+td.왼{text-align:left;white-space:normal}tr.깊2 td:first-child{padding-left:30px;color:var(--muted)}.흐름{max-width:72ch}ul.목표 li{max-width:72ch;margin:6px 0}ul.고리{list-style:none;padding:0;margin:0;display:grid;gap:8px}ul.고리 li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:baseline;padding:10px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--sheet)}ul.고리 li span{font-weight:700}ul.고리 a{overflow-wrap:anywhere}ul.고리 em{color:var(--muted);font-style:normal}
+article.분석{max-width:70ch;font-size:1.02rem;line-height:1.8}article.분석 h3{font-size:1.12rem;margin:28px 0 8px}article.분석 p{margin:0 0 14px}article.분석 ul,article.분석 ol{margin:0 0 14px;padding-left:1.3em}article.분석 li{margin:4px 0}article.분석 img{max-width:100%;height:auto;border:1px solid var(--rule);border-radius:10px;margin:8px 0 4px}article.분석 em{color:var(--muted)}article.분석 figure{margin:8px 0 18px}article.분석 figcaption{font-size:.95rem;color:var(--ink);font-weight:600;margin-top:6px;padding-left:10px;border-left:3px solid var(--rule)}article.분석 table{border-collapse:collapse;margin:0 0 14px}article.분석 td,article.분석 th{border-bottom:1px solid var(--rule);padding:6px 12px;text-align:left}
+.명제{margin:0 0 12px;color:var(--muted);font-size:.95rem;max-width:72ch}.명제 span{font-weight:700;color:var(--ink);margin-right:6px}.쇼츠틀{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start}.쇼츠{width:260px;max-width:100%;border-radius:12px;border:1px solid var(--rule);background:#000}.쇼츠글 td{white-space:normal}@media (max-width:640px){.쇼츠틀{grid-template-columns:1fr}}.구조틀{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:12px;overflow-x:auto}.구조도{display:block;width:100%;min-width:720px;height:auto}.구조틀{background:#fbfaf6}.구조도 text{font-family:inherit;fill:var(--ink)}.구조도 .제{font-size:15px;font-weight:700}.구조도 .작{font-size:12px;fill:var(--muted)}.구조도 .작진{font-size:13px;font-weight:600}.구조도 .묶{font-size:13px;font-weight:600;fill:var(--muted)}
+@media (max-width:640px){main{padding:32px 16px 64px}th,td{padding:8px 10px}h2{margin-top:44px}}
+.실험번호{color:var(--muted);margin:0 0 6px;font-weight:600}.목표줄{margin:0 0 10px;padding:8px 12px;border-radius:8px;background:#eef1f6;font-size:14px;line-height:1.5}.목표줄.경고{background:#fff4e5;border-left:4px solid #ec8a12}.판정{display:block;border-radius:10px;padding:10px 14px;font-weight:600;line-height:1.55;max-width:none}details{margin-top:18px}summary{cursor:pointer;font-weight:700}ul.결정 li{margin:8px 0}td.결과{font-weight:700;white-space:nowrap}td.지지{color:#1f7a3e}td.기각{color:#b42318}td.일부{color:#b25e09}td.약함{color:#b25e09}td.보류{color:#3d5a80}td.미검증{color:var(--muted)}img{max-width:100%;height:auto;border:1px solid var(--rule);border-radius:8px;background:#fff}</style></head><body><main><header><p class="실험번호">실험 m2_tr0433_h189_합의장부</p><p class="목표줄 경고">목표 G1.2 view 모음 → 파츠별 CAD code(CadQuery · 그 전 「3 면도 → 파츠별 CAD」 · 지금 M2 는 위 · 앞 · 옆 고정 세 장만 받음 → 아무 각도 N 장으로 바꿀 것 · 11-20) · G1 첫 제품 — 피규어 · 메카 사진 여러 장 + 치수 → 숨은선 3 면도 + 파츠별 CAD · G0 임의의 이미지 → CAD 코드 · 빌린 가정 1: 정답3D · 갚는 계획: 지지면 합의 장부 + (가) 바닥을 4 단 기본 자로 · 다음은 망 비교 · B 꼴 · 기각이면 지금 망은 실물 A 꼴에서 몸 위 깔기 이상을 못 함 → 다음은 실물 분포 맞춘 합성 · 입력 · 목표 시험지 값: 안 잼 (!)</p><h1>장부를 세 눈 합의로 고친 뒤(실물 A 꼴 233 · 영역 143), 지금 망이 같은 꼴을 몸 위 무작위 자리에 둔 것보다 디테일을 더 잡는가?</h1><p class="판정 탐색">판정 · 지지 — tr0422 + 다듬 합의 A 꼴 실제 0.4421 − (가) 0.3777 = 0.0644 [0.0218, 0.1176] ≥ 0.05 · 아래 끝 &gt; 0 · 반대 가름(결과 전 문턱) — tr0422 확정 − 빼기(원래 꼴) −0.0001 [−0.0967, 0.0783] &lt; 0.03 → 반대 쪽 · 「장부에서 빈 칸을 빼서 신호가 드러났다」 결론은 막음 · 확정 233 을 원래 꼴로 재면 0.0322(원래 311 의 0.0338 과 같음) → 0.0338 → 0.0644 오름은 빈 칸 빼기가 아니라 꼴 고침 58(합의 꼴)에서 옴 · 비례 상승 견줌 0.0451 · 망 셋 — 대조1 0.0773 [0.0372, 0.1156] · 삼단 0.0815 [0.034, 0.1318] · 예측 수 맞춘 짝 비교(우연 뺀 몫) 망끼리 차 모두 0 걸침(tr0422 − 삼단 k = 1 · 2 · 4 −0.026 · −0.026 · −0.038) · 꼴별 tr0422 돌기 0.745 · 구멍 0.448 · 슬롯·창 0.062 · 포켓 0.0 · 검토(맥락 없음 · 검토.md) — 채점 결과 전 카드대로 · 버그 없음 · 지지 맞음(문턱까지 0.014 = (가) 씨 흔들림 크기) · 짝 비교 k = 4 는 삼단 예측 2.1 개라 수 안 맞음(맞는 건 k = 1 · 2) · 눈들은 망 출력 · 원래 꼴 안 봄 · ⚠ 오름 +0.0339 은 거의 다 돌기로 바꾼 23 항목(+0.040) · 두 눈 다 짐작인 고침 +0.029 · 두 눈 다 확실인 고침 17 은 +0.001 · 같은 고침이 삼단에선 −0.006 → 보스를 촘촘히 까는 tr0422 와 Claude 눈이 같은 볼록 치우침을 나눌 수 있음(짐작) · 확실한 고침만 받으면 판정값 약 0.037(보류) · 결론은 「돌기로 바꾼 짐작 고침에서 · tr0422 에서만」 으로 좁힘 · 날 잡음 망 차 0.14 는 예측 수(7.7 대 2.1) 탓 · 예측 하나가 우연보다 나은 몫 0.007 ~ 0.033</p><p class="목표줄">판정범위 · 실물 장부 — 합의 장부 A 꼴 확정 233 항목 · 영역 143(하네스/장부v2/확인/합의장부_A꼴.json) · 칸 단위 꼴 잡음 · 합의 = AI 눈 둘 이상 동의(사람 정답 아님)</p><p class="목표줄">얼린 자료 합의장부_A꼴.json 를 연 곳 0 · </p><p class="목표줄">얼린 자료 디테일장부_v2.json 를 연 곳 1 · m2_tr0424_h180_섞어배우기</p><p class="목표줄 경고">얼린 자료 X.npy 를 연 곳 42 · m2_tr0374_h130_실물짝 · m2_tr0375_h131_쉬운세트 · m2_tr0376_h132_학습안정 · m2_tr0377_h133_해상도 · m2_tr0379_h135_깊이view · m2_tr0380_h136_시점합치기 · m2_tr0381_h137_고정시점 · m2_tr0382_h138_시점여덟 · m2_tr0383_h139_주의지도 · m2_tr0384_h140_각도섞기 · m2_tr0385_h141_긴학습 · m2_tr0386_h142_교차채점 · m2_tr0387_h143_덮임층 · m2_tr0388_h144_교차주의 · m2_tr0389_h145_부류표 · m2_tr0394_h150_둘째단 · m2_tr0395_h151_크기외움 · m2_tr0396_h152_둘째단긴학습 · m2_tr0397_h153_학습자리오차 · m2_tr0398_h154_새시점 · m2_tr0400_h156_기준점다듬기 · m2_tr0401_h157_렌더틀자리 · m2_tr0402_h158_렌더틀둘째단 · m2_tr0403_h159_숫자다듬기 · m2_tr0404_h160_씨둘 · m2_tr0405_h161_기하숫자 · m2_tr0406_h162_숫자자감사 · m2_tr0408_h164_학습디테일 · m2_tr0410_h166_여러시점 · m2_tr0411_h167_긴학습240 · m2_tr0412_h168_여덟시점 · m2_tr0413_h169_증강대조 · m2_tr0414_h170_숫자조각 · m2_tr0415_h171_절대깊이 · m2_tr0418_h174_몸통맞추기 · m2_tr0419_h175_디테일맞추기 · m2_tr0422_h178_보이는것만 · m2_tr0423_h179_실물닮은합성 · m2_tr0424_h180_섞어배우기 · m2_tr0425_h181_같은칸수 · m2_tr0426_h182_여럿뽑기천장 · m2_tr0431_h187_망인가자인가</p><p class="목표줄">얼린 자료 실물A꼴.py 를 연 곳 0 · </p><dl class="meta"><div><dt>종류</dt><dd>진단</dd></div><div><dt>쓰임새</dt><dd>tr0432 검토 — 꼬리표 311 전부 서브에이전트 · 42 % 짐작 · 사용자 「장부 오류를 잡는게 먼저겠네?」 → 맥락 없는 두 번째 · 세 번째 눈 다수결 합의 장부(확정 233 · 기존 그대로 175 · 꼴 고침 58 · 뺌 62 · 다툼 16) → 「rr」(한글 자판 ㄱㄱ · 12-14)</dd></div><div><dt>코드</dt><dd></dd></div></dl><div class="표"><table class="가설"><thead><tr><th>가설</th><th>주장</th><th>결과</th><th>근거</th></tr></thead><tbody><tr><td>m2-H189</td><td>장부를 고치면 지금 망(tr0422)은 실물 A 꼴을 같은 꼴 몸 위 무작위보다 0.05 이상 더 잡는다</td><td class="결과 지지">지지</td><td>잼.json(데이터 세션 · 관문 도장 aeba54a8 · 완료_데이터.json · 103 초) — tr0422 + 다듬 합의 실제 0.4421(103/233) · (가) 0.3777 · 배관 통과 · tr0432 재현 0.3441 · 0.3103</td></tr></tbody></table></div></header><h2>분석</h2>
+<h3>한 줄로</h3>
+<p><strong>물음</strong>: 장부 꼬리표를 AI 눈 세 개의 다수결로 고친 뒤(실물 A 꼴 확정 233 항목 · 영역 143), 지금 망이 같은 꼴을 몸 위 아무 자리에 둔 것보다 디테일을 더 잡나?</p>
+<p><strong>답</strong>: 결과 전 문턱대로 <strong>지지</strong>다. tr0422 망(+ 다듬)의 잡음은 0.4421, 제자리 무작위(가)는 0.3777 이고 차는 0.0644 [0.0218, 0.1176] 이다. 원래 장부에서는 0.0338 이었다. 다만 오른 몫은 빈 칸을 빼서 생긴 게 아니다. 꼴을 고친 58 항목에서 왔고, 그중에서도 두 눈이 다 짐작으로 「돌기」 로 바꾼 항목에서 왔다. 확실한 고침만 받아들이면 약 0.037 로 보류다.</p>
+<h3>왜 이 실험을 했나</h3>
+<p>tr0432 는 섞어 바닥 기준으로는 지지였다. 그런데 같은 꼴을 몸 위 무작위 자리에 둔 (가)보다는 0.0338 높았을 뿐이고, 망끼리 짝 비교한 차는 0 을 걸쳤다. 검토해 보니 꼬리표가 56 % 만 맞았다. 사용자가 「장부 오류를 잡는게 먼저겠네?」 라고 했다. 그래서 정답부터 고치고 같은 망, 더 센 바닥으로 다시 쟀다. 우리 목표는 view 모음에서 파츠별 CAD code 를 뽑는 것이다.</p>
+<h3>바꾼 것 하나</h3>
+<p>정답을 합의 장부의 확정 233 항목으로 바꿨다. 꼴은 합의 꼴을 쓰고 칸 · 보기는 원래 그대로다. 판정 바닥은 (가) 제자리 무작위다. 망 셋 · 다듬기 · 정사영 · 칸 대응표 · tr0432 추론 캐시는 tr0432 와 같고, 학습은 하지 않았다.</p>
+<h3>결과</h3>
+<p><img alt="빨간 막대(실제)가 파랑(제자리 무작위)보다 0.0644 높다 · 원래 장부의 0.0338 과 견줘 보라" src="결과_pc.png" /></p>
+<div class="표"><table>
+<thead>
+<tr>
+<th>tr0422 + 다듬</th>
+<th>합의 장부</th>
+<th>원래 장부</th>
+<th>문턱</th>
+<th>넘었나</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>실제 − (가)</td>
+<td>0.0644 [0.0218, 0.1176]</td>
+<td>0.0338 [0.0021, 0.071]</td>
+<td>지지 ≥ 0.05 · 아래 끝 &gt; 0</td>
+<td>넘음</td>
+</tr>
+<tr>
+<td>반대 가름: 확정 − 빼기(원래 꼴)</td>
+<td>−0.0001 [−0.0967, 0.0783]</td>
+<td>—</td>
+<td>&lt; 0.03 이면 반대 쪽</td>
+<td>반대 쪽</td>
+</tr>
+</tbody>
+</table></div>
+<p>「잡음」 은 장부 칸(화면 3 × 3) 안에 대응 꼴 예측이 하나라도 있으면 맞힌 것으로 센다. (가)는 같은 꼴 · 같은 개수를 view 4 장 실루엣 안 아무 자리에 둔 것이다(씨 20 의 가운데값). 배관은 정답 1 · 빈 0 으로 섰고, tr0432 의 0.3441 · 0.3103 도 다시 나왔다.</p>
+<h3>왜 이렇게 나왔나</h3>
+<p><strong>확인한 것</strong></p>
+<ul>
+<li>빈 칸 빼기로는 아무것도 안 올랐다. 확정 233 항목을 원래 꼴로 재면 0.0322 로, 원래 311 의 0.0338 과 같다. 분모만 줄었을 때 나올 비례 상승 0.0451 과도 맞지 않는다.</li>
+<li>오름(+0.0339)은 꼴 고침 58 항목에서 나왔다. 돌기로 바꾼 23 항목에서 +0.040, 두 눈이 다 짐작인 고침에서 +0.029, 두 눈이 다 확실인 고침 17 항목에서는 +0.001 이다(검토).</li>
+<li>같은 고침이 삼단120 망에서는 −0.006 이다. 오름은 tr0422 에서만 난다.</li>
+<li>꼴별 잡음(tr0422)은 돌기 0.7449 · 구멍 0.4483 · 슬롯·창 0.0615 · 포켓 0.0 이다.</li>
+<li>망 셋의 실제 − (가)는 tr0422 0.0644 · 대조1 0.0773 · 삼단120 0.0815 다. 날 잡음 차 tr0422 − 삼단120 = 0.1416 은 영역당 예측 수(7.671 대 2.126) 탓이다. 예측 수를 k = 1 · 2 로 맞추고 우연을 빼면 둘 다 −0.026 이고 0 을 걸친다.</li>
+</ul>
+<p><strong>짐작 (아직 확인 안 함)</strong></p>
+<ul>
+<li>보스를 촘촘히 까는 tr0422 와 Claude 눈이 같은 「볼록」 치우침을 나눠 가진 것일 수 있다. 렌더에서 볼록과 오목을 가르는 단서는 음영 하나뿐이다. 반대로 원래 눈이 틀리고 망이 맞았을 수도 있다. 이 자료로는 가를 수 없다.</li>
+</ul>
+<h3>한계</h3>
+<ul>
+<li>합의는 같은 모델 계열 AI 눈의 합의다. 사람 정답이 아니다. 꼴 고침 58 은 모두 둘째와 셋째 눈이 같은 그림을 보고 원래 꼴에 맞선 경우다.</li>
+<li>문턱까지 남은 0.014 는 (가) 씨가 흔들리는 크기와 비슷하다(검토).</li>
+<li>반대 가름은 점값으로는 반대 쪽이지만, 구간 [−0.0967, 0.0783] 이 넓어 통계로는 못 가름에 가깝다.</li>
+<li>예측 수 맞춘 짝 비교에서 k = 4 는 삼단120 예측이 2.1 개뿐이라 수가 안 맞는다. 맞는 비교는 k = 1 · 2 뿐이다.</li>
+<li>칸 단위 · 꼴만 잰다. 씨는 하나다.</li>
+</ul>
+<h3>배운 것과 다음</h3>
+<p><strong>판정은 지지지만, 이번 지지는 두 눈이 다 짐작으로 「돌기」 라고 고친 항목에 걸려 있다. 바탕 망은 바꾸지 않는다. 망끼리도 가를 수 없다.</strong></p>
+<ol>
+<li>꼴 고침 58 을 AI 눈 말고 기하로 판정한다. 메시 · 깊이에서 솟음과 꺼짐의 부호를 재면 된다(CPU 몇 분).</li>
+<li>기하가 합의 쪽을 따르면 합의 장부와 (가) 바닥을 4 단 기본 자로 정한다. 원래 쪽을 따르면 판정값은 약 0.037(보류)이다.</li>
+<li>실물에서 자리를 읽는 몫은 233 항목 가운데 약 15 항목뿐이다. 슬롯·창 · 포켓은 거의 못 잡는다.</li>
+</ol>
+<h2>검토</h2>
+<h1>tr0433 맥락 없는 검토 (12-14)</h1>
+<p>읽은 것: 카드.yaml · 결과 전 카드(aeba54a8) · 반대가설.yaml · 이론검사.yaml · 합의장부.py · 잼.json · 전부.log · 결과_pc.png · 장부v2/확인/합의장부_A꼴.json · 확인/만들기.py · 확인/두번째눈/(입력 · 답 · 맞대기) · 장부v2/자검사합의A꼴.py · 자검사/장부합의A꼴잡음.json · tr0432 실물A꼴.py · 잼.json · 검토.md · 꼬리표지시.md.
+파일은 고치지 않았다. 덧붙인 숫자는 캐시(G:/art2real_배열/장부A꼴432/*.npz)를 읽기만 하는 스크립트로 냈다(망은 다시 돌리지 않음). 스크립트: C:/Users/zesky/AppData/Local/Temp/claude/s/800264901642/scratchpad/분해433.py · 빈칸433.py · 확신433.py. 자검사A꼴.py 는 import 만 해도 자검사 json 을 다시 쓰므로 import 하지 않고 같은 식을 옮겨 썼다.</p>
+<h2>1. 채점 · 버그 · 짝 비교 정의</h2>
+<ul>
+<li><strong>카드 차이</strong> [잼]: 결과 전 카드와 비교하면 결과 칸(결과 · 잼 · 구간 · 근거 · 판정 · 세줄 · 이론 결과대조)만 늘었다. git diff 로는 줄바꿈 때문에 파일 전체가 바뀐 것처럼 나오지만, 줄을 하나씩 맞대 보면 설정 · 문턱 · 바닥 · 반대 가름 문턱이 글자 그대로 같다.</li>
+<li><strong>주판정 계산</strong> [잼]: 합의장부.py 는 T.붓 을 감싸서, 망채점 안의 붓([영실 − 섞합, 영실 − 가합, 영실 − 나합]) 둘째 값으로 (가) 영역 합을 되찾는다. 망채점이 붓을 한 번만 부르고 채점() 이 그 직후에 읽으므로 맞다. 정답은 자검사합의A꼴.py 가 만든다. 확정 233 · 원래 칸 · 보기 단언 · 합의 꼴 → 장부 이름 대응이 카드와 같다. 오라클 1 · 빈 0 · 화면 밖 0 · 대응 검사 [0, 1, 0] · tr0432 재현 0.3441 / 0.3103 도 모두 통과했다.</li>
+<li><strong>판정</strong> [잼]: 0.0644 ≥ 0.05 이고 아래 끝 0.0218 &gt; 0 이므로, 카드 문턱대로 하면 <strong>지지</strong>가 맞다. 판정을 뒤집는 코드 버그는 찾지 못했다. 다만 점값은 (가) 씨 20 개의 가운데값이고 구간은 씨 평균을 쓴다. tr0432 와 같은 방식이라 일관은 되지만, (가) 범위가 [0.326, 0.395]다. (가)가 범위 위 끝이었다면 차는 0.047 이 된다. 문턱까지 남은 0.014 는 씨 흔들림과 같은 크기다(가운데값 표준오차는 약 0.005 로 짐작 · [짐작]).</li>
+<li><strong>짝 비교 우연 p · n</strong> [잼]: p 는 영역의 몸 시각 껍질 점 4000 개(rng 0) 중 그 항목의 보기 · 칸에 투영되는 몫이다. n 은 남긴 예측 가운데 대응 꼴의 수다. 우연 = 1 − (1 − p)^n 은 (가)(같은 꼴을 껍질 안 균일 점에 둠)의 해석식과 같은 가정이니 정의는 맞다. tr0432 검토에서도 해석식 0.304 와 시뮬레이션 0.310 이 맞았다. 흠이 하나 있다. k = 4 에서 <code>min(k, len(j))</code> 를 쓰는데, 삼단120 은 영역당 예측이 2.1 개뿐이라 대개 전부(≈ 2 개)를 남긴다. 그래서 k = 4 에서는 <strong>예측 수가 맞춰지지 않는다</strong>. 수가 실제로 맞는 비교는 k = 1 · 2 뿐이다.</li>
+</ul>
+<h2>2. 합의 장부를 정답으로 쓸 만한가 · 망과 엮였나</h2>
+<ul>
+<li><strong>눈이 망 출력을 봤나</strong> [잼]: 보지 않았다. 둘째 · 셋째 눈의 입력은 id · 시트 그림 경로 · 보기 · 칸뿐이고, 원래 꼴도 망 예측도 들어 있지 않다. 그림(만들기.py)은 꼬리표 시트 판을 잘라 칸에 빨간 상자를 그린 것으로, 망 예측을 겹쳐 그리지 않았다. 원래 꼬리표 지시도 「망 예측 · 점수는 주지 않는다」다. 직접 새는 길은 없다.</li>
+<li><strong>칸 대응</strong> [잼]: 시트 칸(눈이 본 것)과 채점 칸(대응표 X 화소 상자)이 어긋나는지 확인했다. 「빈 바탕」 근거로 빠진 26 항목에서 몸 껍질 점이 채점 칸에 드는 몫은 평균 0.038 이다(빼기 62 전체는 0.116). 둘이 어긋나지 않는다.</li>
+<li><strong>다수결의 구조</strong> [잼]: 기존 눈과 둘째 눈이 같으면 셋째를 안 본다(157 항목). 그래서 「꼴 고침 58」은 모두 <strong>둘째와 셋째가 원래 꼴에 맞서 같은 꼴을 낸</strong> 경우다. 이 둘은 같은 모델 계열이고, 같은 프롬프트에 같은 잘린 그림을 봤다. 서로 독립인 두 표가 아니라 같은 시각 치우침이 두 번 들어간 표일 수 있다 [짐작]. 58 가운데 두 눈 모두 「짐작」이 31, 모두 「확실」이 17, 섞임이 10 이다 [잼].</li>
+<li><strong>꼴 고침이 점수를 어떻게 올렸나</strong> [잼]: tr0422 에서 58 항목을 원래 꼴 → 합의 꼴로 바꾸면 실제 13 → 26, (가) 13.75 → 18.85 이다. 실제 − (가)는 −0.75 → +7.15 항목, 233 기준 +0.0339 다. 0.0322 → 0.0644 오름이 거의 전부 여기서 나온다. 나눠 보면 다음과 같다.</li>
+<li>돌기로 바뀐 23 항목(원래 포켓 · 구멍 · 슬롯 → 돌기)에서 +0.0397, 다른 방향 35 항목에서 −0.0058.</li>
+<li>두 눈 모두 짐작인 31 항목에서 +0.029, 모두 확실인 17 항목에서 +0.0009, 섞임 10 항목에서 +0.004.</li>
+<li>tr0422 가 이 영역들에 낸 예측은 기둥 94 · 리브 93 · 카운터보어 47 · 보스 46 · 돔 43 … 으로, 보스 계열(보스 · 기둥 · 돔)이 절반 가까이다.</li>
+<li>같은 58 항목 고침이 삼단120 에서는 −0.0056 이다. 오름이 망을 가리지 않는 효과가 아니라 tr0422(보스를 촘촘히 까는 망)에서만 난다.</li>
+<li><strong>겹치는 치우침 가능성</strong> [짐작]: 렌더 그림에서 오목(포켓 · 구멍 · 슬롯)과 볼록(돌기)을 가르는 것은 음영 하나뿐이다. 망과 Claude 눈은 같은 그림에서 같은 단서를 읽는다. 애매한 칸에서 눈이 「볼록」 쪽으로 기울고 망이 보스를 많이 내면, 둘의 일치는 정답이 맞아서가 아니어도 생긴다. 반대로 원래 눈이 틀렸고 망이 맞았을 수도 있다. 이 자료로는 둘을 가를 수 없다. 가를 수 있는 것은 메시 기하(볼록 · 오목 부호)뿐이다.</li>
+<li><strong>민감도</strong> [잼(항목 합에서 계산)]: 꼴 고침을 두 눈 모두 확실인 17 항목(+ 섞임 10)만 받아들이고 나머지는 원래 꼴로 두면, 차는 약 0.0322 + 0.0009 + 0.0041 ≈ <strong>0.037</strong> 이다. 카드 문턱으로 보류다. 지지 판정은 두 눈 모두 짐작인 볼록 고침에 걸려 있다.</li>
+<li><strong>결론</strong>: 합의 장부는 「빈 칸 빼기」(빼기 62)에는 쓸 만하다. 근거가 구체적이고 기하와도 맞는다. 「꼴 고침」, 특히 짐작 · 짐작 볼록 고침은 정답으로 쓰기 전에 기하로 확인해야 한다.</li>
+</ul>
+<h2>3. 반대 가름과 「오름은 꼴 고침에서 옴」</h2>
+<ul>
+<li>[잼] 확정 − 빼기 = −0.0001 은 결과 전 문턱 &lt; 0.03 이라 반대 쪽이고, 카드도 그렇게 적었다. 다만 구간 [−0.097, 0.078] 은 0.05 도 넉넉히 걸친다. 통계로는 「반대 쪽」이 아니라 <strong>못 가름</strong>에 가깝고, 카드 규칙이 점값만 보므로 반대 쪽으로 분류된 것이다. 빼기 62 묶음은 항목이 적어 이 가름 자체가 힘이 없다.</li>
+<li>[잼] 「빈 칸을 빼서 신호가 드러났다」를 막은 것은 맞다. 확정 233 을 원래 꼴로 재면 0.0322 로, 원래 311 의 0.0338 과 같다. 빼기 · 다툼을 빼도 아무것도 안 바뀐다.</li>
+<li>[잼] 「오름은 꼴 고침 58 에서 옴」은 산수로 맞다(위 분해 +0.0339). 더 좁혀 말하면 <strong>돌기로 바꾼 23 항목, 그중에서도 짐작 · 짐작 고침</strong>에서 왔고, tr0422 에서만 나오며 삼단120 에서는 나오지 않는다. 그러니 결론말 「장부를 고치면 망이 실물 A 꼴을 무작위 자리보다 더 잡는다」는 너무 넓다. 맞는 범위는 「보스를 촘촘히 까는 tr0422 에서, 애매한 칸을 볼록으로 다시 적으면 실제 − (가)가 0.03 에서 0.06 으로 오른다」까지다.</li>
+<li>[잼] 반대가설의 「분모만 줄어 비례 상승 0.045」 예측은 빗나갔다. 빼기로는 아무것도 안 올랐고, 오른 것은 다른 길(꼴 고침)이다. 반대가설의 핵심 주장(잡힘의 대부분은 깔기 밀도에서 나온다)은 그대로 산다. 합의 장부에서도 (가)/실제 = 0.854 다.</li>
+</ul>
+<h2>4. 망끼리 차이 없음(예측 수 맞춘 짝 비교)의 뜻</h2>
+<ul>
+<li>[잼] 날 잡음에서 tr0422 − 삼단120 = +0.14 [0.06, 0.22] 는 크다. 그런데 예측 수를 k = 1 · 2 로 맞추고 우연을 빼면 차는 −0.026 / −0.026 이고 구간은 0 을 걸친다. 날 차이는 전부 <strong>영역당 예측 개수(7.7 대 2.1)</strong> 에서 나온다.</li>
+<li>[잼] 예측 하나가 우연보다 나은 몫은 아주 작다. k = 1 에서 잡음 − 우연이 tr0422 0.007 · 대조1 0.014 · 삼단120 0.033 이다. 세 망 모두 「칸 하나에 예측 하나」 수준으로는 자리를 거의 못 짚는다. 점값으로는 오히려 삼단120 이 예측 하나당 가장 낫다(유의하지 않음).</li>
+<li>[짐작] 따라서 (1) 대조1 · 삼단 학습 변형은 자리 읽기를 바꾸지 않았다. (2) 실제 − (가)는 깔기 밀도에 따라 달라지므로, 수가 다른 망끼리 「바탕 망」을 고르는 자로 쓰면 안 된다. (3) 「바탕 망 그대로」라는 세줄 결론은 「망끼리 가를 수 없다」로 읽어야 한다. 「tr0422 가 충분하다」로 읽으면 안 된다.</li>
+</ul>
+<h2>5. 다음으로 가장 싸고 큰 것 하나</h2>
+<p><strong>꼴 고침 58(특히 돌기로 바꾼 23 · 짐작 · 짐작 31)을 셋째 · 넷째 AI 눈이 아니라 기하로 판정한다.</strong> 정답 메시(빌린가정 정답3D)가 있고 X 에 깊이 채널도 있다. 칸 안 디테일 가운데에서 주변 면 대비 깊이 부호(솟음 = 돌기, 꺼짐 = 구멍 · 포켓 · 슬롯)를 재면 된다. CPU 몇 분이고 눈은 필요 없다.</p>
+<ul>
+<li>기하가 합의 쪽을 따르면, 지지를 짐작 고침까지 포함해 유지하고 합의 장부를 4 단 기본 자로 올린다.</li>
+<li>기하가 원래 쪽을 따르면, 판정값은 약 0.037(보류)로 내려가고 「망과 AI 눈이 같은 볼록 치우침을 공유한다」가 장부 쪽 문제로 확인된다.</li>
+</ul>
+<p>같은 스크립트로 빼기 62 의 「없음」도 함께 확인할 수 있다. 이것은 주판정을 바꾸지 않고(확정 원래 꼴 0.0322 = 원래 311 0.0338), 결과 전 문턱 하나로 가를 수 있다.</p></main></body></html>

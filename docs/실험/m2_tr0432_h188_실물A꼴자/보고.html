@@ -1,0 +1,158 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>실험 m2_tr0432_h188_실물A꼴자</title><style>
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap");
+:root{--paper:#f6f4ef;--sheet:#fffdf8;--ink:#1d2129;--muted:#585e68;--rule:#dcd7cc;--soft:#ece8de;--pass:#1f7a3e;--pass-bg:#e3f1e6;--fail:#b3261e;--fail-bg:#f7e2de;--tool:#8a5f00;--tool-bg:#f6ecd4;--line1:#2d5fa8;--line2:#c0661b}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Pretendard Variable",Pretendard,"Malgun Gothic",system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all}
+::selection{background:#1d2129;color:#fffdf8}
+a{color:var(--line1);text-underline-offset:3px}a:focus-visible{outline:2px solid var(--line1);outline-offset:2px;border-radius:2px}
+main{max-width:1040px;margin:0 auto;padding:56px 32px 96px}
+header{padding-bottom:28px;border-bottom:1px solid var(--rule);margin-bottom:8px}
+h1{font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.15;letter-spacing:-.025em;margin:0 0 10px;font-weight:800;text-wrap:balance}
+.lead{font-size:1.15rem;color:var(--muted);margin:0 0 22px;max-width:62ch;text-wrap:pretty}
+.판정{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:1.05rem;padding:7px 14px 7px 11px;border-radius:999px}
+.판정 svg{width:18px;height:18px}.통과{color:var(--pass);background:var(--pass-bg)}.실패{color:var(--fail);background:var(--fail-bg)}.탐색{color:var(--tool);background:var(--tool-bg)}
+dl.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 28px;margin:26px 0 0}
+dl.meta div{min-width:0}dl.meta dt{font-size:.82rem;color:var(--muted)}dl.meta dd{margin:2px 0 0;font-weight:600;overflow-wrap:anywhere}
+h2{font-size:1.35rem;letter-spacing:-.015em;margin:56px 0 14px;font-weight:750}
+h3{font-size:1.02rem;margin:30px 0 8px;font-weight:700}
+p,li{max-width:72ch}
+.표{overflow-x:auto;margin:6px 0 4px;border:1px solid var(--rule);border-radius:10px;background:var(--sheet)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{padding:9px 14px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--soft)}
+th:first-child,td:first-child{text-align:left}tr:last-child td{border-bottom:0}
+thead th{font-size:.8rem;font-weight:600;color:var(--muted);background:var(--paper);border-bottom:1px solid var(--rule)}
+td.결과{text-align:center}td.결과 span{display:inline-flex;width:24px;height:24px;border-radius:50%;align-items:center;justify-content:center}td.결과 svg{width:15px;height:15px}
+td.결과 .o{color:var(--pass);background:var(--pass-bg)}td.결과 .x{color:var(--fail);background:var(--fail-bg)}
+.차{color:var(--muted);font-size:.88rem}
+.주석{font-size:.88rem;color:var(--muted);margin:8px 2px 0}.주석 code{overflow-wrap:anywhere}
+.줄글{display:flex;flex-wrap:wrap;gap:6px 26px;margin:4px 0}.줄글 b{font-weight:700}.줄글 span{color:var(--muted)}
+figure{margin:18px 0 0}figure img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:10px;background:#fff}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:8px}
+.곡선{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:14px 12px 6px}
+.곡선 svg{display:block;width:100%;height:auto}.곡선 text{font:15px "Pretendard Variable",Pretendard,sans-serif;fill:var(--muted)}
+.사람{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:6px 22px}
+.사람 ul{padding-left:1.1em}.사람 li{margin:8px 0}.비어{color:var(--muted);font-style:italic;padding:12px 0}
+code,pre{font-family:"JetBrains Mono",D2Coding,Consolas,monospace;font-size:.86rem}
+pre{background:#1d2129;color:#f3efe6;padding:16px 18px;border-radius:10px;overflow-x:auto;line-height:1.55}
+td.열{background:color-mix(in oklab,var(--line1) calc(var(--v)*1%),var(--sheet))}td.열.진{color:#fff}
+main{max-width:1240px;display:grid;grid-template-columns:300px minmax(0,1fr);column-gap:48px;align-items:start}
+main>*{grid-column:2}header{grid-column:1;grid-row:1/200;position:sticky;top:28px;border:1px solid var(--rule);border-radius:14px;background:var(--sheet);padding:24px 22px;margin:0}
+header h1{font-size:1.32rem;line-height:1.4;letter-spacing:-.01em;font-weight:750;margin-bottom:16px}header .lead{font-size:1rem}dl.meta{grid-template-columns:1fr 1fr;gap:12px 16px}main>h2:first-of-type{margin-top:0}
+@media (max-width:900px){main{display:block}header{position:static;margin-bottom:8px}main>h2:first-of-type{margin-top:44px}}
+nav.뒤{margin:0 0 14px}nav.뒤 a{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:.9rem;color:var(--muted);text-decoration:none}nav.뒤 a:hover{color:var(--ink)}nav.뒤 svg{width:16px;height:16px}
+td.왼{text-align:left;white-space:normal}tr.깊2 td:first-child{padding-left:30px;color:var(--muted)}.흐름{max-width:72ch}ul.목표 li{max-width:72ch;margin:6px 0}ul.고리{list-style:none;padding:0;margin:0;display:grid;gap:8px}ul.고리 li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:baseline;padding:10px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--sheet)}ul.고리 li span{font-weight:700}ul.고리 a{overflow-wrap:anywhere}ul.고리 em{color:var(--muted);font-style:normal}
+article.분석{max-width:70ch;font-size:1.02rem;line-height:1.8}article.분석 h3{font-size:1.12rem;margin:28px 0 8px}article.분석 p{margin:0 0 14px}article.분석 ul,article.분석 ol{margin:0 0 14px;padding-left:1.3em}article.분석 li{margin:4px 0}article.분석 img{max-width:100%;height:auto;border:1px solid var(--rule);border-radius:10px;margin:8px 0 4px}article.분석 em{color:var(--muted)}article.분석 figure{margin:8px 0 18px}article.분석 figcaption{font-size:.95rem;color:var(--ink);font-weight:600;margin-top:6px;padding-left:10px;border-left:3px solid var(--rule)}article.분석 table{border-collapse:collapse;margin:0 0 14px}article.분석 td,article.분석 th{border-bottom:1px solid var(--rule);padding:6px 12px;text-align:left}
+.명제{margin:0 0 12px;color:var(--muted);font-size:.95rem;max-width:72ch}.명제 span{font-weight:700;color:var(--ink);margin-right:6px}.쇼츠틀{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start}.쇼츠{width:260px;max-width:100%;border-radius:12px;border:1px solid var(--rule);background:#000}.쇼츠글 td{white-space:normal}@media (max-width:640px){.쇼츠틀{grid-template-columns:1fr}}.구조틀{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:12px;overflow-x:auto}.구조도{display:block;width:100%;min-width:720px;height:auto}.구조틀{background:#fbfaf6}.구조도 text{font-family:inherit;fill:var(--ink)}.구조도 .제{font-size:15px;font-weight:700}.구조도 .작{font-size:12px;fill:var(--muted)}.구조도 .작진{font-size:13px;font-weight:600}.구조도 .묶{font-size:13px;font-weight:600;fill:var(--muted)}
+@media (max-width:640px){main{padding:32px 16px 64px}th,td{padding:8px 10px}h2{margin-top:44px}}
+.실험번호{color:var(--muted);margin:0 0 6px;font-weight:600}.목표줄{margin:0 0 10px;padding:8px 12px;border-radius:8px;background:#eef1f6;font-size:14px;line-height:1.5}.목표줄.경고{background:#fff4e5;border-left:4px solid #ec8a12}.판정{display:block;border-radius:10px;padding:10px 14px;font-weight:600;line-height:1.55;max-width:none}details{margin-top:18px}summary{cursor:pointer;font-weight:700}ul.결정 li{margin:8px 0}td.결과{font-weight:700;white-space:nowrap}td.지지{color:#1f7a3e}td.기각{color:#b42318}td.일부{color:#b25e09}td.약함{color:#b25e09}td.보류{color:#3d5a80}td.미검증{color:var(--muted)}img{max-width:100%;height:auto;border:1px solid var(--rule);border-radius:8px;background:#fff}</style></head><body><main><header><p class="실험번호">실험 m2_tr0432_h188_실물A꼴자</p><p class="목표줄 경고">목표 G1.2 view 모음 → 파츠별 CAD code(CadQuery · 그 전 「3 면도 → 파츠별 CAD」 · 지금 M2 는 위 · 앞 · 옆 고정 세 장만 받음 → 아무 각도 N 장으로 바꿀 것 · 11-20) · G1 첫 제품 — 피규어 · 메카 사진 여러 장 + 치수 → 숨은선 3 면도 + 파츠별 CAD · G0 임의의 이미지 → CAD 코드 · 빌린 가정 1: 정답3D · 갚는 계획: 지지면 이 자로 4 단 망 비교를 시작(다음은 B 꼴 어휘 넓히기 · 실물 분포 맞춘 합성) · 기각이면 지금 망은 실물 A 꼴에서 우연 수준 — 다음은 망이 아니라 실물 입력 · 분포 차부터 · 목표 시험지 값: 안 잼 (!)</p><h1>실물 장부 v2 에서 A 꼴(보스 · 슬롯·창 · 구멍 · 포켓)만 세면, 지금 망들이 영역끼리 예측을 섞은 우연 수준보다 위로 디테일을 잡는가 — 실물 자가 망 차이를 가를 만큼 서는가?</h1><p class="판정 탐색">판정 · 지지 — tr0422 + 다듬 A 꼴 잡음 0.3441 − 섞어 바닥 0.209 = 0.135 [0.0891, 0.1823] ≥ 0.05 · 아래 끝 &gt; 0 · 반대 가름(결과 전 문턱) — 실제 − (가) 제자리 무작위 0.0338 [0.0021, 0.071](&lt; 0.05 · ≥ 0.03) · 실제 − (나) 꼴 지움 0.0225 [−0.0258, 0.0782](실제 &gt; (나)) → 막음 조건(&lt; 0.03 또는 (나) ≥ 실제) 아님 · 반대 기각 조건(≥ 0.05)도 아님 = 사이 · 섞어 바닥 위 0.135 중 대부분은 몸 위에 예측을 까는 몫이고 자리 · 꼴을 읽는 몫은 0.034 · 0.023 정도 · (가) 몸 실루엣 = view 4 장 실루엣 모두 안(결과 전 데이터 세션 바꿈 · 깊이 &gt; 0 은 가장 먼 면이 0 이라 밝기 &lt; 255 로) · 망 셋 — 대조1 0.3473(바닥뺀 0.1383) · 삼단 0.2315(바닥뺀 0.1479 · 실제 − (가) 0.074 [0.0375, 0.1161] · 예측 2.0 개/영역 · 가짜 1.0) · tr0422 − 삼단 잡음 0.1125 [0.0557, 0.1684] · 꼴별 tr0422 덧붙인 돌기 0.563 · 구멍 0.446 · 포켓 0.103 · 슬롯·창 0.038 · 검토(맥락 없음 · 검토.md) — 채점 결과 전 카드대로 · 버그 없음 · 지지 유지 · (가) 해석식 0.304 ≈ 시뮬 0.310 · 실루엣 바꿈 효과 0.078 % · 얇은 곳 — 막음 문턱과 거리 0.004 · 실제 − (나) 구간 0 걸침 · 영역 안 꼴만 섞으면 실제보다 0.010 낮을 뿐(꼴 읽는 몫 거의 없음) · 맞는 바닥은 (가) · 섞어 위 0.135 중 약 0.10 은 몸 위 7.6 개 깔기 · 실제 − (가) 0.034 = 약 10 항목 · 가운데 칸 B2(35 %)에선 실제가 우연보다 −0.043 · ⚠ 자 흠 — 칸 3 × 3(46 화소)이라 몸 위 한 점이 칸에 걸릴 확률 0.27(B2 0.47) · 예측 7.6 개면 꼴 무시 우연 0.74 · 꼬리표 311 개 전부 서브에이전트가 단 것 · 42 % 가 「짐작」 · 날 잡음으로 망 비교 금지 · ⚠ master 세줄 「삼단 0.074 로 더 큼」 은 짝 비교 아님 — 짝지어 우연 뺀 삼단 − tr0422 +0.031 [−0.007, 0.069] 0 걸침</p><p class="목표줄">판정범위 · 실물 장부 — 장부 v2 의 A 꼴 살아있는 항목 311(영역 171 · 장부 판 v2) · 칸 단위 꼴 잡음 · 사람 꼬리표(서브에이전트 판정 포함 · 오류율 미측정)</p><p class="목표줄">얼린 자료 디테일장부_v2.json 를 연 곳 1 · m2_tr0424_h180_섞어배우기</p><p class="목표줄 경고">얼린 자료 X.npy 를 연 곳 42 · m2_tr0374_h130_실물짝 · m2_tr0375_h131_쉬운세트 · m2_tr0376_h132_학습안정 · m2_tr0377_h133_해상도 · m2_tr0379_h135_깊이view · m2_tr0380_h136_시점합치기 · m2_tr0381_h137_고정시점 · m2_tr0382_h138_시점여덟 · m2_tr0383_h139_주의지도 · m2_tr0384_h140_각도섞기 · m2_tr0385_h141_긴학습 · m2_tr0386_h142_교차채점 · m2_tr0387_h143_덮임층 · m2_tr0388_h144_교차주의 · m2_tr0389_h145_부류표 · m2_tr0394_h150_둘째단 · m2_tr0395_h151_크기외움 · m2_tr0396_h152_둘째단긴학습 · m2_tr0397_h153_학습자리오차 · m2_tr0398_h154_새시점 · m2_tr0400_h156_기준점다듬기 · m2_tr0401_h157_렌더틀자리 · m2_tr0402_h158_렌더틀둘째단 · m2_tr0403_h159_숫자다듬기 · m2_tr0404_h160_씨둘 · m2_tr0405_h161_기하숫자 · m2_tr0406_h162_숫자자감사 · m2_tr0408_h164_학습디테일 · m2_tr0410_h166_여러시점 · m2_tr0411_h167_긴학습240 · m2_tr0412_h168_여덟시점 · m2_tr0413_h169_증강대조 · m2_tr0414_h170_숫자조각 · m2_tr0415_h171_절대깊이 · m2_tr0418_h174_몸통맞추기 · m2_tr0419_h175_디테일맞추기 · m2_tr0422_h178_보이는것만 · m2_tr0423_h179_실물닮은합성 · m2_tr0424_h180_섞어배우기 · m2_tr0425_h181_같은칸수 · m2_tr0426_h182_여럿뽑기천장 · m2_tr0431_h187_망인가자인가</p><p class="목표줄">얼린 자료 장부채점.py 를 연 곳 1 · m2_tr0423_h179_실물닮은합성</p><dl class="meta"><div><dt>종류</dt><dd>진단</dd></div><div><dt>쓰임새</dt><dd>phase4 첫 실험 — 사용자 「phase4로 넘어가자고」 · 「디테일은?」 → A(지금 어휘로 덮임) · B(조금 넓히면) · C(몸통 · 부품 층) · D(어려움) 나눔 제안 → 「ㄱㄱ」(12-14) · A 꼴만 · 보이는 것만 실물 자를 세우고 지금 망 기준점</dd></div><div><dt>코드</dt><dd></dd></div></dl><div class="표"><table class="가설"><thead><tr><th>가설</th><th>주장</th><th>결과</th><th>근거</th></tr></thead><tbody><tr><td>m2-H188</td><td>실물 장부 A 꼴에서 지금 망(tr0422)은 우연 수준보다 0.05 이상 더 디테일을 잡는다</td><td class="결과 지지">지지</td><td>잼.json(데이터 세션 · 관문 도장 0f58d07c · 완료_데이터.json · 64 초) — tr0422 + 다듬 A 꼴 잡음 0.3441(107/311) · 섞어 바닥 0.209 · 배관 통과 · tr0423 재현 0.16</td></tr></tbody></table></div></header><h2>분석</h2>
+<h3>한 줄로</h3>
+<p><strong>물음</strong>: 실물 장부 v2 에서 A 꼴(덧붙인 돌기 · 슬롯·창 · 구멍 · 포켓)만 세면, 지금 망이 예측을 영역끼리 섞은 우연보다 위로 디테일을 잡나?</p>
+<p><strong>답</strong>: 결과 전 문턱대로 <strong>지지</strong>다. tr0422 망(+ 다듬)의 A 꼴 잡음은 0.3441 이고, 섞어 바닥 0.209 를 빼면 0.135 [0.0891, 0.1823] 이다. 그런데 같은 개수 · 같은 꼴을 자기 몸 위 아무 데나 둔 바닥보다는 0.0338 높을 뿐이다. 이긴 몫은 대부분 「몸 위에 예측을 촘촘히 깐 것」이다.</p>
+<h3>왜 이 실험을 했나</h3>
+<p>tr0423 ~ 0426 에서 장부 v2 좁 판 점수는 0.05 ~ 0.12 였고 맞은 수는 한 자리였다. 장부에는 지금 어휘로는 못 그리는 몸통 · 부품 층 꼴과 어려운 꼴이 섞여 있었다. 사용자가 「phase4로 넘어가자고」 했고, 지금 어휘로 덮이는 A 꼴만 따로 세운 자가 서는지 먼저 봤다. 우리 목표는 view 모음에서 파츠별 CAD code 를 뽑는 것이다.</p>
+<h3>바꾼 것 하나</h3>
+<p>tr0423 장부채점(좁 판)의 꼴 대응만 A 꼴로 좁혔다. 망 셋 · 다듬기 · 정사영 · 칸 대응표는 tr0423 과 같다. 학습은 하지 않았다.</p>
+<h3>결과</h3>
+<p><img alt="빨간 막대(실제)가 회색(섞어 바닥)보다는 한참 높지만 파랑(제자리 무작위) · 초록(꼴 지움)과는 거의 붙어 있다" src="결과_pc.png" /></p>
+<div class="표"><table>
+<thead>
+<tr>
+<th>tr0422 + 다듬</th>
+<th>값</th>
+<th>문턱</th>
+<th>넘었나</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 꼴 잡음 − 섞어 바닥</td>
+<td>0.135 [0.0891, 0.1823]</td>
+<td>지지 ≥ 0.05 · 아래 끝 &gt; 0</td>
+<td>넘음</td>
+</tr>
+<tr>
+<td>실제 − (가) 제자리 무작위</td>
+<td>0.0338 [0.0021, 0.071]</td>
+<td>막음 &lt; 0.03 · 반대 기각 ≥ 0.05</td>
+<td>사이</td>
+</tr>
+<tr>
+<td>실제 − (나) 꼴 지움(전부 보스)</td>
+<td>0.0225 [−0.0258, 0.0782]</td>
+<td>막음 = (나) ≥ 실제</td>
+<td>안 막음</td>
+</tr>
+</tbody>
+</table></div>
+<p>「잡음」은 장부 칸(화면 3 × 3) 안에 대응 꼴 예측이 하나라도 있으면 맞힌 것으로 센다. 배관은 정답 1 · 빈 0 으로 섰고 tr0423 의 0.16 도 다시 나왔다.</p>
+<h3>왜 이렇게 나왔나</h3>
+<p><strong>확인한 것</strong></p>
+<ul>
+<li>tr0422 는 영역마다 예측을 7.608 개 낸다. 섞어 바닥은 다른 물체의 예측이라 몸 밖으로도 떨어지지만, (가)는 자기 몸 위에 둔다. 그래서 (가)가 0.3103 으로 섞어 바닥 0.209 보다 훨씬 높다. 검토는 바닥뺀 0.135 중 약 0.10 이 이 깔기 몫이라고 셌다.</li>
+<li>꼴별로 갈린다. 덧붙인 돌기 0.563 · 구멍 0.4462 는 높고, 포켓 0.1026 · 슬롯·창 0.0385 는 낮다.</li>
+<li>영역 안에서 꼴만 섞어도 실제보다 0.010 낮을 뿐이었다(검토). 꼴을 읽는 몫은 거의 없다.</li>
+<li>삼단120 은 예측이 영역마다 2.029 개라 날 잡음 0.2315 로 낮다. 날 잡음 차 tr0422 − 삼단120 = 0.1125 는 예측 수 차이 탓이다. 우연을 짝지어 빼면 삼단 − tr0422 = +0.031 [−0.007, 0.069] 로 0 을 걸친다(검토).</li>
+</ul>
+<p><strong>짐작 (아직 확인 안 함)</strong></p>
+<ul>
+<li>자리는 가운데 칸 밖에서만 약하게 아는 것 같다. 가운데 칸 B2 에서는 실제가 우연보다 −0.043 이었다(검토).</li>
+</ul>
+<h3>한계</h3>
+<ul>
+<li>칸이 굵다. 몸 위 아무 점이 한 항목 칸에 걸릴 확률이 평균 0.27, 가운데 칸은 0.47 이다. 정밀도 벌점이 없어 예측을 많이 내는 망이 이긴다.</li>
+<li>꼬리표 311 개는 전부 서브에이전트가 달았고 42 % 가 「짐작」이다. 사람 확인은 아직 없다.</li>
+<li>막음 문턱(0.03)과 실제 − (가) 0.0338 사이가 0.004 로 얇다.</li>
+<li>칸 단위라 자리 · 숫자 정밀도는 못 잰다.</li>
+</ul>
+<h3>배운 것과 다음</h3>
+<p><strong>섞어 바닥은 지지만, 실물에서 망이 A 꼴의 자리 · 꼴을 읽는 몫은 몸 위에 깐 우연보다 0.034 위뿐이다. 이 자의 날 잡음으로는 망을 비교할 수 없다.</strong></p>
+<ol>
+<li>주 자를 항목마다 우연(1 − (1 − p)^n)을 뺀 잡음으로 바꾸고 영역 붓스트랩으로 짝 비교한다.</li>
+<li>망마다 영역당 예측 수를 같은 k 개로 맞춘 짝 비교를 한다.</li>
+<li>바탕은 바꾸지 않는다.</li>
+</ol>
+<h2>검토</h2>
+<h1>tr0432 맥락 없는 검토 (12-14)</h1>
+<p>읽은 것: 카드.yaml · 결과 전 카드(0f58d07c) · 반대가설.yaml · 이론검사.yaml · 실물A꼴.py · 잼.json · 전부.log · 결과_pc.png · 자검사/장부A꼴잡음.json · 장부v2/자검사A꼴.py · tr0423 장부채점.py · 디테일장부_v2.json.
+파일은 고치지 않았다. 덧붙여 잰 숫자는 캐시(G:/art2real_배열/장부A꼴432/*.npz)를 읽기만 하는 스크립트로 냈다(망은 다시 돌리지 않음). 스크립트는 C:/Users/zesky/AppData/Local/Temp/claude/s/800264901642/scratchpad/rev432.py 이다.</p>
+<h2>1. 채점이 결과 전 카드대로인가 · 버그</h2>
+<ul>
+<li><strong>카드 차이</strong> [잼]: 결과 전 카드와 지금 카드를 비교하면 결과 칸(결과 · 잼 · 구간 · 근거 · 판정 · 세줄 · 결과대조)만 더해졌다. 설정 · 문턱 · 대조 정의는 그대로다.</li>
+<li><strong>A 꼴 대응</strong> [잼]: 자검사A꼴.py 의 A대응이 카드 「바꾼 것」과 글자 그대로 같다(보스 → 보스·기둥·돔 · 슬롯·창 → 슬롯·홈 · 구멍 → 구멍·카운터보어 · 포켓 → 포켓). 대응 검사 [0, 1, 0]이고 오라클 1 · 빈 0 · 화면 밖 0 이다. 실물A꼴.py 의 <code>맞음</code> 은 채점1 과 같다는 단언(차 &lt; 6e-5)을 통과했고, tr0423 재현도 0.16 으로 맞는다.</li>
+<li><strong>섞어 바닥</strong> [잼]: 제자리 없는 순열 200 번(rng 0)의 가운데값이다. H 행렬의 열을 색인하는 방식인데, 순열마다 다시 채점하는 것과 같은 결과가 나온다. 붓스트랩에서 바닥으로 빼는 값은 가운데값이 아니라 영역별 순열 평균이라 점 추정과 기준이 조금 다르다. 0.135 와 판정은 바뀌지 않는다.</li>
+<li><strong>(가) 제자리 무작위</strong> [잼]: 영역마다 같은 개수 · 같은 꼴을 두고, 자리만 view 4 장 실루엣 모두 안(시각 껍질)의 3D 균일 점으로 다시 뽑는다(씨 20 개의 가운데값). 시뮬레이션과 별개로 해석식 1 − (1 − p)^n 도 계산했다. p = 껍질 점이 그 항목 칸에 떨어지는 몫이고, n = 그 영역의 대응 꼴 예측 수다. 해석식은 0.304, 시뮬레이션은 0.310 으로 맞다. 그러므로 구현은 맞다.</li>
+<li><strong>(나) 꼴 지움</strong> [잼]: 예측 꼴을 전부 보스로 바꾸는 구현이 카드와 같다. 다만 이 조작은 「꼴 정보를 지운」 것이 아니라 「상수 꼴 추측」이다. 보스 항목이 129/311 이라서 그 비율에 점수가 좌우된다. 공정한 꼴 지움은 영역 안에서 꼴만 섞는 것이다(자리는 그대로). 그렇게 재면 tr0422 는 0.334(씨 20 개 가운데값)로 실제 0.344 보다 0.010 낮을 뿐이다. 결론은 (나)와 같다: 꼴을 읽는 몫은 0.01 ~ 0.02 정도다.</li>
+<li><strong>(가) 실루엣 정의를 바꾼 것</strong> [잼]: 밝기 &lt; 255 중 깊이 = 0 인 화소는 0.078 % 뿐이라, 이 정의 변경은 숫자에 영향이 없다. 결과 전에 정했고 바닥을 쉽게 만든 쪽도 아니니 공정하다. 남은 차이는 따로 있다 [짐작]. (가)는 예측을 100 % 껍질 안에 두는데, 실제 예측은 82 % 만 껍질 안에 있다. 그래서 (가)가 실제보다 몸에 더 몰려 있고, 그만큼 실제 − (가)가 조금 작게 나왔을 수 있다. 크기는 재지 않았다.</li>
+<li><strong>판정을 바꿀 버그</strong> [잼]: 찾지 못했다. 0.135 ≥ 0.05 이고 아래 끝 0.089 &gt; 0 이므로 지지다. 반대 가름도 카드 문턱 그대로 적용됐다. 0.0338 ≥ 0.03 이라 결론을 막지 않고, 0.3215 &lt; 0.3441 이다. 다만 두 가지가 얇다.</li>
+<li>막음 문턱(0.03)과의 거리가 0.004 이고, 실제 − (가)의 아래 끝은 0.002 다.</li>
+<li>반대가설.yaml 의 「지금방향이면」은 실제 − (나)의 아래 끝 &gt; 0 을 요구했다. 카드는 점 추정(실제 &gt; (나))만 옮겼다. 그 구간 [−0.026, 0.078]은 0 을 걸친다. 카드 문턱 안에서는 맞는 판정이지만, 반대 쪽 기준으로는 꼴 쪽이 「못 가름」이다.</li>
+</ul>
+<h2>2. 섞어 바닥 대 (가) — 「A 꼴을 잡는다」 에 맞는 바닥</h2>
+<ul>
+<li>[잼] 맞는 바닥은 (가)다. 섞어 바닥은 다른 물체의 예측을 가져오기 때문에 몸 밖으로 떨어지는 몫이 생긴다. 그래서 「이 물체 몸 위에 찍었다」는 아주 싼 정보까지 디테일 잡음으로 계산된다. 실제로 tr0422 의 섞어 바닥은 0.209 이고 (가)는 0.310 이다. 바닥뺀잡음 0.135 중 약 0.10 은 「자기 몸 위에 7.6 개를 깔았다」만으로 나오는 몫이다.</li>
+<li>[잼] 실제 − (가) = 0.034 [0.002, 0.071]은 「같은 개수 · 같은 꼴을 몸 위 아무 데나 둔 것보다, 실제 자리에 둔 것이 311 항목 중 약 10 개를 더 맞혔다」는 뜻이다. 항목을 나눠 보면 이 몫은 전부 가운데 칸 밖에서 나온다. 가운데 칸 B2(전체의 35 %)에서는 해석식 기준 실제 − 우연이 −0.043 이고, 나머지 칸에서는 +0.084 다. 삼단도 B2 −0.016, 나머지 +0.118 로 같은 모양이다.</li>
+<li>[짐작] 그러니 「실물에서 A 꼴을 잡는다」는 「가운데가 아닌 곳에서 자리를 약하게 안다」까지만 말할 수 있다. 꼴은 거의 모른다(1 의 영역 안 꼴 섞기에서 0.01).</li>
+</ul>
+<h2>3. 장부 자 자체의 흠</h2>
+<ul>
+<li><strong>칸이 굵다</strong> [잼]: 칸은 물체 상자가 아니라 화면 128² 를 3 × 3 으로 나눈 것이다(가운데값 46 px). 몸 위 아무 점이 한 항목의 칸에 들어갈 확률 p 는 가운데값 0.23 · 평균 0.27 이고, B2 에서는 0.47 이다.</li>
+<li><strong>예측 수가 점수를 산다</strong> [잼]: p 로 계산하면, 꼴을 무시할 때 예측 n 개 중 하나라도 칸에 걸릴 우연은 n = 1 에서 0.27, 2 에서 0.43, 4 에서 0.60, 7.6 에서 0.74 다. tr0422 의 꼴 무관 실제 잡음은 0.81 로 이 우연보다 조금 높을 뿐이다. 「하나라도 있으면 잡음」에 정밀도 벌점이 없으니, 예측을 많이 내는 망이 이긴다.</li>
+<li><strong>꼬리표</strong> [잼]: 장부 v2 A 꼴 311 개는 전부 판정자가 「서브에이전트」이고 출처는 「장부 v2 눈 꼬리표」다. 사람 꼬리표가 아니다(카드의 판정범위 문구와 다르다). 131 개(42 %)는 확신이 「짐작」이고, 같은 칸에 항목이 둘 이상인 칸이 22 개다. [잼] 확실 항목만 보면 tr0422 는 실제 0.378 대 우연 0.331, 짐작 항목은 0.298 대 0.268 이다.</li>
+<li><strong>4 단 망 비교에 써도 되나</strong> [짐작]: 날 잡음 그대로는 안 된다. 예측 수가 다른 망끼리는 날 잡음이 예측 수를 잰다. 우연을 뺀 값으로는 쓸 만하다.</li>
+<li><strong>고칠 것 하나</strong> [잼으로 근거 · 제안은 짐작]: 주 자를 항목마다 우연을 뺀 잡음으로 바꾼다. 식은 실제 − (1 − (1 − p_항목)^n_대응꼴)이고, 영역 붓스트랩으로 짝 비교한다. 해석식이라 씨가 필요 없고, 캐시만 있으면 초 단위로 계산된다. 예측 수가 다른 망 사이의 차이도 자동으로 보정된다. (이 자의 B2 칸은 우연이 0.47 이라 정보가 거의 없다. 따로 보고하거나 빼는 것도 같이 검토할 만하다.)</li>
+</ul>
+<h2>4. 삼단(2 개/영역) 대 tr0422(7.6 개) — 이 숫자로 어느 망이 나은가</h2>
+<ul>
+<li>[잼] 날 잡음 차 0.1125 <a href="tr0422 우위">0.056, 0.168</a>은 예측 수 차이 때문이다. 둘의 예측당 효율(잡음 ÷ 영역당 예측 수)은 0.045 대 0.114 다.</li>
+<li>[잼] 카드의 0.074 대 0.034 는 각자의 구간만 있고 짝 비교가 아니다. 해석식 우연을 뺀 몫을 같은 영역 붓스트랩으로 짝지어 보면, 삼단 − tr0422 = +0.031 [−0.007, 0.069]이고 구간이 0 을 걸친다.</li>
+<li>[잼] 대응 꼴 예측이 하나 이상 있는 항목만 보면 삼단은 0.511 대 우연 0.354(+0.156, n = 141), tr0422 는 0.566 대 0.500(+0.066, n = 189)이다. 이것도 짝 구간을 내지 않은 값이다.</li>
+<li>결론 [짐작]: 이 숫자로는 「실물에서 어느 망이 낫다」고 말할 수 없다. 예측 하나하나의 자리 정보는 삼단 쪽으로 기울어 보이지만, 유의하지 않다. 세줄의 「삼단은 자리 읽는 몫 0.074 로 더 큼」은 짝 비교 없이 쓰면 안 된다.</li>
+</ul>
+<h2>5. 다음으로 가장 싸고 큰 것 하나</h2>
+<ul>
+<li>[짐작] <strong>예측 수를 맞춘 짝 비교</strong>를 한다. 세 망 모두 영역마다 같은 k 개(1 · 2 · 4)의 예측을 신뢰도 순으로 남기고, 3 의 「우연 뺀 잡음」을 영역 붓스트랩으로 짝지어 비교한다.</li>
+<li>비용: 캐시에는 argmax 꼴과 자리만 있고 신뢰도가 없다. 그래서 GPU 추론을 한 번 더 해야 한다(지난번에 세 망 합쳐 64 초).</li>
+<li>얻는 것: 4 의 「어느 망이 나은가」와, 이 자가 4 단 비교에 쓸 만한지가 한 번에 갈린다.</li>
+<li>더 싼 대안: 신뢰도 없이 k 개를 무작위로 남기면 GPU 없이 지금 캐시만으로 바로 돌릴 수 있다. 대신 망의 순위 정보는 버리게 된다.</li>
+</ul></main></body></html>
