@@ -1,0 +1,314 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>실험 m2_tr0434_h190_실물CAD</title><style>
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap");
+:root{--paper:#f6f4ef;--sheet:#fffdf8;--ink:#1d2129;--muted:#585e68;--rule:#dcd7cc;--soft:#ece8de;--pass:#1f7a3e;--pass-bg:#e3f1e6;--fail:#b3261e;--fail-bg:#f7e2de;--tool:#8a5f00;--tool-bg:#f6ecd4;--line1:#2d5fa8;--line2:#c0661b}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Pretendard Variable",Pretendard,"Malgun Gothic",system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all}
+::selection{background:#1d2129;color:#fffdf8}
+a{color:var(--line1);text-underline-offset:3px}a:focus-visible{outline:2px solid var(--line1);outline-offset:2px;border-radius:2px}
+main{max-width:1040px;margin:0 auto;padding:56px 32px 96px}
+header{padding-bottom:28px;border-bottom:1px solid var(--rule);margin-bottom:8px}
+h1{font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.15;letter-spacing:-.025em;margin:0 0 10px;font-weight:800;text-wrap:balance}
+.lead{font-size:1.15rem;color:var(--muted);margin:0 0 22px;max-width:62ch;text-wrap:pretty}
+.판정{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:1.05rem;padding:7px 14px 7px 11px;border-radius:999px}
+.판정 svg{width:18px;height:18px}.통과{color:var(--pass);background:var(--pass-bg)}.실패{color:var(--fail);background:var(--fail-bg)}.탐색{color:var(--tool);background:var(--tool-bg)}
+dl.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 28px;margin:26px 0 0}
+dl.meta div{min-width:0}dl.meta dt{font-size:.82rem;color:var(--muted)}dl.meta dd{margin:2px 0 0;font-weight:600;overflow-wrap:anywhere}
+h2{font-size:1.35rem;letter-spacing:-.015em;margin:56px 0 14px;font-weight:750}
+h3{font-size:1.02rem;margin:30px 0 8px;font-weight:700}
+p,li{max-width:72ch}
+.표{overflow-x:auto;margin:6px 0 4px;border:1px solid var(--rule);border-radius:10px;background:var(--sheet)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{padding:9px 14px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--soft)}
+th:first-child,td:first-child{text-align:left}tr:last-child td{border-bottom:0}
+thead th{font-size:.8rem;font-weight:600;color:var(--muted);background:var(--paper);border-bottom:1px solid var(--rule)}
+td.결과{text-align:center}td.결과 span{display:inline-flex;width:24px;height:24px;border-radius:50%;align-items:center;justify-content:center}td.결과 svg{width:15px;height:15px}
+td.결과 .o{color:var(--pass);background:var(--pass-bg)}td.결과 .x{color:var(--fail);background:var(--fail-bg)}
+.차{color:var(--muted);font-size:.88rem}
+.주석{font-size:.88rem;color:var(--muted);margin:8px 2px 0}.주석 code{overflow-wrap:anywhere}
+.줄글{display:flex;flex-wrap:wrap;gap:6px 26px;margin:4px 0}.줄글 b{font-weight:700}.줄글 span{color:var(--muted)}
+figure{margin:18px 0 0}figure img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:10px;background:#fff}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:8px}
+.곡선{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:14px 12px 6px}
+.곡선 svg{display:block;width:100%;height:auto}.곡선 text{font:15px "Pretendard Variable",Pretendard,sans-serif;fill:var(--muted)}
+.사람{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:6px 22px}
+.사람 ul{padding-left:1.1em}.사람 li{margin:8px 0}.비어{color:var(--muted);font-style:italic;padding:12px 0}
+code,pre{font-family:"JetBrains Mono",D2Coding,Consolas,monospace;font-size:.86rem}
+pre{background:#1d2129;color:#f3efe6;padding:16px 18px;border-radius:10px;overflow-x:auto;line-height:1.55}
+td.열{background:color-mix(in oklab,var(--line1) calc(var(--v)*1%),var(--sheet))}td.열.진{color:#fff}
+main{max-width:1240px;display:grid;grid-template-columns:300px minmax(0,1fr);column-gap:48px;align-items:start}
+main>*{grid-column:2}header{grid-column:1;grid-row:1/200;position:sticky;top:28px;border:1px solid var(--rule);border-radius:14px;background:var(--sheet);padding:24px 22px;margin:0}
+header h1{font-size:1.32rem;line-height:1.4;letter-spacing:-.01em;font-weight:750;margin-bottom:16px}header .lead{font-size:1rem}dl.meta{grid-template-columns:1fr 1fr;gap:12px 16px}main>h2:first-of-type{margin-top:0}
+@media (max-width:900px){main{display:block}header{position:static;margin-bottom:8px}main>h2:first-of-type{margin-top:44px}}
+nav.뒤{margin:0 0 14px}nav.뒤 a{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:.9rem;color:var(--muted);text-decoration:none}nav.뒤 a:hover{color:var(--ink)}nav.뒤 svg{width:16px;height:16px}
+td.왼{text-align:left;white-space:normal}tr.깊2 td:first-child{padding-left:30px;color:var(--muted)}.흐름{max-width:72ch}ul.목표 li{max-width:72ch;margin:6px 0}ul.고리{list-style:none;padding:0;margin:0;display:grid;gap:8px}ul.고리 li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:baseline;padding:10px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--sheet)}ul.고리 li span{font-weight:700}ul.고리 a{overflow-wrap:anywhere}ul.고리 em{color:var(--muted);font-style:normal}
+article.분석{max-width:70ch;font-size:1.02rem;line-height:1.8}article.분석 h3{font-size:1.12rem;margin:28px 0 8px}article.분석 p{margin:0 0 14px}article.분석 ul,article.분석 ol{margin:0 0 14px;padding-left:1.3em}article.분석 li{margin:4px 0}article.분석 img{max-width:100%;height:auto;border:1px solid var(--rule);border-radius:10px;margin:8px 0 4px}article.분석 em{color:var(--muted)}article.분석 figure{margin:8px 0 18px}article.분석 figcaption{font-size:.95rem;color:var(--ink);font-weight:600;margin-top:6px;padding-left:10px;border-left:3px solid var(--rule)}article.분석 table{border-collapse:collapse;margin:0 0 14px}article.분석 td,article.분석 th{border-bottom:1px solid var(--rule);padding:6px 12px;text-align:left}
+.명제{margin:0 0 12px;color:var(--muted);font-size:.95rem;max-width:72ch}.명제 span{font-weight:700;color:var(--ink);margin-right:6px}.쇼츠틀{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start}.쇼츠{width:260px;max-width:100%;border-radius:12px;border:1px solid var(--rule);background:#000}.쇼츠글 td{white-space:normal}@media (max-width:640px){.쇼츠틀{grid-template-columns:1fr}}.구조틀{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:12px;overflow-x:auto}.구조도{display:block;width:100%;min-width:720px;height:auto}.구조틀{background:#fbfaf6}.구조도 text{font-family:inherit;fill:var(--ink)}.구조도 .제{font-size:15px;font-weight:700}.구조도 .작{font-size:12px;fill:var(--muted)}.구조도 .작진{font-size:13px;font-weight:600}.구조도 .묶{font-size:13px;font-weight:600;fill:var(--muted)}
+@media (max-width:640px){main{padding:32px 16px 64px}th,td{padding:8px 10px}h2{margin-top:44px}}
+.실험번호{color:var(--muted);margin:0 0 6px;font-weight:600}.목표줄{margin:0 0 10px;padding:8px 12px;border-radius:8px;background:#eef1f6;font-size:14px;line-height:1.5}.목표줄.경고{background:#fff4e5;border-left:4px solid #ec8a12}.판정{display:block;border-radius:10px;padding:10px 14px;font-weight:600;line-height:1.55;max-width:none}details{margin-top:18px}summary{cursor:pointer;font-weight:700}ul.결정 li{margin:8px 0}td.결과{font-weight:700;white-space:nowrap}td.지지{color:#1f7a3e}td.기각{color:#b42318}td.일부{color:#b25e09}td.약함{color:#b25e09}td.보류{color:#3d5a80}td.미검증{color:var(--muted)}img{max-width:100%;height:auto;border:1px solid var(--rule);border-radius:8px;background:#fff}</style></head><body><main><header><p class="실험번호">실험 m2_tr0434_h190_실물CAD</p><p class="목표줄 경고">목표 G1.2 view 모음 → 파츠별 CAD code(CadQuery · 그 전 「3 면도 → 파츠별 CAD」 · 지금 M2 는 위 · 앞 · 옆 고정 세 장만 받음 → 아무 각도 N 장으로 바꿀 것 · 11-20) · G1 첫 제품 — 피규어 · 메카 사진 여러 장 + 치수 → 숨은선 3 면도 + 파츠별 CAD · G0 임의의 이미지 → CAD 코드 · 빌린 가정 1: 정답3D · 갚는 계획: 지지면 실물 CAD 자를 4 단 기본 자로(망 비교 · 학습) · 기각이면 지금 망은 실물 부품 구멍 · 돌기에서 몸 위 무작위 수준 → 다음은 실물 분포 맞춘 합성 데이터 · 목표 시험지 값: 안 잼 (!)</p><h1>사람이 설계한 실물 CAD 부품(Fusion 360 · 400)에서 CAD 면으로 뽑은 구멍 · 원통 돌기 정답으로 재면, 지금 망이 보이는 디테일을 같은 꼴을 몸 위 무작위 자리에 둔 것보다 더 맞히는가?</h1><p class="판정 탐색">판정 · 보류 — tr0422 + 다듬 보이는 디테일 맞음 0.035(5/143) − (가) 0.0 = 0.035 [0.0063, 0.0787](0.01 &lt; 0.035 &lt; 0.05) · 반대 가름 — 실제 − (다) 겉면 무작위 0.035(아래 끝 0.0063 &gt; 0 · ≥ 0.03) → 반대 기각 조건 맞음 · 단 (가) · (다) 둘 다 씨 20 모두 0(자리 0.03 · 지름 1 화소 자에서 무작위는 한 번도 안 맞음)이라 바닥이 차이를 못 줌 · k = 1 실제 0.007 · 망 셋 — 대조1 0.028 · 삼단 0.0699 [0.0301, 0.1233](대조1 − 삼단 −0.042 [−0.081, −0.007]) · 꼴만 맞음 0.43 ~ 0.52 · 자리만(숫자 안 봄) 0.03 ~ 0.07 · 지름 ≤ 6 화소 16 개는 셋 다 0 · tr0422 예측 꼴 기둥 449 · 리브 313 · 돔 270 · 보스 234(정답 꼴 밖 2.6 개/부품) · 디테일 없는 부품에도 3.5 개/부품 · 합성 3 단 같은 자 0.3747 · 그림</p><p class="목표줄">판정범위 · 실물 장부 — Fusion 360 Gallery 부품 400(조립 219 · 연구 평가만 · 공개 안 함) · 디테일 있는 부품 128 · 구멍 521 · 원통 돌기 75 중 보이는 것(디보 ≥ 10 시점 하나 이상) · 정답 = CAD 원통 면 인식(사람 · AI 판단 없음)</p><p class="목표줄 경고">얼린 자료 Y.json 를 연 곳 24 · m2_tr0375_h131_쉬운세트 · m2_tr0376_h132_학습안정 · m2_tr0377_h133_해상도 · m2_tr0378_h134_view입력 · m2_tr0379_h135_깊이view · m2_tr0380_h136_시점합치기 · m2_tr0381_h137_고정시점 · m2_tr0382_h138_시점여덟 · m2_tr0384_h140_각도섞기 · m2_tr0385_h141_긴학습 · m2_tr0386_h142_교차채점 · m2_tr0392_h148_자다시 · m2_tr0394_h150_둘째단 · m2_tr0395_h151_크기외움 · m2_tr0396_h152_둘째단긴학습 · m2_tr0402_h158_렌더틀둘째단 · m2_tr0410_h166_여러시점 · m2_tr0411_h167_긴학습240 · m2_tr0412_h168_여덟시점 · m2_tr0413_h169_증강대조 · m2_tr0422_h178_보이는것만 · m2_tr0423_h179_실물닮은합성 · m2_tr0424_h180_섞어배우기 · 진단_m1디테일선</p><p class="목표줄 경고">얼린 자료 X.npy 를 연 곳 43 · m2_tr0374_h130_실물짝 · m2_tr0375_h131_쉬운세트 · m2_tr0376_h132_학습안정 · m2_tr0377_h133_해상도 · m2_tr0379_h135_깊이view · m2_tr0380_h136_시점합치기 · m2_tr0381_h137_고정시점 · m2_tr0382_h138_시점여덟 · m2_tr0383_h139_주의지도 · m2_tr0384_h140_각도섞기 · m2_tr0385_h141_긴학습 · m2_tr0386_h142_교차채점 · m2_tr0387_h143_덮임층 · m2_tr0388_h144_교차주의 · m2_tr0389_h145_부류표 · m2_tr0394_h150_둘째단 · m2_tr0395_h151_크기외움 · m2_tr0396_h152_둘째단긴학습 · m2_tr0397_h153_학습자리오차 · m2_tr0398_h154_새시점 · m2_tr0400_h156_기준점다듬기 · m2_tr0401_h157_렌더틀자리 · m2_tr0402_h158_렌더틀둘째단 · m2_tr0403_h159_숫자다듬기 · m2_tr0404_h160_씨둘 · m2_tr0405_h161_기하숫자 · m2_tr0406_h162_숫자자감사 · m2_tr0408_h164_학습디테일 · m2_tr0410_h166_여러시점 · m2_tr0411_h167_긴학습240 · m2_tr0412_h168_여덟시점 · m2_tr0413_h169_증강대조 · m2_tr0414_h170_숫자조각 · m2_tr0415_h171_절대깊이 · m2_tr0418_h174_몸통맞추기 · m2_tr0419_h175_디테일맞추기 · m2_tr0422_h178_보이는것만 · m2_tr0423_h179_실물닮은합성 · m2_tr0424_h180_섞어배우기 · m2_tr0425_h181_같은칸수 · m2_tr0426_h182_여럿뽑기천장 · m2_tr0431_h187_망인가자인가 · m2_tr0432_h188_실물A꼴자</p><p class="목표줄">얼린 자료 규칙.md 를 연 곳 1 · 진단_부품</p><dl class="meta"><div><dt>종류</dt><dd>진단</dd></div><div><dt>쓰임새</dt><dd>장부 v2(3 × 3 칸)는 원래 꼬리표 · AI 합의 · 기하 셋 다 60 % 언저리로 엇갈려 정답이 못 섬 → 사용자 「1번 ㄱㄱ」(실물 CAD 에서 정답) · 「그냥 3시간짜리 해보고」 · 「ㄱㄱ」(12-14)</dd></div><div><dt>코드</dt><dd></dd></div></dl><div class="표"><table class="가설"><thead><tr><th>가설</th><th>주장</th><th>결과</th><th>근거</th></tr></thead><tbody><tr><td>m2-H190</td><td>실물 CAD 부품에서 지금 망은 보이는 구멍 · 원통 돌기를 몸 위 무작위보다 0.05 이상 더 맞힌다</td><td class="결과 보류">보류</td><td>잼.json(데이터 세션 · 관문 도장 870f7a46 · 완료_데이터.json · 76 초) — tr0422 + 다듬 보이는 디테일 맞음 0.035(5/143) · (가) 0.0(씨 20 모두) · 배관 통과</td></tr></tbody></table></div></header><h2>분석</h2>
+<h3>한 줄로</h3>
+<p><strong>물음</strong>: 사람이 설계한 실물 CAD 부품(Fusion 360 · 400 개)에서 CAD 원통 면으로 뽑은 구멍 · 원통 돌기를 정답으로 재면, 지금 망이 보이는 디테일을 같은 꼴을 몸 위 무작위 자리에 둔 것보다 더 맞히나?</p>
+<p><strong>답</strong>: 결과 전 문턱으로는 <strong>보류</strong>다. tr0422 망(+ 다듬)은 보이는 디테일 143 개 중 5 개를 맞혀 0.035 이고, 제자리 무작위(가)는 0.0 이다. 차 0.035 [0.0063, 0.0787] 는 기각선 0.01 보다 크고 지지선 0.05 보다 작다. 같은 자로 잰 합성 3 단 값 0.3747 의 10 분의 1 수준이다.</p>
+<h3>왜 이 실험을 했나</h3>
+<p>tr0432 · tr0433 의 장부(화면 3 × 3 칸)는 꼬리표 · AI 합의 · 기하가 서로 엇갈려 정답이 서지 않았다. 그래서 망끼리 가를 수 없었다. 사용자가 「1번 ㄱㄱ」 라고 해서 정답을 실물 CAD 에서 직접 뽑기로 했다. CAD 면에서 뽑으면 자리와 지름이 정확하니까 합성 때 쓰던 1 화소 자를 그대로 쓸 수 있다. 우리 목표는 view 모음에서 파츠별 CAD code 를 뽑는 것이다.</p>
+<h3>바꾼 것 하나</h3>
+<p>시험지를 실물 CAD 400 부품으로 바꿨다. 정답 칸은 구멍(카운터보어도 구멍으로 묶음)과 원통 돌기(기둥) 둘이다. 맞음 규칙(꼴 · 자리 0.03 · 방향 · 지름 1 화소 바닥 · 상대 0.2)은 tr0430 과 같다. 망 셋 · 다듬기 · 정규 · 시점 규칙도 같고, 학습은 하지 않았다.</p>
+<h3>결과</h3>
+<p><img alt="빨간 막대(실제)만 서 있고 무작위 바닥 두 개는 망 셋 모두 0 이다 · tr0422 막대가 지지 점선 아래에 있는 것을 보라" src="결과_pc.png" /></p>
+<div class="표"><table>
+<thead>
+<tr>
+<th></th>
+<th>tr0422</th>
+<th>대조1</th>
+<th>삼단120</th>
+<th>문턱</th>
+<th>넘었나</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>맞음</td>
+<td>0.035</td>
+<td>0.028</td>
+<td>0.0699</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>실제 − (가)</td>
+<td>0.035 [0.0063, 0.0787]</td>
+<td>0.028</td>
+<td>0.0699 [0.0301, 0.1233]</td>
+<td>지지 ≥ 0.05</td>
+<td>못 넘음(보류)</td>
+</tr>
+<tr>
+<td>실제 − (다) 겉면 무작위</td>
+<td>0.035</td>
+<td>0.028</td>
+<td>0.0699</td>
+<td>반대 기각 ≥ 0.03</td>
+<td>넘음(아래 참고)</td>
+</tr>
+</tbody>
+</table></div>
+<p>「맞음」 은 꼴 · 방향 · 자리 · 지름 넷이 동시에 맞아야 센다. (가)는 같은 꼴 · 개수 · 숫자를 view 4 장 실루엣 안 아무 3D 자리에, (다)는 겉면 아무 자리에 둔 것이다(씨 20 의 가운데값). 배관은 정답 1 · 빈 0 으로 섰다.</p>
+<h3>왜 이렇게 나왔나</h3>
+<p><strong>확인한 것</strong></p>
+<ul>
+<li>무작위 바닥이 아무것도 가르지 못했다. (가) · (다) 모두 2,860 번 시도 중 0 번 맞았다. 실물은 얇은 판이 많아 축마다 0.03 인 자리 문턱이 가운데 0.91 화소다(합성은 1.89). 그래서 「반대 기각 조건 맞음」 은 공허하게 충족된 것이고, 문턱 0.05 는 사실상 「절대 8/143」 문턱이다(검토).</li>
+<li>정답 규칙에 결함이 있었다. 관통 구멍의 정답 끝을 「축 + 쪽 끝」 으로 정했는데, 축 부호가 임의라 정답 끝이 카메라 반대쪽 면에 자주 놓였다. 보이는 정답 143 개 중 관통이 129 개다. 보이는 쪽 끝으로 바꾸면 tr0422 는 0.070 [0.028, 0.127], 삼단은 0.168 이 된다(검토 · 결과 뒤 값이라 판정에 쓰지 않음).</li>
+<li>그림의 #324 에서 정답이 옆면에 찍힌 것도 이 규칙 때문이다. 같은 축의 아래 끝이 앞면 위로 투영된 것이고, 부품 6 개를 다시 찍어 축 · 부호 · 상자 버그는 없음을 확인했다.</li>
+<li>망 쪽 막힘은 꼴이 가장 크다. tr0422 의 첫 틀림 80/143 이 꼴이다. 디테일 없는 부품에도 3.5 개/부품을 내고, 정답 꼴 밖 예측이 2.6 개/부품이다(기둥 449 · 리브 313 · 돔 270 · 보스 234). 지름 6 화소 이하 16 개는 망 셋 모두 0 이다.</li>
+<li>망끼리는 삼단120 이 대조1 보다 높다(−0.042 [−0.081, −0.007]). tr0422 − 삼단은 −0.035 [−0.0714, 0.0] 로 0 에 걸린다.</li>
+</ul>
+<p><strong>짐작 (아직 확인 안 함)</strong></p>
+<ul>
+<li>정답 · 자 쪽(양 끝 + 등방 자리)만 고쳐도 tr0422 0.13 ~ 0.15, 삼단 0.27 ~ 0.29 로 보인다(검토). 등방 자는 결과를 본 뒤 고른 대안이라 크기를 가늠하는 데만 쓴다.</li>
+<li>처음 master 짐작은 「지름이 4 화소쯤으로 작아서」 였다. 그런데 보이는 정답 대부분(127 개)은 6 화소보다 크다. 작은 지름은 주된 막힘이 아닌 듯하다.</li>
+</ul>
+<h3>한계</h3>
+<ul>
+<li>보이는 디테일 143 개 · 부품 64 개로 표본이 작고 씨는 하나다.</li>
+<li>정답은 원통 B-rep 인식이다. 슬롯 · 상자 돌기 · 포켓은 정답에 없어서 망이 찍으면 가짜로 센다. 실물에서 인식기가 놓치는 비율은 재지 않았다.</li>
+<li>보임 모름 74 개 · 16 칸 밖 211 개는 뺐다. 기계 부품 위주라 피규어가 아니다.</li>
+<li>판정은 결과 전 규칙 그대로 둔다. 정답 규칙 결함으로 망 능력의 절반쯤만 잰 값일 수 있다.</li>
+</ul>
+<h3>배운 것과 다음</h3>
+<p><strong>실물 CAD 에서 지금 망은 0.035 로 보류다. 이 숫자는 정답 규칙 결함과 실물에서 너무 좁은 자리 문턱에 가려 있어서, 망만 탓할 수 없다. 바탕은 바꾸지 않는다.</strong></p>
+<ol>
+<li>정답 규칙을 결과 전에 고친다(관통 구멍은 보이는 쪽 끝 · 등방 자리 대조). 그리고 캐시된 망 셋을 다시 잰다(CPU 몇 분).</li>
+<li>그다음에도 남는 간격은 꼴 헷갈림(카운터보어 · 기둥 · 리브 · 보스 · 돔)이다. 실물 분포에 맞춘 합성으로 간다.</li>
+<li>바닥이 0 인 자에서는 무작위 대비 문턱이 뜻이 없다. 다음 카드에서는 천장 비율이나 느슨한 보조 자로 바닥을 잰다.</li>
+</ol>
+<h2>검토</h2>
+<h1>tr0434 맥락 없는 검토 (12-14)</h1>
+<p>읽은 것은 카드.yaml(결과 전 870f7a46 과 diff), 반대가설 · 이론검사, 실물CAD.py · 실물CAD디맞음.py, 잼.json, 결과_pc.png, 하네스/실물CAD(인식 · 만들기 · 상자 · 겉점 · 규칙.md · 자기시험_최종 · 통계), Y_어휘틀.json, 자검사, tr0430 보이는치수.py · tr0423 학습.py(틀 · 되돌려) · tr0371 합성.py(합성 구멍 규약)이다.
+다시 잰 스크립트와 그림은 scratchpad 에 있다(<code>검434.py</code> · <code>검434b.py</code> · <code>검434c.py</code> · <code>그림434.py</code> → <code>관통끝.png</code>, 경로는 C:\Users\zesky\AppData\Local\Temp\claude\s\800264901642\scratchpad). 저장소 파일은 고치지 않았다.</p>
+<h2>1. 채점이 결과 전 카드대로인가, 판정을 바꿀 버그가 있나</h2>
+<ul>
+<li><strong>[잼] 코드는 카드대로 채점한다.</strong> 결과 전 카드와 지금 카드의 차이는 결과 칸(결과대조 · 잼 · 구간 · 판정 · 세줄)뿐이고 규칙 칸은 바뀌지 않았다. 아래 항목은 모두 카드와 같다.</li>
+<li>맞음 규칙: 꼴 · 방향 · 자리(상자 틀 축마다 &lt; 0.03) · 지름(≤ max(0.2 × 정답, 0.0094))</li>
+<li>보임: 디 ≥ 10 인 시점 하나 이상. 디 −1 인 74 개와 16 칸 밖 211 개는 뺀다.</li>
+<li>정답 칸: 카운터보어 → 구멍, 원통돌기 → 기둥</li>
+<li>바닥 (가) · (다), k = 1, 부품 붓스트랩</li>
+<li>예측을 상자 틀로 되돌리는 <code>상자틀</code> 식은 tr0423 <code>되돌려</code> 와 같다. 정답 <code>Y_어휘틀</code> 의 자리 = Y 자리 × 메시 s + 메시 c 이고, 메시 상자도 같은 틀이다(상자.py 가 c · s 를 assert 한다). 디 인덱스와 Y 디테일 순서는 둘 다 지름 큰 순으로 맞는다. 펼침에 「줄」 이 없으니 칸 순서도 같다.</li>
+<li><strong>[잼] 판정값을 바꾸는 결함은 코드가 아니라 결과 전 정답 규칙에 있다.</strong> 규칙.md 2 절의 「관통이면 입구 = 축 + 쪽 끝」 이 그것이다.</li>
+<li>B-rep 원통 축의 부호는 임의라서, 관통 구멍의 정답 끝이 카메라 반대쪽 면에 놓이는 경우가 많다. 방향도 같이 뒤집힌다.</li>
+<li>보이는 정답 143 개 중 129 개(90 %)가 관통 구멍이다. 이 129 개 중 18 개는 정답 끝이 네 시점 어디에서도 앞을 보지 않고, 반대 끝은 앞을 본다. 디보 시점 기준으로는 31 개가 그렇다.</li>
+<li>합성 학습 데이터(tr0371 합성.py)에서는 구멍 자리 = 판 면 위 점이고 방향 = 판 쪽 바깥이다. 망은 「보이는 입구」 를 배웠다.</li>
+<li>
+<p>정답 끝을 「디보 시점에서 카메라를 향하는 끝」 으로 바꾸면(47 개가 바뀜) 값이 크게 오른다.</p>
+<div class="표"><table>
+<thead>
+<tr>
+<th>망</th>
+<th>지금</th>
+<th>보이는 끝 정답</th>
+<th>95 % 구간</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tr0422</td>
+<td>0.035</td>
+<td>0.070</td>
+<td>[0.028, 0.127]</td>
+</tr>
+<tr>
+<td>대조1</td>
+<td>0.028</td>
+<td>0.070</td>
+<td>—</td>
+</tr>
+<tr>
+<td>삼단120</td>
+<td>0.070</td>
+<td>0.168</td>
+<td>[0.103, 0.254]</td>
+</tr>
+</tbody>
+</table></div>
+</li>
+<li>
+<p>양 끝 OR 로 재면 tr0422 0.084, 삼단 0.196 이다. 다만 짝을 두 번 따로 지으므로 조금 낙관적인 값이다.</p>
+</li>
+<li><strong>[짐작] 판정 처리.</strong> 이 실험의 판정 「보류 0.035」 는 결과 전 규칙대로이므로 그대로 둔다. 하지만 이 숫자는 정답 규약 결함 때문에 망 능력의 약 절반만 잰 값이다. 고친 값 0.070 은 지지 문턱 0.05 를 넘지만 결과를 본 뒤 고친 것이므로 이 실험의 판정으로 쓰면 안 된다. 새 실험에서 규칙을 결과 전에 고쳐 다시 재야 한다.</li>
+</ul>
+<h2>2. 정답 좌표 · 인식(#324)</h2>
+<ul>
+<li><strong>[잼] #324 는 인식기가 놓친 것도, 좌표 변환 버그도 아니다. 위 1 의 관통 끝 규약 때문이다.</strong></li>
+<li>
+<h1>324 의 정답은 구멍 하나다. 자리 (0, 0.333, −0.125) = 판 아래면, 방향 −z, 관통, 지름 0.133, 깊이 0.25(= 판 두께), 상자 z ±0.145.</h1>
+</li>
+<li>윗면에 보이는 구멍이 바로 이 구멍의 위쪽 끝이다. 결과 그림에서 「옆면」 처럼 보이던 초록 동그라미는 아래면 끝이 앞면 위로 투영된 자리다.</li>
+<li><code>관통끝.png</code> 에 같은 축의 두 끝(초록 = 정답 끝, 하늘 = 반대 끝)을 렌더 위에 다시 찍었다. #324 · #21 · #49 · #27 에서 tr0422 의 「구멍」 예측이 하늘 네모(보이는 끝)에 거의 정확히 앉아 있다.</li>
+<li><strong>[잼] 변환 버그는 보이지 않는다(축 바뀜 · 부호 · 상자 가운데 · 최대 변).</strong> 6 부품 × 2 시점 모두에서 두 끝이 렌더의 구멍 축 위에 정확히 놓였다. 구멍 입구도 이미지의 구멍 타원과 맞았다. 축이 안 맞는 방향(최대 성분 &lt; 0.99)은 보이는 정답 중 3 개뿐이다.</li>
+<li><strong>[짐작] 실물에서 인식기가 놓치는 것은 이번에 재지 않았다.</strong> 후보는 다음 셋이다.</li>
+<li>B-spline 으로 저장된 구멍</li>
+<li>지름 &gt; 0.4 s</li>
+<li>다른 디테일에 잘려 각 &lt; π + 0.3 이 된 구멍</li>
+</ul>
+<p>자기시험(합성, 구멍 재현 0.96)은 실물 재현율을 보장하지 않는다. 다만 #324 는 이 경우가 아니다.</p>
+<h2>3. 바닥 (가) · (다) 가 씨 20 모두 0 인 것, 그리고 문턱 0.05</h2>
+<ul>
+<li><strong>[잼] 무작위가 사실상 맞을 수 없는 자다.</strong> 143 × 20 = 2,860 번 시도에서 0 번 맞았으므로 바닥률의 95 % 위 끝은 약 0.001 이다.</li>
+<li>무작위가 맞으려면 꼴 · 방향 · 지름 · 자리 넷이 동시에 맞아야 한다.</li>
+<li>자리 문턱은 상자 축마다 0.03 인데, 실물은 얇은 판이 많아 문턱이 아주 작다. 렌더 화소로 가장 얇은 축 문턱의 분위 10 / 50 / 90 이 실물은 0.33 / 0.91 / 2.28 화소이고, 합성(423 검증)은 0.86 / 1.89 / 2.74 화소다. 구멍 법선 축의 가운데값은 0.93 화소로, 1 화소보다 좁다.</li>
+<li>얇은 축 ÷ 긴 축 가운데값은 실물 0.28, 합성 0.57 이다.</li>
+<li><strong>[잼] 그래서 「실제 − (가)」 = 「실제」 이고 (다) 도 아무것도 가르지 못한다.</strong> 카드가 「반대 기각 조건 맞음」 으로 적은 것은 공허하게 충족된 것이다. 「가르지 못함」 으로 읽는 것이 맞다고 본다 [짐작].</li>
+<li><strong>[짐작] 문턱 0.05 에 대해.</strong></li>
+<li>카드 물음 「무작위보다 더 맞히는가」 에는 아래 끝 0.0063 &gt; 0 으로 이미 「예」 다.</li>
+<li>바닥이 0 이면 0.05 는 「절대 맞음 ≥ 8/143」 이라는 크기 문턱일 뿐 무작위 대비 문턱이 아니다.</li>
+<li>바닥이 0 인 자에서는 기준을 천장(정답 규약 · 자리 자가 공정할 때의 합성 값 0.375)에 대한 비율로 잡거나, 무작위가 맞을 수 있는 느슨한 보조 자(예: 등방 자리 문턱)에서 바닥을 재는 편이 정보가 있다.</li>
+<li>이번 판정에서 문턱을 바꾸지는 말 것.</li>
+</ul>
+<h2>4. 실물 0.035 대 합성 0.375, 막힌 곳</h2>
+<p>첫 틀림 까닭(tr0422, 보이는 143)은 다음과 같다 [잼].</p>
+<div class="표"><table>
+<thead>
+<tr>
+<th>까닭</th>
+<th>원래 규약</th>
+<th>양 끝 허용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>꼴</td>
+<td>80</td>
+<td>80</td>
+</tr>
+<tr>
+<td>방향</td>
+<td>32</td>
+<td>26</td>
+</tr>
+<tr>
+<td>자리</td>
+<td>21</td>
+<td>21</td>
+</tr>
+<tr>
+<td>지름</td>
+<td>4</td>
+<td>3</td>
+</tr>
+<tr>
+<td>짝 없음</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>맞음</td>
+<td>5</td>
+<td>12</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>정답 · 자 쪽 [잼]</strong> — 같은 망 출력에 규약만 바꾼 값</p>
+<div class="표"><table>
+<thead>
+<tr>
+<th>규약</th>
+<th>tr0422</th>
+<th>삼단120</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>원래</td>
+<td>0.035</td>
+<td>0.070</td>
+</tr>
+<tr>
+<td>보이는 끝 정답</td>
+<td>0.070</td>
+<td>0.168</td>
+</tr>
+<tr>
+<td>양 끝 OR</td>
+<td>0.084</td>
+<td>0.196</td>
+</tr>
+<tr>
+<td>등방 자리(0.03 × 최대 변)</td>
+<td>0.063</td>
+<td>0.126</td>
+</tr>
+<tr>
+<td>양 끝 + 등방</td>
+<td>0.133</td>
+<td>0.266</td>
+</tr>
+<tr>
+<td>+ 카운터보어 예측 = 구멍</td>
+<td>0.147</td>
+<td>0.287</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>이 표로 보면 정답 · 자 쪽 몫이 대략 0.035 → 0.13 ~ 0.15(tr0422), 0.07 → 0.27 ~ 0.29(삼단)이다.</li>
+<li>등방 자와 카운터보어 합침은 결과를 본 뒤 고른 대안이라, 판정용이 아니라 크기를 가늠하는 용도다 [짐작].</li>
+<li>정답 꼴의 90 % 가 관통 구멍인데, 합성은 대부분 막힌 구멍이었다(깊이 0.04 ~ 0.2). 이 분포 차이도 정답 쪽이 아니라 시험지 쪽 성질이다.</li>
+</ul>
+<p><strong>망 쪽 [잼]</strong></p>
+<ul>
+<li><strong>꼴이 가장 크다(80/143).</strong> 꼴이 틀린 짝에서 망이 낸 꼴은 카운터보어 22 · 기둥 15 · 리브 14 · 보스 12 · 돔 10 · 포켓 5 이다.</li>
+<li>보이는 정답이 있는 부품의 70 % 에서 망은 구멍 / 카운터보어를 하나 이상 내고, 42 % 에서 기둥을 낸다.</li>
+<li>디테일 없는 부품에도 3.5 개/부품을 내고, 정답 꼴 밖 예측이 2.6 개/부품이다. 실물 몸통 형상(필렛 · 원통 몸 · 곡면)을 돌기 · 리브 · 돔으로 읽는 것이다.</li>
+<li>삼단120 은 예측 수가 1.1 개/부품, 정답 꼴 밖이 0.67 개라 훨씬 덜하다.</li>
+<li><strong>자리:</strong> 꼴을 무시한 가장 가까운 예측까지의 3D 렌더 거리(양 끝 중 가까운 쪽)는 가운데값 7.4 화소다. 3 화소 안은 23 %, 6 화소 안은 43 % 다. 구멍을 「대략」 짚는 경우는 꽤 있지만, 1 화소 수준의 자 앞에서는 거의 떨어진다.</li>
+<li><strong>지름:</strong> ≤ 6 화소인 보이는 정답 16 개는 망 셋 모두 0 이다. 다만 보이는 정답 지름 가운데값은 10.1 화소로 합성(9.3)과 비슷하다. 그래서 지름 크기 자체가 주된 막힘은 아니다 [잼]. 작은 것 16 개는 표본이 너무 적다 [짐작].</li>
+</ul>
+<p><strong>[짐작] 정리:</strong> 정답 쪽(관통 끝 · 얇은 판 자리 문턱)이 0.035 의 약 3 ~ 4 배를 가리고 있다. 이를 걷어내도 남는 간격(0.13 ~ 0.29 대 0.375)의 대부분은 망이 실물 몸통에서 꼴을 헷갈리는 데서 온다.</p>
+<h2>5. 다음으로 가장 싸고 큰 것 하나</h2>
+<p><strong>[짐작] 정답 규약 고침 실험 하나.</strong> 망 출력이 캐시에 있으므로 CPU 몇 분이면 된다.</p>
+<ul>
+<li>관통 구멍의 정답 끝 = 디보 시점에서 카메라를 향하는 끝(동률이면 두 끝 모두 허용)으로 결과 전 규칙을 고친다.</li>
+<li>자리 문턱을 축마다 상자 비율에서 등방(최대 변 × 0.03)으로 바꾸는 대조를 같이 둔다.</li>
+<li>같은 망 셋, 같은 바닥으로 다시 잰다.</li>
+</ul>
+<p>이것이 「실물에서 자리를 못 짚는다」 는 지금 결론을 가장 크게 바꿀 수 있고(0.035 → 0.07 ~ 0.15), 「실물 분포에 맞춘 합성 학습」 같은 비싼 다음 단계를 고르기 전에 그 근거를 바로 세운다.</p></main></body></html>
