@@ -1,0 +1,228 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>실험 m2_tr0438_h194_관통끝고침</title><style>
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap");
+:root{--paper:#f6f4ef;--sheet:#fffdf8;--ink:#1d2129;--muted:#585e68;--rule:#dcd7cc;--soft:#ece8de;--pass:#1f7a3e;--pass-bg:#e3f1e6;--fail:#b3261e;--fail-bg:#f7e2de;--tool:#8a5f00;--tool-bg:#f6ecd4;--line1:#2d5fa8;--line2:#c0661b}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Pretendard Variable",Pretendard,"Malgun Gothic",system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all}
+::selection{background:#1d2129;color:#fffdf8}
+a{color:var(--line1);text-underline-offset:3px}a:focus-visible{outline:2px solid var(--line1);outline-offset:2px;border-radius:2px}
+main{max-width:1040px;margin:0 auto;padding:56px 32px 96px}
+header{padding-bottom:28px;border-bottom:1px solid var(--rule);margin-bottom:8px}
+h1{font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.15;letter-spacing:-.025em;margin:0 0 10px;font-weight:800;text-wrap:balance}
+.lead{font-size:1.15rem;color:var(--muted);margin:0 0 22px;max-width:62ch;text-wrap:pretty}
+.판정{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:1.05rem;padding:7px 14px 7px 11px;border-radius:999px}
+.판정 svg{width:18px;height:18px}.통과{color:var(--pass);background:var(--pass-bg)}.실패{color:var(--fail);background:var(--fail-bg)}.탐색{color:var(--tool);background:var(--tool-bg)}
+dl.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 28px;margin:26px 0 0}
+dl.meta div{min-width:0}dl.meta dt{font-size:.82rem;color:var(--muted)}dl.meta dd{margin:2px 0 0;font-weight:600;overflow-wrap:anywhere}
+h2{font-size:1.35rem;letter-spacing:-.015em;margin:56px 0 14px;font-weight:750}
+h3{font-size:1.02rem;margin:30px 0 8px;font-weight:700}
+p,li{max-width:72ch}
+.표{overflow-x:auto;margin:6px 0 4px;border:1px solid var(--rule);border-radius:10px;background:var(--sheet)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{padding:9px 14px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--soft)}
+th:first-child,td:first-child{text-align:left}tr:last-child td{border-bottom:0}
+thead th{font-size:.8rem;font-weight:600;color:var(--muted);background:var(--paper);border-bottom:1px solid var(--rule)}
+td.결과{text-align:center}td.결과 span{display:inline-flex;width:24px;height:24px;border-radius:50%;align-items:center;justify-content:center}td.결과 svg{width:15px;height:15px}
+td.결과 .o{color:var(--pass);background:var(--pass-bg)}td.결과 .x{color:var(--fail);background:var(--fail-bg)}
+.차{color:var(--muted);font-size:.88rem}
+.주석{font-size:.88rem;color:var(--muted);margin:8px 2px 0}.주석 code{overflow-wrap:anywhere}
+.줄글{display:flex;flex-wrap:wrap;gap:6px 26px;margin:4px 0}.줄글 b{font-weight:700}.줄글 span{color:var(--muted)}
+figure{margin:18px 0 0}figure img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:10px;background:#fff}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:8px}
+.곡선{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:14px 12px 6px}
+.곡선 svg{display:block;width:100%;height:auto}.곡선 text{font:15px "Pretendard Variable",Pretendard,sans-serif;fill:var(--muted)}
+.사람{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:6px 22px}
+.사람 ul{padding-left:1.1em}.사람 li{margin:8px 0}.비어{color:var(--muted);font-style:italic;padding:12px 0}
+code,pre{font-family:"JetBrains Mono",D2Coding,Consolas,monospace;font-size:.86rem}
+pre{background:#1d2129;color:#f3efe6;padding:16px 18px;border-radius:10px;overflow-x:auto;line-height:1.55}
+td.열{background:color-mix(in oklab,var(--line1) calc(var(--v)*1%),var(--sheet))}td.열.진{color:#fff}
+main{max-width:1240px;display:grid;grid-template-columns:300px minmax(0,1fr);column-gap:48px;align-items:start}
+main>*{grid-column:2}header{grid-column:1;grid-row:1/200;position:sticky;top:28px;border:1px solid var(--rule);border-radius:14px;background:var(--sheet);padding:24px 22px;margin:0}
+header h1{font-size:1.32rem;line-height:1.4;letter-spacing:-.01em;font-weight:750;margin-bottom:16px}header .lead{font-size:1rem}dl.meta{grid-template-columns:1fr 1fr;gap:12px 16px}main>h2:first-of-type{margin-top:0}
+@media (max-width:900px){main{display:block}header{position:static;margin-bottom:8px}main>h2:first-of-type{margin-top:44px}}
+nav.뒤{margin:0 0 14px}nav.뒤 a{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:.9rem;color:var(--muted);text-decoration:none}nav.뒤 a:hover{color:var(--ink)}nav.뒤 svg{width:16px;height:16px}
+td.왼{text-align:left;white-space:normal}tr.깊2 td:first-child{padding-left:30px;color:var(--muted)}.흐름{max-width:72ch}ul.목표 li{max-width:72ch;margin:6px 0}ul.고리{list-style:none;padding:0;margin:0;display:grid;gap:8px}ul.고리 li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:baseline;padding:10px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--sheet)}ul.고리 li span{font-weight:700}ul.고리 a{overflow-wrap:anywhere}ul.고리 em{color:var(--muted);font-style:normal}
+article.분석{max-width:70ch;font-size:1.02rem;line-height:1.8}article.분석 h3{font-size:1.12rem;margin:28px 0 8px}article.분석 p{margin:0 0 14px}article.분석 ul,article.분석 ol{margin:0 0 14px;padding-left:1.3em}article.분석 li{margin:4px 0}article.분석 img{max-width:100%;height:auto;border:1px solid var(--rule);border-radius:10px;margin:8px 0 4px}article.분석 em{color:var(--muted)}article.분석 figure{margin:8px 0 18px}article.분석 figcaption{font-size:.95rem;color:var(--ink);font-weight:600;margin-top:6px;padding-left:10px;border-left:3px solid var(--rule)}article.분석 table{border-collapse:collapse;margin:0 0 14px}article.분석 td,article.분석 th{border-bottom:1px solid var(--rule);padding:6px 12px;text-align:left}
+.명제{margin:0 0 12px;color:var(--muted);font-size:.95rem;max-width:72ch}.명제 span{font-weight:700;color:var(--ink);margin-right:6px}.쇼츠틀{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start}.쇼츠{width:260px;max-width:100%;border-radius:12px;border:1px solid var(--rule);background:#000}.쇼츠글 td{white-space:normal}@media (max-width:640px){.쇼츠틀{grid-template-columns:1fr}}.구조틀{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:12px;overflow-x:auto}.구조도{display:block;width:100%;min-width:720px;height:auto}.구조틀{background:#fbfaf6}.구조도 text{font-family:inherit;fill:var(--ink)}.구조도 .제{font-size:15px;font-weight:700}.구조도 .작{font-size:12px;fill:var(--muted)}.구조도 .작진{font-size:13px;font-weight:600}.구조도 .묶{font-size:13px;font-weight:600;fill:var(--muted)}
+@media (max-width:640px){main{padding:32px 16px 64px}th,td{padding:8px 10px}h2{margin-top:44px}}
+.실험번호{color:var(--muted);margin:0 0 6px;font-weight:600}.목표줄{margin:0 0 10px;padding:8px 12px;border-radius:8px;background:#eef1f6;font-size:14px;line-height:1.5}.목표줄.경고{background:#fff4e5;border-left:4px solid #ec8a12}.판정{display:block;border-radius:10px;padding:10px 14px;font-weight:600;line-height:1.55;max-width:none}details{margin-top:18px}summary{cursor:pointer;font-weight:700}ul.결정 li{margin:8px 0}td.결과{font-weight:700;white-space:nowrap}td.지지{color:#1f7a3e}td.기각{color:#b42318}td.일부{color:#b25e09}td.약함{color:#b25e09}td.보류{color:#3d5a80}td.미검증{color:var(--muted)}img{max-width:100%;height:auto;border:1px solid var(--rule);border-radius:8px;background:#fff}</style></head><body><main><header><p class="실험번호">실험 m2_tr0438_h194_관통끝고침</p><p class="목표줄 경고">목표 G1.2 view 모음 → 파츠별 CAD code(CadQuery · 그 전 「3 면도 → 파츠별 CAD」 · 지금 M2 는 위 · 앞 · 옆 고정 세 장만 받음 → 아무 각도 N 장으로 바꿀 것 · 11-20) · G1 첫 제품 — 피규어 · 메카 사진 여러 장 + 치수 → 숨은선 3 면도 + 파츠별 CAD · G0 임의의 이미지 → CAD 코드 · 빌린 가정 1: 정답3D · 갚는 계획: 지지면 실물 섞어 학습을 4 단 기본 학습으로(연구 계보) · 다음 자리 · 실물 더 · 기각이면 실물 정답 꼴이 좁아(구멍 · 돌기) 학습 신호가 약함 → 정답 꼴 넓히기(슬롯 · 포켓 인식) 먼저 · 목표 시험지 값: 안 잼 (!)</p><h1>tr0437 학습 라벨의 관통 구멍 끝(보이는 관통 549 중 140 이 카메라 반대 끝)을 보이는 끝으로 고쳐 같은 조건으로 다시 섞어 학습하면, 실물 시험 보이는 구멍 · 돌기 맞음이 옛 라벨 처치보다 오르는가?</h1><p class="판정 탐색">판정 · 보류 — 실물 시험 800(보이는 256) 새 처치 0.2109 − tr0437 처치 0.1719 = +0.0391 [−0.0046, 0.0791] · 차는 지지 문턱 0.03 넘으나 95 % 아래 끝 ≤ 0 · 기각 문턱 0.005 위 · 같이 잰 것(판정 아님 · 해석은 맥락 없는 검토 뒤): 숨은 끝 방향 비율 437 0.297 → 438 0.039(카드 같이 문턱 ≤ 0.15) · 관통만 +0.0461 [−0.0047, 0.0919] · 438 − 대조1 +0.0234 [−0.0183, 0.067] · 438 − 시작망 +0.0156 · 바닥뺀 438 − 437 +0.0312 [−0.012, 0.0725] · 판마다 tr0434 판 0.0 · tr0435 판 +0.0885 [0.0231, 0.1683] · 합성 3 단 잊음 0.367 vs 0.364 · 자리만 정답 0.457(437 0.383) · 자리까지 비율 0.4615(437 0.4491) · 검토(맥락 없음 · 검토.md) — 카드대로 · 버그 · 누수 없음 · 보류 맞음 · 순 10 칸(438 54 · 437 44 / 256) · 오름은 tr0435 판 한 곳 · 대조1 · 시작망보다 낫다고 못 말함(바닥뺀 438 − 대조1 −0.004) · 자리는 그대로 막힘(자리까지 비율 0.449 → 0.462 · 대조1 0.565) · 고친 라벨은 망에 실림(숨은 끝 0.297 → 0.039 · 방향 첫 탈락 0.234 → 0.102) · ⚠ 재현 한 줄은 학습 세션 메시지로만(첫 에폭 손실 1.1156 vs 1.2578 · 합성 검증 0.1471 vs 0.1455) · 라벨이 달라 손실로는 재현을 못 보이는 설계(내 실수) · 학습.py cudnn.deterministic 없음 · 판정식에 아래 끝 조건 빠짐(주판정 문장 따름) · 씨 하나라 +0.039 는 씨 흔들림 안일 수 있음(짐작)</p><p class="목표줄">판정범위 · 실물 장부 — 시험 = Fusion 360 부품 800(tr0434 판 + tr0435 판 · 보이는 256 · 학습 부품과 조립 겹침 0) · 자 실물CAD디맞음2 · 학습 = 실물CAD학습(rng 2 · 약 2,000 부품) + 3 단 합성</p><p class="목표줄 경고">얼린 자료 Y_어휘틀.json 를 연 곳 3 · m2_tr0434_h190_실물CAD · m2_tr0435_h191_실물CAD규약 · m2_tr0437_h193_실물학습</p><p class="목표줄 경고">얼린 자료 Y_어휘틀.json 를 연 곳 3 · m2_tr0434_h190_실물CAD · m2_tr0435_h191_실물CAD규약 · m2_tr0437_h193_실물학습</p><p class="목표줄">얼린 자료 실물CAD디맞음2.py 를 연 곳 0 · </p><p class="목표줄">얼린 자료 라벨끝확인.json 를 연 곳 1 · m2_tr0437_h193_실물학습</p><dl class="meta"><div><dt>종류</dt><dd>진단</dd></div><div><dt>쓰임새</dt><dd>사용자 「서브세션켜서 바로 진행하자고」(12-15) — 할 일 대시보드 art2real 다음 ① 「tr0437 학습 라벨 확인 → 버그면 고쳐 다시 학습」</dd></div><div><dt>코드</dt><dd></dd></div></dl><div class="표"><table class="가설"><thead><tr><th>가설</th><th>주장</th><th>결과</th><th>근거</th></tr></thead><tbody><tr><td>m2-H194</td><td>관통 구멍 학습 라벨을 보이는 끝으로 고치면 실물 시험 보이는 디테일 맞음이 옛 라벨 처치보다 0.03 이상 오른다</td><td class="결과 보류">보류</td><td>잼.json(데이터 세션 · 747 초 · 배관 통과) — 처치_438 0.2109 · 처치_437 0.1719 · 대조1 0.1875 · 시작망 0.1953 재현 · 완료_학습.json(학습 세션 11:04 종료 0)</td></tr></tbody></table></div></header><h2>분석</h2>
+<h3>한 줄로</h3>
+<p><strong>물음</strong>: 실물 학습 라벨에서 관통 구멍 끝이 카메라 반대쪽에 찍힌 칸을 보이는 끝으로 고쳐 tr0437 과 같은 조건으로 다시 학습하면, 실물 시험의 보이는 구멍 · 돌기 맞음이 옛 라벨 처치보다 오르나?</p>
+<p><strong>답</strong>: <strong>보류</strong>다. 새 처치 0.2109 − 옛 라벨 처치 0.1719 = +0.0391 [−0.0046, 0.0791] 로 차는 지지선 0.03 을 넘었지만 95 % 아래 끝이 0 아래다. 고친 라벨이 망에 실린 것은 보였다(숨은 끝 방향 0.297 → 0.039). 그러나 맞음은 합성만 학습(0.1875) · 시작망(0.1953) 수준으로 돌아왔을 뿐, 그 위로 올랐다는 증거는 없다.</p>
+<h3>왜 이 실험을 했나</h3>
+<p>tr0437 에서 실물 부품을 섞어 학습했더니 실물 시험 맞음이 오히려 내려갔다(0.1719). 데이터 세션이 학습 라벨을 확인해 보니, 보이는 관통 구멍 549 중 140 이 카메라 반대 끝에 찍혀 있었다. 관통 구멍의 두 끝은 한 시선 위에 있어 한 view 에서는 같은 모양으로 보인다. 그러니 망은 같은 그림에 두 자리를 배운 셈이다. 그래서 「라벨을 고치면 옛 라벨의 손해가 풀리나」 를 물었다. 우리 목표는 view 모음에서 파츠별 CAD code 를 뽑는 것이다.</p>
+<h3>바꾼 것 하나</h3>
+<p>실물 학습 라벨 파일 하나다. 관통 구멍의 자리 · 방향을 카메라 쪽 끝과 그 법선으로 고쳤다(관통 칸 268 바뀜, 관통 아닌 칸 0). 시작망 · 망 · 손실 · 학습률 최고 3e-5 · 60 바퀴 · 씨 1 · 배치 합성 32 + 실물 32 · 합성만으로 맞춘 다듬 층은 tr0437 처치와 같다.</p>
+<h3>결과</h3>
+<p><img alt="빨간 막대 넷 중 끝 고친 라벨(오른쪽)이 가장 높지만, 시작망 · 합성만과의 차이가 바닥(보라)을 빼면 거의 사라지는 것을 보라" src="결과_pc.png" /></p>
+<div class="표"><table>
+<thead>
+<tr>
+<th></th>
+<th>이 실험</th>
+<th>옛 라벨(tr0437)</th>
+<th>합성만(대조1)</th>
+<th>시작망</th>
+<th>문턱</th>
+<th>넘었나</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>보이는 디테일 맞음</td>
+<td>0.2109</td>
+<td>0.1719</td>
+<td>0.1875</td>
+<td>0.1953</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>이 실험 − 옛 라벨</td>
+<td>+0.0391 [−0.0046, 0.0791]</td>
+<td></td>
+<td></td>
+<td></td>
+<td>지지 ≥ 0.03 그리고 아래 끝 &gt; 0</td>
+<td>아래 끝 못 넘음 → 보류</td>
+</tr>
+<tr>
+<td>숨은 끝 방향을 낸 비율</td>
+<td>0.039</td>
+<td>0.297</td>
+<td></td>
+<td></td>
+<td>≤ 0.15</td>
+<td>넘음(같이 잰 것)</td>
+</tr>
+<tr>
+<td>합성 3 단 잊음</td>
+<td>0.367</td>
+<td>0.364</td>
+<td></td>
+<td>0.3747</td>
+<td>0.05 넘게 낮으면 잊음</td>
+<td>잊음 없음</td>
+</tr>
+</tbody>
+</table></div>
+<p>「맞음」 은 실물 CAD 부품 800 개 중 보이는 구멍 · 원통 돌기 256 개에서 꼴 · 방향 · 지름 · 자리 넷이 다 맞은 몫이다. 구간은 조립 439 개 단위 붓스트랩 1000 번의 95 % 다. 한 칸이 0.0039 라 +0.0391 은 순 10 칸이다.</p>
+<h3>왜 이렇게 나왔나</h3>
+<p><strong>확인한 것</strong></p>
+<ul>
+<li>고친 라벨은 망에 실렸다. 숨은 끝 방향을 낸 비율이 0.297 → 0.039 로 떨어졌고, 처음 떨어지는 칸이 「방향」 인 몫도 0.234 → 0.102 로 줄었다(검토).</li>
+<li>오른 10 칸은 전부 tr0435 판 한 곳에서 왔다. tr0434 판은 0.0, tr0435 판은 +0.0885 [0.0231, 0.1683] 이다.</li>
+<li>자리는 그대로 막혀 있다. 자리 말고 다 맞은 것 중 자리까지 맞는 비율이 0.4491 → 0.4615 로 거의 그대로이고, 합성만(0.565)보다 낮다.</li>
+<li>버릇 바닥을 빼면 합성만과의 차는 −0.0039 다. 합성 3 단 잊음은 없다.</li>
+<li>반대 가설(「망이 실물 라벨 자체를 못 배운다」)의 점 예측 0.0 은 빗나갔다. 하지만 구간이 반대 범위와 겹쳐 반대를 기각했다고는 못 한다.</li>
+</ul>
+<p><strong>짐작 (아직 확인 안 함)</strong></p>
+<ul>
+<li>이 오름은 「새 이득」 보다 「옛 라벨이 깎아 먹은 것을 되돌린 것」 에 가깝다. tr0437 은 tr0435 판에서 유독 낮았다. 평균 회귀나 tr0437 의 나쁜 씨일 수도 있다.</li>
+<li>자리가 안 오른 까닭은 다듬 층을 합성만으로 맞춰서일 수 있다. 이 실험은 그것을 가르지 않았다.</li>
+<li>씨 하나라 +0.039 는 씨 흔들림 안에 들 수 있다.</li>
+</ul>
+<h3>한계</h3>
+<ul>
+<li>씨 하나 · 학습 한 판이고, 학습 코드에 GPU 결정성 설정이 없다. 붓스트랩 구간은 시험 표본 잡음만 담아 실제 불확실성은 더 넓다.</li>
+<li>대조인 tr0437 처치를 다시 돌리지 않았다. 카드의 「재현 확인 한 줄(첫 바퀴 손실 비교)」 은 기록이 없고, 라벨이 다르니 손실로는 애초에 재현을 보일 수 없는 설계였다(master 실수).</li>
+<li>카드 판정식에는 아래 끝 조건이 빠져 있어 식만 돌리면 「지지」 가 나온다. 판정은 결과 전 주판정 문장을 따랐다.</li>
+<li>정답은 CAD 원통 면에서 뽑아 슬롯 · 포켓이 없다.</li>
+</ul>
+<h3>배운 것과 다음</h3>
+<p><strong>관통 끝 라벨 고침은 망에 실렸지만, 실물 섞기 학습을 합성만 수준으로 되돌렸을 뿐이고 진짜 막힘은 여전히 자리다.</strong></p>
+<ol>
+<li>고친 라벨을 실물 학습 라벨 기본으로 둔다(바탕 망은 안 바꿈).</li>
+<li>다음은 다듬 층을 실물로도 학습해 자리를 직접 친다(할 일 ②). 씨 흔들림도 같이 잰다.</li>
+<li>다음 카드부터 판정식에 95 % 아래 끝 조건을 넣는다.</li>
+</ol>
+<h2>검토</h2>
+<h1>tr0438 맥락 없는 검토 (12-15)</h1>
+<p>읽은 것: 카드.yaml(지금 · 19b54005) · 반대가설.yaml · 학습.py · 다듬기.py · 사슬.sh(셋 다 tr0437 판과 diff) · 실물학습채점.py(tr0437 판과 diff) · 채점.log · 잼.json · 가름.py · 가름.json · 결과_pc.png · 완료_학습.json · 완료_데이터.json · 처치_3e-5_학습요약.json · 학습기록(437 · 438) · 어휘모델438망/처치_3e-5/사슬.log · 학습.log 머리 · git 8a58fcc2 · 76fb4d18(하네스/실물CAD/학습라벨.py) · tr0435 실물CAD디맞음2.py 읽기().
+새로 잰 것(CPU · 파일 안 고침): 옛 Y_어휘틀.json 과 Y_어휘틀_끝고침.json 을 칸마다 맞대 봄 · 학습 Y.json 과 시험 두 판 Y.json 의 조립 겹침 · 시험 Y 파일 수정 시각.</p>
+<h2>1. 카드대로 했나 · 버그 · 누수 · 망 고르기</h2>
+<p><strong>차례</strong> [잼]</p>
+<ul>
+<li>라벨 고침 커밋 09:51 · 09:53, 고친 라벨 파일 시각 09:53:38, 반대 가름 10:01, 카드 커밋 10:16:44, 학습 사슬 시작 10:28:30(학습 종료 10:53 · 다듬기 종료 11:04), 채점 11:19. 결과는 모두 카드 뒤다.</li>
+<li>카드 결과 전(19b54005)과 지금 카드의 차이는 <code>결과: 미검증 → 보류</code> · <code>잼: 학습차 0.0391</code> · <code>구간</code> · <code>근거</code> · 맨 끝 <code>판정:</code> 줄 추가 · <code>대본것</code> 목록 줄바꿈 꼴 · <code>가름결과</code> 따옴표뿐이다. 가설 · 주장 · 지지/기각 문턱 · 판정식 · 같이 문턱은 한 글자도 안 바뀌었다.</li>
+</ul>
+<p><strong>코드 차이</strong> [잼]</p>
+<ul>
+<li>학습.py: 머리 주석 · 출력 폴더(어휘모델437망 → 438망) · 실물 라벨 파일(Y_어휘틀.json → Y_어휘틀_끝고침.json) 세 곳만 다르다.</li>
+<li>다듬기.py · 사슬.sh: 주석 · 출력 폴더 · 작업 폴더만 다르다. 다듬 층은 tr0437 과 같이 합성만으로 다시 맞춘다(카드 「다듬 층 합성만」 그대로).</li>
+<li>시작망 · 최고률 3e-5 · 60 에폭 × 63 스텝 · 배치 32 + 32 · 씨 1 이 학습요약에 그대로 찍혀 있다.</li>
+</ul>
+<p><strong>망 고르기</strong> [잼] 네 망 모두 <code>망_마지막.pt + 다듬기/다듬_마지막.pt</code> 다. 438 은 합성 검증 최고가 e3(0.1513)인데도 e60 마지막을 썼고, 437 도 같은 규칙이었다(최고 e2). 결과 보고 고른 흔적 없음.</p>
+<p><strong>채점</strong> [잼]</p>
+<ul>
+<li>tr0437 채점에서 바뀐 것은 망 처치_438 추가 · 판정값을 438 − 437 로 · 같이 잴 칸(관통만 · 숨은 끝 방향 · 자리까지 비율) 추가 · 배관 검사를 438 예측으로 돌린 것뿐이다. 자(실물CAD디맞음2) · 조립 짝 붓스트랩 1000 rng 0 · 라2 · 첫 탈락 칸은 그대로다.</li>
+<li>시작망 0.1953 · 처치_437 0.1719 · 대조1 0.1875 · 합성 3 단 시작망 0.3747 재현이 assert 로 걸려 있고 다 통과했다. 배관 천장 1 · 빈 0.</li>
+<li><code>숨은끝()</code> 의 숨은 끝 법선 계산(보이는 끝이 입구 p 면 −n, 아니면 n)은 실물CAD디맞음2 의 두 후보 <code>[(p, n), (p − 깊이·n, −n)]</code> 와 맞다. 437 값 38/128 · 대조1 20/114 · 시작망 23/115 는 tr0437 검토(C)에서 따로 센 값과 같다 → 세는 코드는 믿을 만하다.</li>
+</ul>
+<p><strong>라벨 고침(8a58fcc2 → 76fb4d18)</strong> [잼]</p>
+<ul>
+<li>규칙: 후보 두 끝 · 카메라 쪽 판정(−n·시선 &gt; 0) · 시선 함수를 시험 자(실물CAD디맞음2)에서 그대로 가져왔다. 디 ≥ 10 시점에서 끝 하나면 그것(시험 정답과 같음) → 아니면 디 ≥ 1 에서 하나면 그것 → 아니면 입구(시험 「두 끝 다면 둘 다 후보」 중 첫 것). 시험이 받는 끝과 어긋나는 경우는 없다.</li>
+<li>내가 맞대 본 결과: 부품 2,000 · 관통 칸 1,238 중 바뀐 칸 268 · 관통 아닌 칸 바뀐 수 0 · 바뀐 칸의 바뀐 키는 <code>자리</code> · <code>방향</code> 뿐 · 디테일 밖 키 바뀐 수 0. 커밋 말과 같다.</li>
+<li>시험 정답 파일: 실물CAD/Y.json · Y_어휘틀.json · 실물CAD2/Y.json · Y_어휘틀.json 수정 시각은 모두 12-14 이다. 학습라벨.py 끝고침 갈래는 실물CAD학습/Y_어휘틀_끝고침.json 하나만 쓰고 끝난다(sys.exit). 시험 파일은 안 건드렸다.</li>
+<li>누수: 학습 조립 1,100 · 시험 조립 439 · 겹침 0(내가 Y.json 으로 다시 셈 · 학습.log 도 같은 말). 라벨 규칙이 시험 규칙을 쓰는 것은 「정답 규약을 맞춘 것」이지 시험 정답이 샌 것이 아니다.</li>
+</ul>
+<p><strong>버그로 볼 것</strong> 판정을 뒤집을 버그는 못 찾았다. 카드와 어긋난 것은 하나다.</p>
+<ul>
+<li>[잼] 카드 대조 1 의 「학습 세션이 재현 확인 한 줄: 같은 스텝 첫 에폭 손실 비교」가 어디에도 적혀 있지 않다(실험 폴더 · 사슬.log · 학습.log 에 없음). 첫 에폭 손실은 437 1.2578 · 438 1.1156 으로 다르다. 그런데 라벨이 다르니 손실은 원래 달라야 한다. 이 확인은 처음부터 재현을 보여 줄 수 없는 설계였다. 같은 에폭 합성 학습 지표(표본맞음 0.110 · 0.108)가 비슷한 것이 전부다.</li>
+<li>[잼] 학습.py 본 학습에는 <code>cudnn.deterministic</code> 이 없다(tr0423 자기시험에만 있음). 437 처치를 같은 라벨로 다시 돌려도 같은 망이 나온다는 보장이 없다. 「라벨만 다름」은 「라벨 + GPU 학습 잡음」이다.</li>
+</ul>
+<h2>2. 판정 「보류」가 카드 규칙대로인가</h2>
+<p>[잼] 맞다.</p>
+<ul>
+<li>카드 주판정: 지지 = 차 ≥ 0.03 <strong>그리고</strong> 95 % 아래 끝 &gt; 0, 기각 = 차 ≤ 0.005, 나머지 보류.</li>
+<li>잼: 차 +0.0391 ≥ 0.03 이지만 아래 끝 −0.0046 ≤ 0 → 지지 아님. +0.0391 &gt; 0.005 → 기각 아님. → <strong>보류</strong>.</li>
+<li>숫자 크기: 보이는 정답 256 이라 한 칸 = 0.0039. +0.0391 은 순 <strong>10 칸</strong>이다(438 54 칸 · 437 44 칸).</li>
+<li>주의 [잼]: 카드 판정식(<code>지지: 학습차 &gt;= 0.03</code>)에는 아래 끝 조건이 없다. 주판정 문장과 판정식이 다르다. 판정식만 기계로 돌리면 「지지」가 나온다. 이번 판정은 주판정 문장을 따랐고 그게 결과 전 커밋의 뜻과 맞다. 다음 카드부터 판정식에도 구간 조건을 넣어야 한다.</li>
+</ul>
+<h2>3. 같이 잰 숫자 — 말해도 되는 것 · 안 되는 것</h2>
+<h3>말해도 되는 것</h3>
+<ul>
+<li><strong>[잼] 고친 라벨은 망에 전해졌다. 방향 쪽에서 크게.</strong></li>
+<li>숨은 끝 방향 비율이 437 38/128 = 0.297 → 438 5/127 = 0.039 로 떨어졌다. 시작망 0.20 · 대조1 0.175 보다도 낮다.</li>
+<li>카드 같이 문턱(≤ 0.15)을 넘었다. 반대 예측(0.20 아래로 안 내려감)과는 반대다.</li>
+<li>칸 수가 작아도 38 → 5 는 씨 잡음으로 설명하기 어렵다.</li>
+<li>같은 방향의 흔적: 첫 탈락 「방향」 0.234 → 0.102 · 「방향 하나만 틀림」 0.023 → 0.004.</li>
+<li><strong>[잼] 오른 몫은 거의 다 관통 구멍에서 왔다. 그래도 독립 증거는 아니다.</strong></li>
+<li>보이는 정답 256 중 관통이 217(85 %)이다. 관통만 +0.046 [−0.005, 0.092] 는 주판정과 거의 같은 표본이다.</li>
+<li>관통 아닌 39 칸은 437 · 438 둘 다 0.1282(5/39)로 같다. 라벨이 관통만 바꿨다는 것과 맞지만, 39 칸이라 아무것도 가르지 못한다.</li>
+<li><strong>[잼] 자리는 여전히 막혀 있다.</strong></li>
+<li>자리만 정답(반사실)은 0.383 → 0.457 로 올랐다.</li>
+<li>그런데 그중 자리까지 맞는 비율은 0.449 → 0.462 로 거의 그대로다. 대조1 0.565 · 시작망 0.549 보다 낮다.</li>
+<li>「자리 하나만 틀림」은 0.211 → 0.246 으로 늘었다.</li>
+<li>라벨 고침은 방향을 풀어 자리 바로 앞까지 오는 칸을 늘렸지만, 자리를 맞히는 힘은 늘리지 않았다.</li>
+<li><strong>[잼] 합성 잊음 없음.</strong> 합성 3 단 0.367 · 437 0.364 · 시작망 0.375 로 문턱(0.05) 한참 안이다.</li>
+<li><strong>[잼] 반대 가설 예측은 점값으로 빗나갔다.</strong> 반대는 차 [−0.03, 0.02] 가운데 0.0 이라 했는데 +0.039 가 나왔다. 그러나 95 % 구간 [−0.005, 0.079] 가 반대 구간과 겹친다. 「반대 기각」이 아니라 「반대 예측이 점값에서 틀림」까지다.</li>
+</ul>
+<h3>말하면 안 되는 것</h3>
+<ul>
+<li><strong>[잼 근거 · 결론은 짐작 금지] 「라벨 고침이 실물 디테일 맞음을 0.04 올렸다」고 단정하면 안 된다.</strong></li>
+<li>구간이 0 을 포함한다.</li>
+<li>판마다 갈린다: tr0434 판 0.0(143 칸 · 순 0 칸), tr0435 판 +0.0885 <a href="113 칸 · 순 +10 칸">0.023, 0.168</a>. 합친 +10 칸이 <strong>전부 tr0435 판 한 곳</strong>에서 나왔다.</li>
+<li><strong>[잼] 「438 이 합성만 학습(대조1) · 시작망보다 낫다」도 말할 수 없다.</strong></li>
+<li>438 − 대조1 = +0.023 [−0.018, 0.067], 438 − 시작망 = +0.016 [−0.023, 0.060].</li>
+<li>바닥 뺀 438 − 대조1 은 −0.004 다.</li>
+<li><strong>[짐작] 「437 의 손해를 되돌린 것」과 「새 이득」을 가르지 못한다.</strong></li>
+<li>437 은 tr0435 판에서 유독 낮았다(0.142, 대조1 0.204 · 시작망 0.177).</li>
+<li>438 의 tr0435 판 +0.0885 중 상당 몫이 그 바닥에서 돌아온 것일 수 있다(평균 회귀 또는 437 의 나쁜 씨).</li>
+<li>지금 숫자로 가장 정직한 말: 「고친 라벨로 실물 섞기 학습이 합성만 학습 수준으로 돌아왔다(0.211 대 0.188 · 0.195). 그 위로 올라갔다는 증거는 없다.」</li>
+<li><strong>[짐작] 자리가 안 오른 까닭을 「다듬 층이 합성만이라서」로 확정하면 안 된다.</strong> tr0437 검토 근거(다듬 뒤 자리를 다듬 층이 거의 정함)와 맞지만, 이 실험은 그것을 가르지 않았다.</li>
+</ul>
+<h3>씨 하나 · 대조 재사용의 한계</h3>
+<ul>
+<li>[잼] 처치 438 도 437 도 씨 1 한 판이고, cudnn 결정성이 꺼져 있어 437 을 다시 돌려도 같은 값이 보장되지 않는다. 카드의 「재현 한 줄로 막음」은 적힌 기록이 없고, 라벨이 달라 원래 막을 수도 없었다.</li>
+<li>[잼] 붓스트랩 구간은 <strong>시험 조립 표본 잡음만</strong> 담는다. 학습 씨 잡음은 안 담는다. 실제 불확실성은 [−0.005, 0.079] 보다 넓다.</li>
+<li>[짐작 · 근거 잼] 학습 한 판이 바꾸는 크기의 짐작치: 같은 시작망에서 합성만 60 에폭(대조1)이 판마다 −0.035 · +0.027 을 움직였고, 437 처치는 판마다 +0.021 · −0.062 로 부호가 갈렸다. 씨 사이 흔들림이 판마다 ±0.03 ~ 0.06 이라면 이번 +0.039(판마다 0.0 · +0.089)는 그 안에 들어간다.</li>
+<li>[잼] 대조를 437 처치 하나로 둔 탓에 「437 이 나쁜 씨였을 가능성」을 지울 수 없다. 대조1 · 시작망과의 차가 0 근처라는 점이 그 가능성 쪽으로 기운다(짐작).</li>
+</ul>
+<h2>한 줄</h2>
+<ul>
+<li>버그: 판정을 바꿀 버그 · 누수 없음. 카드의 「재현 한 줄」 기록 없음, 판정식에 아래 끝 조건 빠짐(주판정 문장은 맞게 적용).</li>
+<li>판정: 보류가 카드 주판정 규칙대로 맞다(+0.0391 ≥ 0.03 이지만 아래 끝 −0.0046 ≤ 0).</li>
+<li>해석: 고친 끝 라벨은 망에 실렸다(숨은 끝 방향 0.297 → 0.039 · 잼). 맞음 오름은 한 판(tr0435) · 순 10 칸에서만 나왔고 대조1 · 시작망 수준을 넘지 못했다. 「437 손해 되돌림」 이상은 말할 수 없다(짐작). 자리는 그대로 막혀 있다(자리까지 비율 0.46 · 잼).</li>
+<li>다음 [짐작]: 씨 2 ~ 3 개(437 옛 라벨 처치도 같이)로 씨 흔들림부터 잰다. 아니면 할 일 ② 다듬 층 실물 학습으로 자리를 직접 친다. 둘 다 판정식에 아래 끝 조건을 넣는다.</li>
+</ul></main></body></html>
