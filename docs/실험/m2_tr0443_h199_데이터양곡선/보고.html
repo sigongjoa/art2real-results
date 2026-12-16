@@ -1,0 +1,202 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>실험 m2_tr0443_h199_데이터양곡선</title><style>
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap");
+:root{--paper:#f6f4ef;--sheet:#fffdf8;--ink:#1d2129;--muted:#585e68;--rule:#dcd7cc;--soft:#ece8de;--pass:#1f7a3e;--pass-bg:#e3f1e6;--fail:#b3261e;--fail-bg:#f7e2de;--tool:#8a5f00;--tool-bg:#f6ecd4;--line1:#2d5fa8;--line2:#c0661b}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Pretendard Variable",Pretendard,"Malgun Gothic",system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all}
+::selection{background:#1d2129;color:#fffdf8}
+a{color:var(--line1);text-underline-offset:3px}a:focus-visible{outline:2px solid var(--line1);outline-offset:2px;border-radius:2px}
+main{max-width:1040px;margin:0 auto;padding:56px 32px 96px}
+header{padding-bottom:28px;border-bottom:1px solid var(--rule);margin-bottom:8px}
+h1{font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.15;letter-spacing:-.025em;margin:0 0 10px;font-weight:800;text-wrap:balance}
+.lead{font-size:1.15rem;color:var(--muted);margin:0 0 22px;max-width:62ch;text-wrap:pretty}
+.판정{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:1.05rem;padding:7px 14px 7px 11px;border-radius:999px}
+.판정 svg{width:18px;height:18px}.통과{color:var(--pass);background:var(--pass-bg)}.실패{color:var(--fail);background:var(--fail-bg)}.탐색{color:var(--tool);background:var(--tool-bg)}
+dl.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 28px;margin:26px 0 0}
+dl.meta div{min-width:0}dl.meta dt{font-size:.82rem;color:var(--muted)}dl.meta dd{margin:2px 0 0;font-weight:600;overflow-wrap:anywhere}
+h2{font-size:1.35rem;letter-spacing:-.015em;margin:56px 0 14px;font-weight:750}
+h3{font-size:1.02rem;margin:30px 0 8px;font-weight:700}
+p,li{max-width:72ch}
+.표{overflow-x:auto;margin:6px 0 4px;border:1px solid var(--rule);border-radius:10px;background:var(--sheet)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{padding:9px 14px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--soft)}
+th:first-child,td:first-child{text-align:left}tr:last-child td{border-bottom:0}
+thead th{font-size:.8rem;font-weight:600;color:var(--muted);background:var(--paper);border-bottom:1px solid var(--rule)}
+td.결과{text-align:center}td.결과 span{display:inline-flex;width:24px;height:24px;border-radius:50%;align-items:center;justify-content:center}td.결과 svg{width:15px;height:15px}
+td.결과 .o{color:var(--pass);background:var(--pass-bg)}td.결과 .x{color:var(--fail);background:var(--fail-bg)}
+.차{color:var(--muted);font-size:.88rem}
+.주석{font-size:.88rem;color:var(--muted);margin:8px 2px 0}.주석 code{overflow-wrap:anywhere}
+.줄글{display:flex;flex-wrap:wrap;gap:6px 26px;margin:4px 0}.줄글 b{font-weight:700}.줄글 span{color:var(--muted)}
+figure{margin:18px 0 0}figure img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:10px;background:#fff}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:8px}
+.곡선{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:14px 12px 6px}
+.곡선 svg{display:block;width:100%;height:auto}.곡선 text{font:15px "Pretendard Variable",Pretendard,sans-serif;fill:var(--muted)}
+.사람{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:6px 22px}
+.사람 ul{padding-left:1.1em}.사람 li{margin:8px 0}.비어{color:var(--muted);font-style:italic;padding:12px 0}
+code,pre{font-family:"JetBrains Mono",D2Coding,Consolas,monospace;font-size:.86rem}
+pre{background:#1d2129;color:#f3efe6;padding:16px 18px;border-radius:10px;overflow-x:auto;line-height:1.55}
+td.열{background:color-mix(in oklab,var(--line1) calc(var(--v)*1%),var(--sheet))}td.열.진{color:#fff}
+main{max-width:1240px;display:grid;grid-template-columns:300px minmax(0,1fr);column-gap:48px;align-items:start}
+main>*{grid-column:2}header{grid-column:1;grid-row:1/200;position:sticky;top:28px;border:1px solid var(--rule);border-radius:14px;background:var(--sheet);padding:24px 22px;margin:0}
+header h1{font-size:1.32rem;line-height:1.4;letter-spacing:-.01em;font-weight:750;margin-bottom:16px}header .lead{font-size:1rem}dl.meta{grid-template-columns:1fr 1fr;gap:12px 16px}main>h2:first-of-type{margin-top:0}
+@media (max-width:900px){main{display:block}header{position:static;margin-bottom:8px}main>h2:first-of-type{margin-top:44px}}
+nav.뒤{margin:0 0 14px}nav.뒤 a{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:.9rem;color:var(--muted);text-decoration:none}nav.뒤 a:hover{color:var(--ink)}nav.뒤 svg{width:16px;height:16px}
+td.왼{text-align:left;white-space:normal}tr.깊2 td:first-child{padding-left:30px;color:var(--muted)}.흐름{max-width:72ch}ul.목표 li{max-width:72ch;margin:6px 0}ul.고리{list-style:none;padding:0;margin:0;display:grid;gap:8px}ul.고리 li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:baseline;padding:10px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--sheet)}ul.고리 li span{font-weight:700}ul.고리 a{overflow-wrap:anywhere}ul.고리 em{color:var(--muted);font-style:normal}
+article.분석{max-width:70ch;font-size:1.02rem;line-height:1.8}article.분석 h3{font-size:1.12rem;margin:28px 0 8px}article.분석 p{margin:0 0 14px}article.분석 ul,article.분석 ol{margin:0 0 14px;padding-left:1.3em}article.분석 li{margin:4px 0}article.분석 img{max-width:100%;height:auto;border:1px solid var(--rule);border-radius:10px;margin:8px 0 4px}article.분석 em{color:var(--muted)}article.분석 figure{margin:8px 0 18px}article.분석 figcaption{font-size:.95rem;color:var(--ink);font-weight:600;margin-top:6px;padding-left:10px;border-left:3px solid var(--rule)}article.분석 table{border-collapse:collapse;margin:0 0 14px}article.분석 td,article.분석 th{border-bottom:1px solid var(--rule);padding:6px 12px;text-align:left}
+.명제{margin:0 0 12px;color:var(--muted);font-size:.95rem;max-width:72ch}.명제 span{font-weight:700;color:var(--ink);margin-right:6px}.쇼츠틀{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start}.쇼츠{width:260px;max-width:100%;border-radius:12px;border:1px solid var(--rule);background:#000}.쇼츠글 td{white-space:normal}@media (max-width:640px){.쇼츠틀{grid-template-columns:1fr}}.구조틀{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:12px;overflow-x:auto}.구조도{display:block;width:100%;min-width:720px;height:auto}.구조틀{background:#fbfaf6}.구조도 text{font-family:inherit;fill:var(--ink)}.구조도 .제{font-size:15px;font-weight:700}.구조도 .작{font-size:12px;fill:var(--muted)}.구조도 .작진{font-size:13px;font-weight:600}.구조도 .묶{font-size:13px;font-weight:600;fill:var(--muted)}
+@media (max-width:640px){main{padding:32px 16px 64px}th,td{padding:8px 10px}h2{margin-top:44px}}
+.실험번호{color:var(--muted);margin:0 0 6px;font-weight:600}.목표줄{margin:0 0 10px;padding:8px 12px;border-radius:8px;background:#eef1f6;font-size:14px;line-height:1.5}.목표줄.경고{background:#fff4e5;border-left:4px solid #ec8a12}.판정{display:block;border-radius:10px;padding:10px 14px;font-weight:600;line-height:1.55;max-width:none}details{margin-top:18px}summary{cursor:pointer;font-weight:700}ul.결정 li{margin:8px 0}td.결과{font-weight:700;white-space:nowrap}td.지지{color:#1f7a3e}td.기각{color:#b42318}td.일부{color:#b25e09}td.약함{color:#b25e09}td.보류{color:#3d5a80}td.미검증{color:var(--muted)}img{max-width:100%;height:auto;border:1px solid var(--rule);border-radius:8px;background:#fff}</style></head><body><main><header><p class="실험번호">실험 m2_tr0443_h199_데이터양곡선</p><p class="목표줄 경고">목표 G1.2 view 모음 → 파츠별 CAD code(CadQuery · 그 전 「3 면도 → 파츠별 CAD」 · 지금 M2 는 위 · 앞 · 옆 고정 세 장만 받음 → 아무 각도 N 장으로 바꿀 것 · 11-20) · G1 첫 제품 — 피규어 · 메카 사진 여러 장 + 치수 → 숨은선 3 면도 + 파츠별 CAD · G0 임의의 이미지 → CAD 코드 · 빌린 가정 1: 정답3D · 갚는 계획: 데이터 부족이면 합성을 늘려 2 · 3 단을 다시 학습(실물은 양을 따로 · 라벨 확인 먼저) · 구조 문제면 데이터는 그대로 두고 view 합치기 · 각도 쓰기 구조부터 · 둘 다면 둘 몫을 나눠 차례로 · 목표 시험지 값: 안 잼 (!)</p><h1>쉬운 세트 학습 데이터를 2 만에서 8 만으로 늘리면, 같은 모델의 검증 점수가 계속 오르는가(데이터 부족) 평평한가(구조 문제)?</h1><p class="판정 탐색">판정 · 지지(카드 규칙 · 데이터 부족) — 검증 답할 1,712 표본 답할표본맞음1화소_깊이뺌 8 만 0.8335 − 2 만 0.6752 = +0.1583 [0.1384, 0.1787] ≥ 0.05 · 아래 끝 &gt; 0 · 8 만 − 4 만 0.7938 = +0.0397 [0.0228, 0.0567] &gt; 0 · 판마다 5 천 0.4071 · 1 만 0.5421 · 2 만 0.6752 · 4 만 0.7938 · 8 만 0.8335 · 바닥(tr0385 가) 0.6659 · 2 만 − 바닥 +0.0093 [−0.0123, 0.031](학습률 꼴 몫 작음) · 원래 자(깊이 넣음)도 +0.1565 [0.1349, 0.1782] · 뒤차 +0.0496 · 두 배마다 +0.135 · +0.133 · +0.119 · +0.040(4 만 → 8 만에서 줄어듦) · 학습 맞음 5 천 1.0 · 1 만 0.988 · 2 만 0.871 · 4 만 0.715 · 8 만 0.699(작은 판 외움) · 다섯 판 모두 평평 멈춤 · 최고 스텝 46,250 ~ 57,500 · 안 보이는 288 표본은 판마다 맞음 0 근처(판정 밖) · 검토(맥락 없음 · 검토.md) — 데이터 · 코드 버그 없음 · 끊긴 판(_ 폴더) 안 섞임 · 뒤차는 씨 하나라 덜 단단(짐작 ±0.03) · 흠: 잼.json 학습 − 검증 틈 null(멈춤.json 학습이 dict · 판정 무관) · 결과 전 예측(4 만 +0.03 ~ 0.06 · 8 만 +0.05 ~ 0.10)보다 큼 · 반대 예측 [−0.005, 0.035] 빗나감 · 운영: 12-15 밤 게임 멈춤 · PC 꺼짐 · 12-16 14:55 Claude Code 메모리 꺼짐으로 8 만 · 2 만 두 번 다시 돌림(처음부터 · 같은 규칙)</p><p class="목표줄">판정범위 · 합성 대리 — phase 1 쉬운 세트 검증 2,000(씨 9,000,000 ~ 9,001,999 · 모든 판 같은 검증) · 학습 데이터 양만 다름</p><p class="목표줄 경고">얼린 자료  를 연 곳 152 · m1_tr0241_h001_원인검증 · m2_tr0145_h000_선글코드 · m2_tr0146_h000_도면코드 · m2_tr0147_h000_좌표토큰 · m2_tr0149_h000_문법제약 · m2_tr0150_h000_문법제약도면 · m2_tr0151_h000_배치먼저 · m2_tr0152_h000_오래학습 · m2_tr0153_h000_정답선입력 · m2_tr0154_h000_MLP포함 · m2_tr0155_h000_도면좌표 · m2_tr0156a_h000_증류대조 · m2_tr0156b_h000_읽기먼저 · m2_tr0157_h000_외우기 · m2_tr0158_h000_원뿔이름 · m2_tr0161_h000_거르기대조 · m2_tr0163_h000_학습률 · m2_tr0164_h000_누적 · m2_tr0165_h000_바퀴 · m2_tr0166_h000_배치16 · m2_tr0167_h000_외우기 · m2_tr0167_h000_함수18 · m2_tr0168_h000_그림입력 · m2_tr0327_h080_디테일자검사 · m2_tr0328_h081_디테일자고르기 · m2_tr0329_h082_디테일층시범 · m2_tr0330_h083_디테일층고침 · m2_tr0331_h084_면위경계 · m2_tr0332_h085_깊이상위 · m2_tr0333_h086_부품살림 · m2_tr0334_h087_각진바탕 · m2_tr0335_h088_바탕빼기 · m2_tr0336_h089_면마다쪼갬 · m2_tr0337_h090_볼록바탕 · m2_tr0338_h091_기본면설명 · m2_tr0339_h092_기계면설명 · m2_tr0340_h093_큰면몸 · m2_tr0341_h094_셀고르기 · m2_tr0342_h095_자른면 · m2_tr0343_h096_칸재현율 · m2_tr0344_h097_구멍인식 · m2_tr0345_h098_특징선컷 · m2_tr0346_h099_단면돌출 · m2_tr0348_h101_관계제약 · m2_tr0350_h103_부품계층 · m2_tr0351_h104_국소패치 · m2_tr0352_h106_원본구멍 · m2_tr0353_h106_원본특징선 · m2_tr0354_h110_같다자판정 · m2_tr0355_h110_칸자판정 · m2_tr0356_h112_정답길 · m2_tr0357_h112_정답길보충 · m2_tr0358_h111_자리줌대조 · m2_tr0359_h116_입구되돌림 · m2_tr0360_h115_검사끄기 · m2_tr0361_h112_정답길고침 · m2_tr0362_h117_새로짓기 · m2_tr0363_h118_위상고침 · m2_tr0364_h119_치수대조 · m2_tr0365_h120_관통구멍 · m2_tr0366_h121_두바퀴 · m2_tr0367_h123_어휘표현 · m2_tr0368_h124_같은지시 · m2_tr0369_h125_어휘2판 · m2_tr0370_h126_스텝늘림 · m2_tr0371_h127_어휘모델 · m2_tr0372_h128_어휘모델2 · m2_tr0373_h129_실물닮은합성 · m2_tr0374_h130_실물짝 · m2_tr0375_h131_쉬운세트 · m2_tr0376_h132_학습안정 · m2_tr0377_h133_해상도 · m2_tr0378_h134_view입력 · m2_tr0379_h135_깊이view · m2_tr0380_h136_시점합치기 · m2_tr0381_h137_고정시점 · m2_tr0382_h138_시점여덟 · m2_tr0383_h139_주의지도 · m2_tr0384_h140_각도섞기 · m2_tr0385_h141_긴학습 · m2_tr0386_h142_교차채점 · m2_tr0387_h143_덮임층 · m2_tr0388_h144_교차주의 · m2_tr0389_h145_부류표 · m2_tr0390_h146_같은장짝 · m2_tr0391_h147_틀림모음 · m2_tr0392_h148_자다시 · m2_tr0393_h149_망오류 · m2_tr0394_h150_둘째단 · m2_tr0395_h151_크기외움 · m2_tr0396_h152_둘째단긴학습 · m2_tr0397_h153_학습자리오차 · m2_tr0398_h154_새시점 · m2_tr0399_h155_입력천장 · m2_tr0400_h156_기준점다듬기 · m2_tr0401_h157_렌더틀자리 · m2_tr0402_h158_렌더틀둘째단 · m2_tr0403_h159_숫자다듬기 · m2_tr0404_h160_씨둘 · m2_tr0405_h161_기하숫자 · m2_tr0406_h162_숫자자감사 · m2_tr0407_h163_사다리막힘 · m2_tr0408_h164_학습디테일 · m2_tr0409_h165_깊이바닥 · m2_tr0410_h166_여러시점 · m2_tr0411_h167_긴학습240 · m2_tr0412_h168_여덟시점 · m2_tr0413_h169_증강대조 · m2_tr0414_h170_숫자조각 · m2_tr0415_h171_절대깊이 · m2_tr0416_h172_깊이천장 · m2_tr0417_h173_몸통예측 · m2_tr0418_h174_몸통맞추기 · m2_tr0419_h175_디테일맞추기 · m2_tr0420_h176_개수고치기 · m2_tr0422_h178_보이는것만 · m2_tr0423_h179_실물닮은합성 · m2_tr0424_h180_섞어배우기 · m2_tr0425_h181_같은칸수 · m2_tr0426_h182_여럿뽑기천장 · m2_tr0427_h183_깊이하한 · m2_tr0428_h184_보임일치 · m2_tr0429_h185_둘러싼보임 · m2_tr0430_h186_보이는치수 · m2_tr0431_h187_망인가자인가 · m2_tr0432_h188_실물A꼴자 · m2_tr0433_h189_합의장부 · m2_tr0434_h190_실물CAD · m2_tr0435_h191_실물CAD규약 · m2_tr0437_h193_실물학습 · m2_tr0438_h194_관통끝고침 · m2_tr0439_h195_다듬실물 · m2_tr0440_h196_확대2단 · m2_tr0441_h197_안본합성2단 · 진단_m1디테일선 · 진단_거리지도 · 진단_경로나눔 · 진단_디테일실측 · 진단_디테일자리 · 진단_몸통같다 · 진단_못넘는영역 · 진단_부품 · 진단_붙임천장 · 진단_설계흔들림 · 진단_심기 · 진단_어휘닿음 · 진단_원본위상 · 진단_자감사 · 진단_자유곡면 · 진단_출력넓힘 · 진단_표본줄임 · 진단_합성대표</p><dl class="meta"><div><dt>종류</dt><dd>진단</dd></div><div><dt>쓰임새</dt><dd>사용자 「나는 가장 큰 갈래라 데이터 부족이랑 모델 구조라고 보거든 · 둘 다 문제 없는지 어떻게 알지?」 → master 제안 데이터 양 곡선 → 「ㄱㄱ」(12-15) · 진단_phase1 성적표(단 1 ~ 4 갈래별) 뒤</dd></div><div><dt>코드</dt><dd></dd></div></dl><div class="표"><table class="가설"><thead><tr><th>가설</th><th>주장</th><th>결과</th><th>근거</th></tr></thead><tbody><tr><td>m2-H199</td><td>쉬운 세트 학습 데이터를 2 만에서 8 만으로 늘리면 같은 모델 검증 답할 표본 맞음이 0.05 이상 오르고 4 만 뒤에도 계속 오른다</td><td class="결과 미검증">미검증</td><td></td></tr></tbody></table></div></header><h2>분석</h2>
+<h3>한 줄로</h3>
+<p><strong>물음</strong>: 쉬운 세트의 학습 데이터를 2 만에서 8 만으로 늘리면, 같은 모델이 처음 보는 표본을 더 맞히나(데이터 부족)? 아니면 평평한가(구조 문제)?</p>
+<p><strong>답</strong>: <strong>지지(데이터 부족)</strong> 다. 검증 답할 표본 1,712 개에서 깊이를 뺀 맞음은 8 만 0.8335, 2 만 0.6752 로 차가 +0.1583 [0.1384, 0.1787] 이다. 8 만 − 4 만도 +0.0397 [0.0228, 0.0567] 로 0 보다 크다. 세 조건을 모두 넘었다. 다만 오름 폭은 4 만에서 8 만으로 갈 때 줄었다.</p>
+<h3>왜 이 실험을 했나</h3>
+<p>tr0385 가(무작위 시점 4 장 · 학습 2 만)는 학습 표본을 0.85 맞혔지만 검증 답할 표본은 0.55 만 맞혔다. 학습은 거의 상한까지 맞히는데 처음 보는 표본에서 크게 떨어진다. 사용자는 큰 갈래를 데이터 부족과 모델 구조 둘로 봤다. 둘 중 어느 쪽인지 가르려고, 합성은 싸게 늘릴 수 있으니 데이터 양만 바꿔 곡선을 그렸다. 우리 목표는 view 모음에서 파츠별 CAD code 를 뽑는 것이다.</p>
+<h3>바꾼 것 하나</h3>
+<p>학습 데이터 양 하나다. 5 천 · 1 만 · 2 만 · 4 만 · 8 만 다섯 판을 돌렸다. 작은 판은 큰 판의 부분 집합이고, 2 만은 tr0385 가 와 같은 표본이다. 망 · 입력 · 짝 손실 · 배치 · 학습률 규칙 · 검증 2,000 · 씨 1 은 다섯 판이 같다. 학습 길이는 판마다 따로 고르기 2,000 점수가 평평해질 때까지로 정했다. 다섯 판 모두 평평해서 멈췄다.</p>
+<h3>결과</h3>
+<p><img alt="데이터 양별 점수" src="결과_pc.png" /></p>
+<div class="표"><table>
+<thead>
+<tr>
+<th></th>
+<th>5 천</th>
+<th>1 만</th>
+<th>2 만(대조)</th>
+<th>4 만</th>
+<th>8 만</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증 맞음(깊이 뺌)</td>
+<td>0.4071</td>
+<td>0.5421</td>
+<td>0.6752</td>
+<td>0.7938</td>
+<td>0.8335</td>
+</tr>
+<tr>
+<td>검증 맞음(깊이 넣음 · 같이 적음)</td>
+<td>0.3037</td>
+<td>0.4171</td>
+<td>0.5619</td>
+<td>0.6688</td>
+<td>0.7185</td>
+</tr>
+<tr>
+<td>학습 맞음</td>
+<td>1.0</td>
+<td>0.988</td>
+<td>0.8705</td>
+<td>0.715</td>
+<td>0.6985</td>
+</tr>
+<tr>
+<td>최고 바퀴</td>
+<td>736</td>
+<td>296</td>
+<td>172</td>
+<td>88</td>
+<td>44</td>
+</tr>
+</tbody>
+</table></div>
+<div class="표"><table>
+<thead>
+<tr>
+<th></th>
+<th>이 실험</th>
+<th>문턱</th>
+<th>넘었나</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8 만 − 2 만</td>
+<td>+0.1583 [0.1384, 0.1787]</td>
+<td>지지 ≥ 0.05 · 아래 끝 &gt; 0</td>
+<td>넘음</td>
+</tr>
+<tr>
+<td>8 만 − 4 만</td>
+<td>+0.0397 [0.0228, 0.0567]</td>
+<td>&gt; 0</td>
+<td>넘음</td>
+</tr>
+<tr>
+<td>2 만 − 바닥(tr0385 가 0.6659)</td>
+<td>+0.0093 [−0.0123, 0.031]</td>
+<td>(같이 적음)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>「맞음」 은 view 하나라도 보이는 디테일이 있는 표본에서 꼴 · 방향 · 자리(1 화소 안) · 숫자가 모두 맞은 몫이다. 「깊이 뺌」 은 밖에서 안 보이는 깊이 · 머리 깊이 숫자를 비교에서 뺀 판이다. 구간은 표본 붓스트랩 1000 번의 95 % 다.</p>
+<h3>왜 이렇게 나왔나</h3>
+<p><strong>확인한 것</strong></p>
+<ul>
+<li>판정은 카드 규칙대로 지지다. 깊이를 넣은 원래 자로 재도 8 만 − 2 만 +0.1565 [0.1349, 0.1782] 로 결론이 같다.</li>
+<li>두 배마다 오른 폭은 +0.135 · +0.133 · +0.119 · +0.040 이다. 4 만까지는 거의 같게 오르다가 8 만에서 줄었다.</li>
+<li>작은 판은 외웠다. 학습 맞음이 5 천 1.0 · 1 만 0.988 인데 검증은 0.4071 · 0.5421 이다. 데이터가 늘수록 학습 점수는 내려오고 검증 점수는 올라 둘 사이 틈이 줄었다.</li>
+<li>2 만 판과 tr0385 가 바닥의 차는 +0.0093 로 구간이 0 을 걸친다. 학습률 꼴을 바꾼 몫은 작다.</li>
+<li>데이터 · 코드 버그는 없었다. 학습 · 고르기 · 검증 씨 겹침 0 과 부분 집합은 단언으로 확인했다. 끊겼다 다시 돌린 판은 처음부터 돌렸고 섞이지 않았다(검토).</li>
+<li>처음 짐작(4 만 +0.03 ~ 0.06 · 8 만 +0.05 ~ 0.10)보다 많이 올랐다. 반대 가설은 「외움이라 검증은 평평」 을 예측했다(가운데 0.015). 실제 +0.1565 로 빗나갔다. 깊이를 넣은 차와 뺀 차가 거의 같으니 깊이 칸도 같이 올랐다.</li>
+</ul>
+<p><strong>짐작 (아직 확인 안 함)</strong></p>
+<ul>
+<li>8 만 판은 44 바퀴에서 학습 0.6985 로 멈췄으니 더 배울 여지가 있을 수 있다. 그렇다면 오름은 더 크다.</li>
+<li>8 만에서 남은 약 0.17 은 구조 몫이나 안 보이는 몫 쪽일 것이다. 아직 안 쟀다.</li>
+</ul>
+<h3>한계</h3>
+<ul>
+<li>씨 하나다. 8 만 − 2 만(+0.158)은 씨 흔들림으로 뒤집히기 어렵지만, 8 만 − 4 만(+0.040)은 덜 단단하다(검토 짐작).</li>
+<li>합성 쉬운 세트에서 잰 대리 판정이라 실물 데이터 양 물음으로 바로 옮겨지지 않는다.</li>
+<li>디테일이 안 보이는 288 표본은 판정에서 뺐다. 판마다 맞음이 0 근처다.</li>
+<li>잼.json 의 「학습 − 검증 틈」 칸은 비어 있다(null). 판정과는 무관하다.</li>
+<li>운영 사고로 8 만 · 2 만 판을 두 번 다시 돌렸다(처음부터 · 같은 규칙).</li>
+</ul>
+<h3>배운 것과 다음</h3>
+<p><strong>쉬운 세트의 일반화 틈은 상당 부분 데이터 양 탓이었다 — 다만 4 만 뒤로 오름이 줄어든다.</strong></p>
+<ol>
+<li>바탕은 아직 안 바꾼다. 이건 방향을 정하는 진단이다.</li>
+<li>갚는 계획대로 합성을 늘려 2 · 3 단을 다시 학습하고, 그 판에서 바탕을 정한다. 8 만 − 4 만 씨 대조도 그 카드에서 한다.</li>
+<li>실물은 양을 늘리기 전에 라벨 확인부터 한다.</li>
+</ol>
+<h2>검토</h2>
+<h1>tr0443 검토 (맥락 없는 서브 에이전트 · 12-17 00:2x · 파일 안 고침)</h1>
+<p>[잼] = 파일 · 코드에서 직접 확인 · [짐작] = 추정</p>
+<h2>1. 판정 — 지지 [잼]</h2>
+<ul>
+<li>판정값 학습차 0.1583 · 아래끝 0.1384 · 뒤차 0.0397 → 주판정 「학습차 ≥ 0.05 ∧ 아래끝 &gt; 0 ∧ 뒤차 &gt; 0」 세 조건 모두 넘음.</li>
+<li>원래 자(깊이 넣음)도 0.1565 / 0.1349 / 0.0496 으로 같은 결론.</li>
+</ul>
+<h2>2. 데이터 · 코드 버그 — 못 찾음 [잼]</h2>
+<ul>
+<li>씨 겹침 없음: 학습 8,000,000 ~ 8,079,999 · 고르기 8,080,000 ~ · 판정 검증 9,000,000 ~ · 만들기.py · 학습.py 두 곳 단언. (씨가 달라도 생성 물체 모양 겹침은 확인 안 함)</li>
+<li>부분 집합: 5 천 · 1 만은 앞 2 만 행에서 rng 0 으로 뽑음 · 2 만 · 4 만 · 8 만은 앞에서부터 자름 · 2 만 = tr0385 학습 표본 · 단언으로 확인.</li>
+<li>다섯 판 같은 검증 2,000 · 답할 1,712 · 붓스트랩은 rng 0 같은 재표집 인덱스(짝지은 비교).</li>
+<li>채점은 어휘모델443망/&lt;양&gt;/검증_출력.npz 만 읽음 · 저장 시각이 사슬 로그 「끝」 과 맞음.</li>
+<li><code>_</code> 폴더(끊긴 판)는 채점 목록에 없음 · 이어 학습 없음 → 다시 시작한 판은 처음부터.</li>
+<li>최고 망은 고르기 2,000 으로 고름 · 판정 검증은 기록만.</li>
+<li>잔흠: 잼.json 「학습 − 검증 틈」 전부 null(멈춤.json 학습이 dict · 정의도 다름) · 판정 무관.</li>
+</ul>
+<h2>3. 판 사이 공정성 [잼]</h2>
+<ul>
+<li>다섯 판 모두 평평 멈춤 · 최대 80,000 걸린 판 없음 · 학습률 낮춤 43,750 ~ 56,250 · 최고 46k ~ 57k · 멈춤 52.5k ~ 63.75k.</li>
+<li>8 만은 44 에폭 학습 0.70 · 고르기 0.63 — 더 배울 여지 [짐작] · 그렇다면 지지에 불리한 쪽.</li>
+</ul>
+<h2>4. 섞임</h2>
+<ul>
+<li>씨 하나: 구간은 표본 흔들림만. 2 만 − 바닥 +0.0093 [−0.012, 0.031] — 학습률 꼴 · 초기화 달라도 0.01 안팎 [잼].</li>
+<li>학습차 0.158 은 씨 흔들림(±0.02)으로 뒤집히기 어려움 [짐작] · 뒤차 0.040 은 두 판 합쳐 약 ±0.03 이라 1 ~ 2σ — 덜 단단 [짐작] · 씨 2 ~ 3 개로 확인 가능.</li>
+<li>합성 판정 — 실물로 바로 안 옮겨짐(카드대로).</li>
+</ul>
+<h2>5. 결과 전 예측과 [잼]</h2>
+<ul>
+<li>master 예측(4 만 +0.03 ~ 0.06 · 8 만 +0.05 ~ 0.10)보다 큼: +0.119 · +0.158.</li>
+<li>반대 예측(원래 자 [−0.005, 0.035] · 가운데 0.015) 빗나감 · 실제 0.1565.</li>
+<li>갈림 (1) 8 만 학습 ≤ 0.83 은 0.70 으로 맞음 · 그러나 검증도 함께 올라 외움만 빠진 것 아님.</li>
+<li>갈림 (2) 깊이 넣은 차 0.1565 ≈ 뺀 차 0.1583 → 깊이 칸도 같이 오름 · 반대 쪽 아님.</li>
+<li>결과 전 가름(깊이 칸 망 − 사전 +0.257)도 지금 방향 · 결과와 맞음.</li>
+</ul>
+<p><strong>한 줄:</strong> 규칙대로 m2-H199 지지 · 0.1583 / 0.1384 / 0.0397 · 데이터 · 코드 버그 없음 · 뒤차는 씨 하나라 덜 단단(짐작).</p></main></body></html>
