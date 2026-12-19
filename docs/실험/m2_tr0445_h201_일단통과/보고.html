@@ -1,0 +1,465 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>실험 m2_tr0445_h201_일단통과</title><style>
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap");
+:root{--paper:#f6f4ef;--sheet:#fffdf8;--ink:#1d2129;--muted:#585e68;--rule:#dcd7cc;--soft:#ece8de;--pass:#1f7a3e;--pass-bg:#e3f1e6;--fail:#b3261e;--fail-bg:#f7e2de;--tool:#8a5f00;--tool-bg:#f6ecd4;--line1:#2d5fa8;--line2:#c0661b}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Pretendard Variable",Pretendard,"Malgun Gothic",system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all}
+::selection{background:#1d2129;color:#fffdf8}
+a{color:var(--line1);text-underline-offset:3px}a:focus-visible{outline:2px solid var(--line1);outline-offset:2px;border-radius:2px}
+main{max-width:1040px;margin:0 auto;padding:56px 32px 96px}
+header{padding-bottom:28px;border-bottom:1px solid var(--rule);margin-bottom:8px}
+h1{font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.15;letter-spacing:-.025em;margin:0 0 10px;font-weight:800;text-wrap:balance}
+.lead{font-size:1.15rem;color:var(--muted);margin:0 0 22px;max-width:62ch;text-wrap:pretty}
+.판정{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:1.05rem;padding:7px 14px 7px 11px;border-radius:999px}
+.판정 svg{width:18px;height:18px}.통과{color:var(--pass);background:var(--pass-bg)}.실패{color:var(--fail);background:var(--fail-bg)}.탐색{color:var(--tool);background:var(--tool-bg)}
+dl.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 28px;margin:26px 0 0}
+dl.meta div{min-width:0}dl.meta dt{font-size:.82rem;color:var(--muted)}dl.meta dd{margin:2px 0 0;font-weight:600;overflow-wrap:anywhere}
+h2{font-size:1.35rem;letter-spacing:-.015em;margin:56px 0 14px;font-weight:750}
+h3{font-size:1.02rem;margin:30px 0 8px;font-weight:700}
+p,li{max-width:72ch}
+.표{overflow-x:auto;margin:6px 0 4px;border:1px solid var(--rule);border-radius:10px;background:var(--sheet)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{padding:9px 14px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--soft)}
+th:first-child,td:first-child{text-align:left}tr:last-child td{border-bottom:0}
+thead th{font-size:.8rem;font-weight:600;color:var(--muted);background:var(--paper);border-bottom:1px solid var(--rule)}
+td.결과{text-align:center}td.결과 span{display:inline-flex;width:24px;height:24px;border-radius:50%;align-items:center;justify-content:center}td.결과 svg{width:15px;height:15px}
+td.결과 .o{color:var(--pass);background:var(--pass-bg)}td.결과 .x{color:var(--fail);background:var(--fail-bg)}
+.차{color:var(--muted);font-size:.88rem}
+.주석{font-size:.88rem;color:var(--muted);margin:8px 2px 0}.주석 code{overflow-wrap:anywhere}
+.줄글{display:flex;flex-wrap:wrap;gap:6px 26px;margin:4px 0}.줄글 b{font-weight:700}.줄글 span{color:var(--muted)}
+figure{margin:18px 0 0}figure img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:10px;background:#fff}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:8px}
+.곡선{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:14px 12px 6px}
+.곡선 svg{display:block;width:100%;height:auto}.곡선 text{font:15px "Pretendard Variable",Pretendard,sans-serif;fill:var(--muted)}
+.사람{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:6px 22px}
+.사람 ul{padding-left:1.1em}.사람 li{margin:8px 0}.비어{color:var(--muted);font-style:italic;padding:12px 0}
+code,pre{font-family:"JetBrains Mono",D2Coding,Consolas,monospace;font-size:.86rem}
+pre{background:#1d2129;color:#f3efe6;padding:16px 18px;border-radius:10px;overflow-x:auto;line-height:1.55}
+td.열{background:color-mix(in oklab,var(--line1) calc(var(--v)*1%),var(--sheet))}td.열.진{color:#fff}
+main{max-width:1240px;display:grid;grid-template-columns:300px minmax(0,1fr);column-gap:48px;align-items:start}
+main>*{grid-column:2}header{grid-column:1;grid-row:1/200;position:sticky;top:28px;border:1px solid var(--rule);border-radius:14px;background:var(--sheet);padding:24px 22px;margin:0}
+header h1{font-size:1.32rem;line-height:1.4;letter-spacing:-.01em;font-weight:750;margin-bottom:16px}header .lead{font-size:1rem}dl.meta{grid-template-columns:1fr 1fr;gap:12px 16px}main>h2:first-of-type{margin-top:0}
+@media (max-width:900px){main{display:block}header{position:static;margin-bottom:8px}main>h2:first-of-type{margin-top:44px}}
+nav.뒤{margin:0 0 14px}nav.뒤 a{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:.9rem;color:var(--muted);text-decoration:none}nav.뒤 a:hover{color:var(--ink)}nav.뒤 svg{width:16px;height:16px}
+td.왼{text-align:left;white-space:normal}tr.깊2 td:first-child{padding-left:30px;color:var(--muted)}.흐름{max-width:72ch}ul.목표 li{max-width:72ch;margin:6px 0}ul.고리{list-style:none;padding:0;margin:0;display:grid;gap:8px}ul.고리 li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:baseline;padding:10px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--sheet)}ul.고리 li span{font-weight:700}ul.고리 a{overflow-wrap:anywhere}ul.고리 em{color:var(--muted);font-style:normal}
+article.분석{max-width:70ch;font-size:1.02rem;line-height:1.8}article.분석 h3{font-size:1.12rem;margin:28px 0 8px}article.분석 p{margin:0 0 14px}article.분석 ul,article.분석 ol{margin:0 0 14px;padding-left:1.3em}article.분석 li{margin:4px 0}article.분석 img{max-width:100%;height:auto;border:1px solid var(--rule);border-radius:10px;margin:8px 0 4px}article.분석 em{color:var(--muted)}article.분석 figure{margin:8px 0 18px}article.분석 figcaption{font-size:.95rem;color:var(--ink);font-weight:600;margin-top:6px;padding-left:10px;border-left:3px solid var(--rule)}article.분석 table{border-collapse:collapse;margin:0 0 14px}article.분석 td,article.분석 th{border-bottom:1px solid var(--rule);padding:6px 12px;text-align:left}
+.명제{margin:0 0 12px;color:var(--muted);font-size:.95rem;max-width:72ch}.명제 span{font-weight:700;color:var(--ink);margin-right:6px}.쇼츠틀{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start}.쇼츠{width:260px;max-width:100%;border-radius:12px;border:1px solid var(--rule);background:#000}.쇼츠글 td{white-space:normal}@media (max-width:640px){.쇼츠틀{grid-template-columns:1fr}}.구조틀{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:12px;overflow-x:auto}.구조도{display:block;width:100%;min-width:720px;height:auto}.구조틀{background:#fbfaf6}.구조도 text{font-family:inherit;fill:var(--ink)}.구조도 .제{font-size:15px;font-weight:700}.구조도 .작{font-size:12px;fill:var(--muted)}.구조도 .작진{font-size:13px;font-weight:600}.구조도 .묶{font-size:13px;font-weight:600;fill:var(--muted)}
+@media (max-width:640px){main{padding:32px 16px 64px}th,td{padding:8px 10px}h2{margin-top:44px}}
+.실험번호{color:var(--muted);margin:0 0 6px;font-weight:600}.목표줄{margin:0 0 10px;padding:8px 12px;border-radius:8px;background:#eef1f6;font-size:14px;line-height:1.5}.목표줄.경고{background:#fff4e5;border-left:4px solid #ec8a12}.판정{display:block;border-radius:10px;padding:10px 14px;font-weight:600;line-height:1.55;max-width:none}details{margin-top:18px}summary{cursor:pointer;font-weight:700}ul.결정 li{margin:8px 0}td.결과{font-weight:700;white-space:nowrap}td.지지{color:#1f7a3e}td.기각{color:#b42318}td.일부{color:#b25e09}td.약함{color:#b25e09}td.보류{color:#3d5a80}td.미검증{color:var(--muted)}img{max-width:100%;height:auto;border:1px solid var(--rule);border-radius:8px;background:#fff}</style></head><body><main><header><p class="실험번호">실험 m2_tr0445_h201_일단통과</p><p class="목표줄 경고">목표 G1.2 view 모음 → 파츠별 CAD code(CadQuery · 그 전 「3 면도 → 파츠별 CAD」 · 지금 M2 는 위 · 앞 · 옆 고정 세 장만 받음 → 아무 각도 N 장으로 바꿀 것 · 11-20) · G1 첫 제품 — 피규어 · 메카 사진 여러 장 + 치수 → 숨은선 3 면도 + 파츠별 CAD · G0 임의의 이미지 → CAD 코드 · 빌린 가정 1: 정답3D · 갚는 계획: 지지(정보 몫)면 1 단 다음 카드 = 입력(시점 수 · 해상도) · 기각(정밀도)이면 1 단 다음 카드 = 망 쪽 숫자 · 자리 정밀도(2 단에서 +0.19 를 낸 기준점 다듬기 층을 1 단에 · 또는 숫자 머리) · 어느 쪽이든 1 단 통과 전엔 2 단으로 안 감(tr0444 는 같은 스텝으로 다시 돌릴 때 함께) · 목표 시험지 값: 안 잼 (!)</p><h1>1 단 8 만 망의 남은 틀림은 잘 보이는 표본에서도 생기는가(망 정밀도), 약하게 보이는 표본에만 몰리는가(정보 몫)?</h1><p class="판정 탐색">판정 · 기각(카드 규칙 · 정밀도 막힘) — 1 단 8 만 망 검증 최대 디 상위 사분(디 92 ~ 234 · 415 표본) 답할표본맞음1화소_깊이뺌 0.8867 [0.853, 0.9157] ≤ 0.90 · 위 끝도 0.95 못 미침 · 층마다 [1, 10) 0.694(49) · 사분 0.813 · 0.822 · 0.829 · 0.887 · 디 ≥ 10 전체 0.8376 · 섞어 바닥 모든 층 0 · 디 ≥ 10 틀림 270 까닭 숫자만 0.400 · 자리만 0.248 · 자리 + 숫자 0.152 · 꼴 0.174 · 개수 0.022 · 방향 0.004 · 층마다 틀림 15 · 78 · 74 · 71 · 47 · 학습 답할 같은 층 0.704 · 0.884 · 0.899 · 0.901 · 0.945 [0.926, 0.968] · 사다리(같이 · 분모 1,712) 상한 1,663 / 1,712 = 0.9714 · 검증 ÷ 상한 0.858 · 아래 끝 ÷ 상한 0.839 · 학습 ÷ 상한 0.927 · 라벨일치 1.0 → 1 단 미통과 · 상한 1.0 판도 미통과(안 갈림) · 배관 통과(정답 1 · 빈 0 · 2 단 상한 0.514 · 0.7439 · 8 만 0.8335 · 1,663 재현) · 해석은 맥락 없는 검토 뒤</p><p class="목표줄">판정범위 · 합성 대리 — phase 1 쉬운 세트 검증 2,000(씨 9,000,000 ~ 9,001,999 · tr0443 과 같음) 중 답할(디 ≥ 1) 1,712 · 이 검증은 tr0385 ~ 0443 에서 여러 번 쓴 세트라 통과 판정의 최종본이 아님 — 새 시험지(한 번만 씀)는 이 결과 뒤 사용자 승인으로 얼림</p><p class="목표줄 경고">얼린 자료 잼.json 를 연 곳 79 · m2_tr0327_h080_디테일자검사 · m2_tr0328_h081_디테일자고르기 · m2_tr0329_h082_디테일층시범 · m2_tr0330_h083_디테일층고침 · m2_tr0331_h084_면위경계 · m2_tr0332_h085_깊이상위 · m2_tr0333_h086_부품살림 · m2_tr0338_h091_기본면설명 · m2_tr0340_h093_큰면몸 · m2_tr0341_h094_셀고르기 · m2_tr0343_h096_칸재현율 · m2_tr0344_h097_구멍인식 · m2_tr0345_h098_특징선컷 · m2_tr0346_h099_단면돌출 · m2_tr0348_h101_관계제약 · m2_tr0350_h103_부품계층 · m2_tr0351_h104_국소패치 · m2_tr0352_h106_원본구멍 · m2_tr0353_h106_원본특징선 · m2_tr0354_h110_같다자판정 · m2_tr0356_h112_정답길 · m2_tr0357_h112_정답길보충 · m2_tr0358_h111_자리줌대조 · m2_tr0359_h116_입구되돌림 · m2_tr0360_h115_검사끄기 · m2_tr0361_h112_정답길고침 · m2_tr0362_h117_새로짓기 · m2_tr0363_h118_위상고침 · m2_tr0364_h119_치수대조 · m2_tr0365_h120_관통구멍 · m2_tr0366_h121_두바퀴 · m2_tr0367_h123_어휘표현 · m2_tr0368_h124_같은지시 · m2_tr0369_h125_어휘2판 · m2_tr0370_h126_스텝늘림 · m2_tr0372_h128_어휘모델2 · m2_tr0373_h129_실물닮은합성 · m2_tr0375_h131_쉬운세트 · m2_tr0376_h132_학습안정 · m2_tr0377_h133_해상도 · m2_tr0378_h134_view입력 · m2_tr0379_h135_깊이view · m2_tr0380_h136_시점합치기 · m2_tr0381_h137_고정시점 · m2_tr0382_h138_시점여덟 · m2_tr0385_h141_긴학습 · m2_tr0386_h142_교차채점 · m2_tr0387_h143_덮임층 · m2_tr0388_h144_교차주의 · m2_tr0389_h145_부류표 · m2_tr0390_h146_같은장짝 · m2_tr0391_h147_틀림모음 · m2_tr0392_h148_자다시 · m2_tr0393_h149_망오류 · m2_tr0394_h150_둘째단 · m2_tr0395_h151_크기외움 · m2_tr0396_h152_둘째단긴학습 · m2_tr0404_h160_씨둘 · m2_tr0417_h173_몸통예측 · m2_tr0425_h181_같은칸수 · m2_tr0426_h182_여럿뽑기천장 · m2_tr0427_h183_깊이하한 · m2_tr0429_h185_둘러싼보임 · m2_tr0430_h186_보이는치수 · m2_tr0431_h187_망인가자인가 · m2_tr0432_h188_실물A꼴자 · m2_tr0433_h189_합의장부 · m2_tr0434_h190_실물CAD · m2_tr0438_h194_관통끝고침 · m2_tr0439_h195_다듬실물 · m2_tr0440_h196_확대2단 · m2_tr0441_h197_안본합성2단 · m2_tr0443_h199_데이터양곡선 · 진단_m1디테일선 · 진단_경로나눔 · 진단_붙임천장 · 진단_설계흔들림 · 진단_어휘닿음 · 진단_출력넓힘</p><p class="목표줄">얼린 자료 카드.yaml 를 연 곳 0 · </p><dl class="meta"><div><dt>종류</dt><dd>진단</dd></div><div><dt>쓰임새</dt><dd>사용자 「일단은 데이터 기반으로 다시 m2-phase1부터 돌려서 정확도나 다른 수치가 좋게 뜰떄까지 테스트 해야하지?」 → master 「1 단은 다시 안 돌려도 됨 · tr0443 8 만으로 상한 재고 통과 판정 → 못 넘으면 1 단 안에서 다음 손잡이」 → 「ㄱㄱ」(12-19) · 1 · 2 · 3 단 모두 사다리 예외로 지나옴(tr0385 · tr0422 · tr0430) — 앞 단부터 다시 통과시킴</dd></div><div><dt>코드</dt><dd></dd></div></dl><div class="표"><table class="가설"><thead><tr><th>가설</th><th>주장</th><th>결과</th><th>근거</th></tr></thead><tbody><tr><td>m2-H201</td><td>1 단 8 만 망은 잘 보이는 표본은 거의 다 맞히고 남은 틀림은 약하게 보이는 표본(정보 몫)에서 나온다</td><td class="결과 기각">기각</td><td></td></tr></tbody></table></div></header><h2>분석</h2>
+<h3>한 줄로</h3>
+<p><strong>물음</strong>: 쉬운 세트(1 단)에서 8 만 망이 남긴 틀림은 잘 보이는 표본에서도 생기나(망 정밀도)? 아니면 약하게 보이는 표본에만 몰리나(입력 정보 몫)?</p>
+<p><strong>답</strong>: 카드 규칙으로는 <strong>기각</strong>이다. 가장 잘 보이는 층(최대 디 상위 사분 · 415 표본)도 검증 맞음이 0.8867 [0.853, 0.9157] 이라 기각선 0.90 아래다. 구간 위 끝도 지지선 0.95 에 못 닿는다. 같이 잰 사다리도 검증 ÷ 상한이 0.858 이라 1 단 미통과다. 다만 이 실험이 지운 것은 「남은 틀림은 다 보임 탓」 하나다. 원인이 망 정밀도라고까지는 말할 수 없다(검토).</p>
+<h3>왜 이 실험을 했나</h3>
+<p>우리는 1 · 2 · 3 단을 모두 문턱 미달 예외로 지나왔다. 그러면 4 단 실물 결과가 나빠도 구조 탓인지, 데이터 탓인지, 앞 단 탓인지 가를 수 없다. 사용자가 「다시 m2-phase1부터 돌려서 정확도나 다른 수치가 좋게 뜰떄까지 테스트 해야하지?」 라고 물었고, 1 단부터 다시 통과시키기로 했다. tr0443 에서 1 단 막힘은 데이터 부족이었고, 8 만 망은 검증 0.8335 · 학습 0.9005 를 맞혔다. 이 망이 통과를 못 하면 1 단 안에서 다음 손잡이를 골라야 한다. 남은 틀림이 보임 몫이면 손잡이는 입력(시점 수 · 해상도)이고, 정밀도 몫이면 망 쪽이다. 그래서 이 갈림부터 물었다. 우리 목표는 view 모음에서 파츠별 CAD code 를 뽑는 것이다.</p>
+<p>처음 카드의 주판정은 「1 단 통과」 였다. 그런데 상한(0.9714)과 검증 비(0.858)는 결과 전에 이미 셀 수 있었고, 기각선은 닿을 수 없는 문턱이었다. 반대 에이전트가 이를 짚어서, 결과를 보기 전에 지금 물음으로 바꿨다.</p>
+<h3>바꾼 것 하나</h3>
+<p>바꾼 것은 없다. 학습도 하지 않았다. 얼린 tr0443 8 만 망의 검증 출력을 같은 자로 다시 셌다. 「디」 는 view 하나에서 디테일 선이 차지한 화소 수이고, 「최대 디」 는 view 넷 중 가장 큰 값이다. 디테일이 하나라도 보이는 검증 답할 표본 1,712 개를 최대 디로 층을 나눴다. 디가 10 미만인 49 개를 한 층으로 두고, 10 이상인 1,663 개를 넷으로 나눴다. 망 · 검증 2,000 · 답할 정의 · 1 화소 자 · 깊이 뺌은 tr0443 과 같다. 학습 표본도 같은 방식으로 층을 나눠 셌다.</p>
+<h3>결과</h3>
+<p><img alt="가장 잘 보이는 층(사분 4)도 0.887 로 기각선 0.90 아래다 — 오른쪽: 틀림 270 개 대부분은 꼴이 맞고 자리 · 숫자가 틀렸다" src="결과_pc.png" /></p>
+<div class="표"><table>
+<thead>
+<tr>
+<th>층(최대 디)</th>
+<th>표본</th>
+<th>검증 맞음</th>
+<th>학습 맞음</th>
+<th>검증 틀림</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10 미만</td>
+<td>49</td>
+<td>0.694</td>
+<td>0.704</td>
+<td>15</td>
+</tr>
+<tr>
+<td>사분 1(10 ~ 29)</td>
+<td>416</td>
+<td>0.813</td>
+<td>0.884</td>
+<td>78</td>
+</tr>
+<tr>
+<td>사분 2(29 ~ 52)</td>
+<td>416</td>
+<td>0.822</td>
+<td>0.899</td>
+<td>74</td>
+</tr>
+<tr>
+<td>사분 3(52 ~ 92)</td>
+<td>416</td>
+<td>0.829</td>
+<td>0.901</td>
+<td>71</td>
+</tr>
+<tr>
+<td>사분 4(92 ~ 234)</td>
+<td>415</td>
+<td><strong>0.8867</strong> [0.853, 0.9157]</td>
+<td>0.945 [0.926, 0.968]</td>
+<td>47</td>
+</tr>
+</tbody>
+</table></div>
+<div class="표"><table>
+<thead>
+<tr>
+<th></th>
+<th>이 실험</th>
+<th>문턱</th>
+<th>넘었나</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>주판정 · 사분 4 검증 맞음</td>
+<td>0.8867</td>
+<td>지지 ≥ 0.95 · 기각 ≤ 0.90</td>
+<td>기각</td>
+</tr>
+<tr>
+<td>사다리 · 검증 ÷ 상한</td>
+<td>0.858</td>
+<td>≥ 0.9</td>
+<td>못 넘음</td>
+</tr>
+<tr>
+<td>사다리 · 아래 끝 ÷ 상한</td>
+<td>0.839</td>
+<td>≥ 0.85</td>
+<td>못 넘음</td>
+</tr>
+<tr>
+<td>사다리 · 학습 ÷ 상한</td>
+<td>0.927</td>
+<td>≥ 0.9</td>
+<td>넘음</td>
+</tr>
+<tr>
+<td>사다리 · 라벨 일치</td>
+<td>1.0</td>
+<td>≥ 0.99</td>
+<td>넘음</td>
+</tr>
+</tbody>
+</table></div>
+<p>「맞음」 은 꼴 · 방향 · 자리(1 화소 안) · 숫자가 모두 맞은 몫이다. 밖에서 안 보이는 깊이 숫자는 비교에서 뺐다. 구간은 층 안 표본을 붓스트랩으로 1000 번 다시 뽑은 95 % 다. 상한 0.9714 는 디 10 이상 표본 1,663 개를 1,712 개로 나눈 값이다. 자 정의대로 상한을 1.0 으로 둬도 미통과라 두 판이 갈리지 않는다. 학습 층의 경계는 학습 표본에서 따로 나눠 조금 다르다(10 ~ 28 등). 예측을 표본끼리 한 칸씩 돌려 잰 바닥은 모든 층에서 0 이다.</p>
+<h3>왜 이렇게 나왔나</h3>
+<p><strong>확인한 것</strong></p>
+<ul>
+<li>판정은 카드 규칙대로 셌다. 맥락 없는 검토가 같은 출력을 다시 세어 숫자를 모두 재현했고, 판정을 바꾸는 버그는 못 찾았다. 사분 경계에 같은 값이 걸린 표본을 어느 쪽에 넣어도 위 사분 점수는 거의 그대로였다.</li>
+<li>디 10 이상 틀림 270 개는 대부분 꼴은 맞히고 자리나 숫자를 틀렸다. 숫자만 틀림 0.400 · 자리만 0.248 · 자리 + 숫자 0.152 · 꼴 0.174 · 개수 0.022 · 방향 0.004 다. 대부분은 문턱을 조금 넘긴 근소 틀림이다. 숫자만 틀린 108 개 중 41 개는 숫자 허용 폭을 0.015 로 넓히면 맞음이 된다(검토).</li>
+<li>위 사분으로 갈수록 조금씩 낫다(0.813 → 0.887). 학습 표본도 같은 모습이다(0.884 → 0.945).</li>
+<li>그런데 최대 디 사분은 사실상 꼴로 갈린 층이었다(검토). 위 사분에는 구멍 · 돔 · 기둥 · 카운터보어가 하나도 없다. 최대 디와 디테일 크기의 순위 상관도 0.747 이다. 꼴마다 따로 사분해서 모으면 검증 맞음이 0.671 · 0.868 · 0.916 · 0.898 이고, 틀림 270 개 중 51 % 가 보임이 가장 약한 사분에 몰린다. 같은 꼴 안에서는 디가 클수록 낫다(보스 · 큰 크기에서 디 작음 0.42 대 디 큼 0.91). 꼴을 맞춘 위 사분 0.898 도 0.90 아래라 판정은 뒤집히지 않는다.</li>
+<li>결과를 처음 볼 때 우리는 층마다 틀림 개수(78 · 74 · 71 · 47)만 보고, 검토 전에 「아래 층에 안 몰린다」 · 「다음은 망 정밀도」 라고 말했다. 실수였다. 층 크기가 서로 다르고, 꼴 안으로 나누면 오히려 몰린다.</li>
+<li>결과 전 예측 가운데 master 예측(기각 · 위 사분 0.86 ~ 0.90)은 맞았다. 반대 에이전트 예측 중 위 사분 ≤ 0.90 · 자리 · 숫자 몫 ≥ 0.6 · 사다리 비 가운데 0.858 은 맞았다. 「사분 기울기 평평」 과 「학습 위 사분 ≤ 0.93」 은 빗나갔다.</li>
+</ul>
+<p><strong>짐작 (아직 확인 안 함)</strong></p>
+<ul>
+<li>꼴이 다른 표본끼리는 최대 디가 보임보다 꼴과 크기를 가른다. 그래서 층 사이 기울기가 눌려 평평해 보였을 것이다(심슨 꼴). 같은 꼴 안에서는 보임을 대신하는 값으로 동작한다.</li>
+<li>남은 틀림의 원인 후보는 넷인데 이 실험으로는 가르지 못했다. ① 망 정밀도 ② 일반화 · 데이터 양 ③ 128² 입력 해상도(1 화소 문턱이 곧 입력 1 화소) ④ 같은 꼴 안의 약한 보임.</li>
+</ul>
+<h3>한계</h3>
+<ul>
+<li>씨가 하나다. 기각선과의 여유(0.013)가 구간 반폭(약 0.03)보다 작아서, 씨를 바꾸면 「기각」 이 「보류」 로 흔들릴 수 있다. 「지지 아님」 은 구간 위 끝이 0.95 에서 멀어 단단하다.</li>
+<li>검증 2,000 은 tr0385 ~ 0443 에서 여러 번 쓴 세트라 통과 판정의 최종본이 아니다. 한 번만 쓰는 새 시험지는 사용자 승인을 받아 따로 얼린다.</li>
+<li>최대 디는 보임을 선 화소 수로 대신 잰 값이라 꼴 · 크기와 섞인다. 디가 10 이상인 view 수로 나누면 점수가 단조로 오르지 않는다(검토).</li>
+<li>상한 0.9714 도 진짜 상한이 아니다. 디 10 미만 49 표본도 망이 0.694 맞힌다. 다만 상한 1.0 판도 미통과라 결론은 같다.</li>
+<li>예측을 돌려 잰 바닥은 모든 층에서 0 이라 아무것도 가르지 못한다.</li>
+<li>학습 층은 이미 맞춰 본 표본이라 일반화가 아니라 맞춤 정도를 잰다.</li>
+<li>합성 쉬운 세트의 대리 판정이라 실물로 바로 옮겨지지 않는다.</li>
+</ul>
+<h3>배운 것과 다음</h3>
+<p><strong>1 단 8 만 망은 가장 잘 보이는 층도 0.8867 만 맞힌다. 남은 틀림은 보임 탓만은 아니지만, 무엇 탓인지는 아직 갈리지 않았다.</strong></p>
+<ol>
+<li>바탕은 바꾸지 않는다. 1 단 망과 데이터는 그대로 두고, 1 단을 통과하기 전에는 2 단으로 가지 않는다.</li>
+<li>다음 카드는 남은 네 갈래를 가르는 진단이다. 틀림 몫이 가장 큰 「같은 꼴 안의 약한 보임」 부터 본다.</li>
+<li>학습 없이 같은 출력으로 싸게 셀 수 있는 것도 있다(검토 제안). 자리 · 숫자 문턱을 2 화소로 넓힌 점수, 꼴 안 사분으로 본 검증 · 학습 비교, tr0443 4 만 · 8 만 출력의 같은 층 비교다.</li>
+</ol>
+<h2>검토</h2>
+<h1>tr0445 m2-H201 맥락 없는 검토 (12-19)</h1>
+<p><strong>한 줄</strong>: 판정은 카드 규칙대로 맞게 셌다. 최대 디 상위 사분이 0.8867 ≤ 0.90 이라 기각이고, 지지(≥ 0.95)는 어느 변형에서도 안 나온다. 그런데 최대 디 사분은 사실상 꼴로 갈린 층이다(위 사분에 구멍 · 돔 · 기둥 · 카운터보어가 0 개). 꼴 안에서 나누면 디 ≥ 10 틀림 270 개 중 51 %(138 개)가 보임이 가장 약한 사분에 몰린다. 잘 보이는 층은 검증 0.90 안팎, 학습 0.95 다. 그래서 「보임만으로는 다 설명 안 된다」 까지는 말할 수 있지만, 「1 단 다음 손잡이 = 망 쪽 숫자 · 자리 정밀도」 는 이 결과로 말할 수 없다.</p>
+<h2>검토가 한 일</h2>
+<ul>
+<li>읽은 것: 카드.yaml(커밋 26ae2112 와 비교하면 「결과: 미검증 → 기각」 과 맨 끝 「판정:」 줄만 바뀜 · 규칙은 결과 뒤에 안 바뀜) · 셈.py · 학습디.py · 잼.json · 셈.log · 학습디.log · 반대가설.yaml · 이론검사.yaml · tr0443 정정.py · 깊이뺌.py · 채점.py · 학습.py · tr0442 채점.py · tr0378 view입력.py · tr0379 깊이view.py.</li>
+<li>다시 센 것(파일은 안 고치고 스크래치 스크립트로): 같은 출력(어휘모델443망/80000 검증_출력.npz · 학습_출력.npz)을 같은 자(깊이뺌.낱깊)로 다시 셌다. 셈.py 숫자를 모두 재현했고, 그 위에 경계 같은 값 · 층별 꼴 구성 · 꼴 안 사분 · 까닭 겹침 · 다른 대리를 더 셌다. view입력.하나 로 검증 12 표본의 디를 새로 그려 검증_디.npy 와 대조했다.</li>
+</ul>
+<h2>1. 판정 셈이 카드 규칙대로인가</h2>
+<ul>
+<li>[잼] 층 나눔은 카드대로다. 답할 1,712 는 S.답(1), 디 ≥ 10 1,663 은 S.답(10) 이고 둘 다 「최대 디 ≥ 1」 · 「최대 디 ≥ 10」 과 같다. 1,663 을 최대 디 안정 정렬 → np.array_split 넷으로 나누면 416 · 416 · 416 · 415 다. 카드의 「디 ≥ 10 1,663 을 최대 디로 사분 · 맨 위 약 416」 과 같다.</li>
+<li>[잼] 주판정 0.8867(415 표본) ≤ 0.90 이므로 카드 문턱대로 기각이다. 붓스트랩은 층 안 표본(1 단은 표본 = 물체)을 1000 번 다시 뽑았고 rng 0 이다.</li>
+<li>[잼] 경계에 같은 값이 있다. 29 는 22 표본(사분 1 에 20 · 사분 2 에 2), 52 는 16 표본(13 · 3), 92 는 6 표본(사분 3 에 5 · 사분 4 에 1)이다. 위 층을 바꿔 셌다.</li>
+<li>최대 디 ≥ 92 를 모두 넣으면 420 표본 0.8881, &gt; 92 만 넣으면 414 표본 0.8865, 같은 값 순서를 뒤집으면 0.8867.</li>
+<li>92 인 6 표본은 모두 맞음이라, 415 개를 지키며 어느 것을 넣어도 0.8867 이다.</li>
+<li>흔들림은 0.0015 이하라 판정에 영향이 없다.</li>
+<li>[잼] 95 % 구간 [0.853, 0.9157] 은 0.90 을 품는다. 카드 규칙은 점 추정으로 가르므로 기각이 맞다. 다만 구간으로 읽으면 「기각 또는 보류」 이고, 확실한 것은 「지지가 아님」(위 끝 &lt; 0.95) 하나다. 구간 아래 끝은 층 안 표본 순서에 따라 0.853 ~ 0.858 로 바뀐다(붓스트랩 1000 번의 몬테카를로 흔들림).</li>
+<li>[잼] 사다리(같이 적음)도 맞게 셌다. 상한 1,663 / 1,712 = 0.9714, 검증 ÷ 상한 0.8581, 아래 끝 ÷ 상한 0.8394, 학습 ÷ 상한 0.927 이라 미통과다. 상한 1.0 판도 미통과라 두 판이 안 갈린다. 카드 「판정:」 줄 숫자는 잼.json 과 모두 같다.</li>
+<li>[잼] 판정 줄의 두 표현은 고칠 것을 권한다.</li>
+<li>「(아래 층에 안 몰림)」: 층마다 틀림 개수(15 · 78 · 74 · 71 · 47)를 본 말이다. 그런데 층 크기가 같지 않고([1, 10) 은 49 개), 틀림 비율은 0.31 · 0.19 · 0.18 · 0.17 · 0.11 로 내려간다(사분 4 − 사분 3 = 0.057). 3 번에서 보듯 꼴 안으로 나누면 오히려 몰린다. 「해석은 검토 뒤」 라 해 놓고 판정 줄에 들어간 해석이므로 빼는 게 맞다.</li>
+<li>「정밀도 막힘」: 카드의 기각 정의(「잘 보여도 틀림」)에 붙인 이름일 뿐, 원인을 잰 것이 아니다.</li>
+</ul>
+<h2>2. 버그</h2>
+<ul>
+<li>[잼] 셈은 망_최고 출력을 읽는다. 셈.py 의 Z.읽("80000") 은 G:/art2real_배열/어휘모델443망/80000/검증_출력.npz 다. tr0443 학습.py 71 ~ 72 줄이 망_최고.pt 를 다시 불러온 뒤 이 파일을 쓴다(파일 시각: 망_최고 19:18 · 망_마지막과 검증_출력 19:43). 망은 고르기 2,000 으로 골랐고(씨 겹침 단언) 검증은 고르기에 안 쓰였다. 0.8335 도 재현된다.</li>
+<li>[잼] 디는 망이 본 view 와 같은 view 에서 셌다. 망 입력(어휘모델379 검증_X)과 디(어휘모델378 검증_디)는 같은 view입력.시점들(씨) 를 쓴다(379 만들기가 단언). view입력.하나 로 검증 12 표본(0, 167, …, 1837)의 디를 새로 그리면 검증_디.npy 와 12/12 같다. 학습디.py 가 쓴 식이 검증 디와 같은 정의라는 뜻이다(학습 답할 1,669 는 tr0443 정정과 같고, 디 ≥ 10 은 1,615).</li>
+<li>[잼] 답할 1,712 · 디 ≥ 10 1,663 · 상한 분모 1,712 모두 맞다. 2,000 분모 상한 0.8315 를 섞어 쓴 곳은 없다.</li>
+<li>[잼] 「상한」 0.9714 는 진짜 상한이 아니다. 디 [1, 10) 49 표본을 망이 0.694(34 개) 맞힌다. 디 ≥ 10 은 정보의 벽이 아니라 관례 문턱이다(반대 에이전트가 바닥 망으로 이미 짚은 것). 이번에는 1.0 판도 같이 미통과라 결론은 안 바뀐다.</li>
+<li>[잼] 까닭 나눔은 우선순위에 따라 몫이 바뀌지 않는다.</li>
+<li>「개수」 6 개는 모두 「짝 없음(예측 0 개)」 이고, 예측 2 개 이상인 틀림은 0 건이다. 그래서 「꼴 → 방향 → 개수」 와 「개수 → 꼴 → 방향」 이 같은 몫을 낸다.</li>
+<li>꼴 틀림 47 개 중 33 개는 자리나 숫자도 틀렸다. 하지만 꼴이 다르면 숫자 키가 달라 비교가 뜻이 없으니 꼴을 먼저 세는 게 맞다.</li>
+<li>[잼] 틀림 대부분은 문턱을 조금 넘긴 근소 틀림이다.</li>
+<li>「숫자만」 108 개 중 41 개는 숫자 바닥을 0.015(약 1.6 화소)로 넓히면 맞음이 된다. 오차 ÷ 문턱은 가운데 1.33 배 · 90 % 2.57 배다.</li>
+<li>자리 틀림 108 개(자리만 67 + 자리 + 숫자 41)의 L∞ 는 가운데 0.041 이다(문턱 0.03). 85 개가 0.06 안에 든다.</li>
+<li>[잼] 섞어 바닥(예측을 한 칸 돌림)은 모든 층에서 0 이다. 물체마다 자리 · 숫자가 달라 당연히 0 이 나온다. 버그는 아니지만 아무것도 가르지 못하는 바닥이다.</li>
+<li>판정을 바꾸는 버그는 찾지 못했다.</li>
+</ul>
+<h2>3. 「최대 디」 가 보임의 대리로 알맞은가</h2>
+<ul>
+<li>[잼] 층마다 꼴 구성이 크게 다르다(검증 · 디 ≥ 1).</li>
+</ul>
+<div class="표"><table>
+<thead>
+<tr>
+<th>층</th>
+<th>수</th>
+<th>점수</th>
+<th>구멍</th>
+<th>카운터보어</th>
+<th>기둥</th>
+<th>돔</th>
+<th>포켓</th>
+<th>슬롯</th>
+<th>홈</th>
+<th>보스</th>
+<th>리브</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[1, 10)</td>
+<td>49</td>
+<td>0.694</td>
+<td>13</td>
+<td>0</td>
+<td>1</td>
+<td>23</td>
+<td>1</td>
+<td>0</td>
+<td>4</td>
+<td>2</td>
+<td>5</td>
+</tr>
+<tr>
+<td>사분 1(10 ~ 29)</td>
+<td>416</td>
+<td>0.813</td>
+<td>118</td>
+<td>73</td>
+<td>51</td>
+<td>133</td>
+<td>4</td>
+<td>2</td>
+<td>10</td>
+<td>11</td>
+<td>14</td>
+</tr>
+<tr>
+<td>사분 2(29 ~ 52)</td>
+<td>416</td>
+<td>0.822</td>
+<td>33</td>
+<td>95</td>
+<td>121</td>
+<td>22</td>
+<td>20</td>
+<td>43</td>
+<td>56</td>
+<td>14</td>
+<td>12</td>
+</tr>
+<tr>
+<td>사분 3(52 ~ 92)</td>
+<td>416</td>
+<td>0.829</td>
+<td>1</td>
+<td>28</td>
+<td>33</td>
+<td>0</td>
+<td>95</td>
+<td>100</td>
+<td>79</td>
+<td>40</td>
+<td>40</td>
+</tr>
+<tr>
+<td>사분 4(92 ~ 234)</td>
+<td>415</td>
+<td>0.887</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>66</td>
+<td>36</td>
+<td>33</td>
+<td>156</td>
+<td>124</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>[잼] 꼴별 점수(디 ≥ 10)는 구멍 0.954 · 돔 0.948 · 기둥 0.854 · 카운터보어 0.852 · 슬롯 0.829 · 포켓 0.816 · 보스 0.796 · 리브 0.774 · 홈 0.758 이다. 위 사분은 평균이 낮은 다섯 꼴로만 차 있고, 사분 1 은 60 %(251/416)가 구멍 · 돔(가장 쉬운 꼴)이다. 꼴 사이에서는 최대 디가 「보임」 보다 「꼴 · 크기」 를 고르는 셈이라, 층 사이 기울기가 눌려 평평해 보인다(심슨 꼴).</li>
+<li>[잼] 크기와의 관계: 최대 디와 정답 숫자 최대값(깊이류 뺌)의 스피어만은 0.747 이다. 층별 가운데 크기는 0.098 · 0.125 · 0.161 · 0.225 · 0.276 이고, 꼴 안 스피어만은 0.56 ~ 0.94 다. 크기를 고정해도 최대 디는 따로 효과가 있다(꼴 안에서 크기 · 최대 디를 가운데값으로 나눈 2×2).</li>
+<li>보스: 작 · 디작 0.735(83) · 작 · 디큰 1.0(27) · 큰 · 디작 0.423(26) · 큰 · 디큰 0.906(85).</li>
+<li>리브 · 포켓 · 슬롯도 같은 꼴이다(큰 · 디작 0.41 · 0.56 · 0.56).</li>
+<li>크기가 같으면 디가 클수록 낫고, 디가 같으면 큰 디테일이 더 나쁘다. 꼴 안에서 최대 디는 크기 말고 보임(가림 · 비스듬함)을 담는다.</li>
+<li>[잼] 꼴 안 사분은 꼴마다 자기 최대 디로 사분해 모은 것이다(디 ≥ 10 · 420 · 416 · 414 · 413 표본).</li>
+</ul>
+<div class="표"><table>
+<thead>
+<tr>
+<th></th>
+<th>사분 1</th>
+<th>사분 2</th>
+<th>사분 3</th>
+<th>사분 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증 점수</td>
+<td>0.671 [0.629, 0.714]</td>
+<td>0.868</td>
+<td>0.916</td>
+<td>0.898 [0.867, 0.927]</td>
+</tr>
+<tr>
+<td>검증 틀림 수(270 중)</td>
+<td>138(51 %)</td>
+<td>55</td>
+<td>35</td>
+<td>42</td>
+</tr>
+<tr>
+<td>학습 점수</td>
+<td>0.775</td>
+<td>0.948</td>
+<td>0.950</td>
+<td>0.958</td>
+</tr>
+</tbody>
+</table></div>
+<p>꼴마다 사분 점수(아래 → 위)는 이렇다. 구멍 0.92 · 0.95 · 0.97 · 0.97 / 카운터보어 0.67 · 0.86 · 0.92 · 0.96 / 포켓 0.60 · 0.87 · 0.94 · 0.87 / 슬롯 0.67 · 0.87 · 0.87 · 0.91 / 홈 0.76 · 0.76 · 0.82 · 0.71 / 기둥 0.73 · 0.86 · 0.92 · 0.90 / 보스 0.48 · 0.86 · 0.93 · 0.93 / 리브 0.44 · 0.90 · 0.89 · 0.87 / 돔 0.90 · 0.92 · 1.0 · 0.97.
+- [잼] 위 사분을 꼴별로 보면 보스 0.904(156) · 리브 0.887(124) · 포켓 0.909(66) · 슬롯 0.917(36) · 홈 0.727(33)이다. 홈을 빼면 0.9005(382) 다. 홈은 꼴 안 사분도 평평해서(0.76 · 0.76 · 0.82 · 0.71) 홈 틀림은 보임과 무관하다.
+- [잼] 다른 대리로 재면 그림이 달라진다.
+  - 디 ≥ 10 인 view 수: 0 개 0.694(49) · 1 개 0.716(362) · 2 개 0.864(491) · 3 개 0.912(365) · 4 개 0.847(445) — 단조가 아니다.
+  - 합 디 사분: 0.752 · 0.856 · 0.863 · 0.880.
+- [짐작] 정리하면 이렇다.
+  - 꼴 사이에서는 최대 디가 보임의 대리로 나쁘다. 꼴과 크기가 섞여, 카드가 정한 위 사분은 어려운 꼴 쪽으로 치우친다.
+  - 꼴 안에서는 보임 대리로 동작한다. 크기를 고정해도 가장 약한 사분이 뚜렷하게 낮다.
+  - 꼴 균형을 맞춘 위 사분 0.898 도 0.90 이하라 규칙 판정은 안 뒤집힌다. 다만 문턱에서 0.002 차이라 사실상 경계다.</p>
+<h2>4. 섞임</h2>
+<ul>
+<li>[잼] 같은 검증을 여러 번 썼다. 검증 2,000 은 tr0385 ~ 0443 에서 거듭 썼고, master 예측(0.86 ~ 0.90)과 반대 문턱도 이 검증의 이전 숫자를 보고 정했다. 카드가 스스로 「최종본 아님」 이라 적었고, 새 시험지는 따로 얼린다.</li>
+<li>[짐작] 씨가 하나다. 8 만 망은 씨 하나로 학습했다. 기각 여유(0.90 − 0.8867 = 0.013)가 구간 반폭(약 0.03)보다 작고 씨 사이 흔들림은 모른다. 「기각 대 보류」 는 씨에 따라 갈릴 수 있다. 「지지 아님」 은 위 끝(0.916 ~ 0.927)이 0.95 에서 멀어 단단하다.</li>
+<li>[잼] 학습 층은 맞춘 표본이다. 학습 표본 2,000 은 8 만 학습 안에 있으니(검증 씨와 겹침 0), 일반화가 아니라 맞춤 정도를 잰다. 학습 위 사분 0.9454 [0.926, 0.968] 은 0.95 를 품는다. 꼴 안 사분 2 ~ 4 는 0.95 로 평평하고, 검증의 같은 층은 0.894(1,243 표본)다. 잘 보이는 층의 검증 − 학습 차는 약 0.06 이다.</li>
+<li>[짐작] 1 화소 문턱은 입력 해상도와 겹친다. 숫자 바닥 0.0094 는 128² 입력의 1 화소(1.2/128)이고, 근소 틀림은 1 ~ 2 화소 안팎이다. 「망 정밀도」 와 「입력 해상도(정보)」 를 이 실험은 가르지 못한다.</li>
+<li>[잼] 꼴 헷갈림은 별개 몫이다. 디 ≥ 10 틀림의 17 %(47 개 · 슬롯 13 · 포켓 10 · 홈 9 · 리브 6 …)는 자리 · 숫자 정밀도도 보임도 아닌 꼴 헷갈림이다.</li>
+<li>[잼] 대리 섞임은 3 번에 적었다(최대 디 = 꼴 · 크기 · 보임이 섞임).</li>
+</ul>
+<h2>5. 결과 전 예측과 실제</h2>
+<div class="표"><table>
+<thead>
+<tr>
+<th>누가</th>
+<th>예측</th>
+<th>실제</th>
+<th>맞음</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>카드 가설(master)</td>
+<td>기각 · 위 사분 0.86 ~ 0.90</td>
+<td>0.8867</td>
+<td>맞음 [잼]</td>
+</tr>
+<tr>
+<td>카드 예측까닭</td>
+<td>틀림이 숫자 · 자리에 몰림</td>
+<td>디 ≥ 10 틀림 중 자리 · 숫자 0.80</td>
+<td>맞음 [잼]</td>
+</tr>
+<tr>
+<td>반대</td>
+<td>위 사분 ≤ 0.90</td>
+<td>0.8867</td>
+<td>맞음 [잼]</td>
+</tr>
+<tr>
+<td>반대</td>
+<td>사분 기울기 평평(위 − 둘째 &lt; 0.05)</td>
+<td>사분 4 − 사분 3 = 0.057 · − 사분 2 = 0.065</td>
+<td>틀림(근소) [잼]</td>
+</tr>
+<tr>
+<td>반대</td>
+<td>디 ≥ 10 전체 0.83 ~ 0.86</td>
+<td>0.8376</td>
+<td>맞음 [잼]</td>
+</tr>
+<tr>
+<td>반대</td>
+<td>자리 · 숫자 몫 ≥ 0.6</td>
+<td>0.80</td>
+<td>맞음 [잼]</td>
+</tr>
+<tr>
+<td>반대</td>
+<td>학습 위 사분 ≤ 0.93</td>
+<td>0.9454</td>
+<td>틀림 [잼]</td>
+</tr>
+<tr>
+<td>반대</td>
+<td>사다리 비 [0.845, 0.875] 가운데 0.858</td>
+<td>0.8581</td>
+<td>맞음 [잼]</td>
+</tr>
+<tr>
+<td>반대 「지금 방향이면」</td>
+<td>위 사분 ≥ 0.95 · 하위 사분 ≤ 0.7 · 1,663 ≥ 0.90</td>
+<td>0.887 · 0.813(꼴 안 사분 1 은 0.671) · 0.838</td>
+<td>틀림(꼴 안 하위 사분만 맞음) [잼]</td>
+</tr>
+<tr>
+<td>이론검사</td>
+<td>경계 — 식별 불가 표본 틀림 하한만, 잘 보이는 표본 정밀도는 안 정함</td>
+<td>학습에서도 꼴 안 사분 1 은 0.775 로 못 맞춤(하한과 맞는 모습) · 정밀도는 실험 몫으로 남음</td>
+<td>어긋남 없음 [짐작]</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>[짐작] 반대가 틀린 두 곳(기울기 · 학습 위 사분)은 같은 쪽을 가리킨다. 잘 보일수록 낫고, 학습에서는 잘 보이는 표본을 0.95 까지 맞힌다. 반대 주장의 「망 맞춤 천장 0.90」 은 꼴 안에서 보면 학습 쪽 천장이 아니다. 검증의 0.90 은 맞춤 천장(학습 약 0.95)과 일반화 차(약 0.06)의 합에 가깝다.</li>
+</ul>
+<h2>6. 말할 수 있는 것 · 말할 수 없는 것</h2>
+<ul>
+<li>말할 수 있음 [잼]: 카드 규칙상 기각이다. 가장 잘 보이는 사분도 약 11 % 틀리고, 「남은 틀림은 (거의) 다 약한 보임 몫」 이라는 지지는 어느 층 변형(경계 · 꼴 균형 · 홈 뺌)에서도 안 나온다.</li>
+<li>말할 수 있음 [잼]: 1 단 사다리는 미통과다. 상한 0.9714 판과 1.0 판 둘 다다.</li>
+<li>말할 수 있음 [잼]: 디 ≥ 10 틀림의 80 %는 꼴 · 방향 · 개수가 맞고 자리나 숫자가 문턱(1 화소 · L∞ 0.03)을 조금 넘긴 근소 틀림이다. 17 %는 꼴 헷갈림이다.</li>
+<li>말할 수 없음 [잼]: 「틀림은 낮은 디 층에 안 몰린다」. 꼴 안으로 나누면 가장 약한 보임 사분(25 % 표본)에 틀림의 51 %가 몰린다(0.67 대 나머지 0.89).</li>
+<li>말할 수 없음 [짐작]: 「1 단 다음 손잡이는 망 쪽 숫자 · 자리 정밀도」. 이 실험은 「보임만으로 다 설명된다」 하나를 지웠을 뿐이고, 남은 후보 넷을 가르지 않았다.</li>
+<li>① 망 정밀도(학습에서도 잘 보이는 층 약 5 % 틀림)</li>
+<li>② 일반화 · 데이터 양(잘 보이는 층 검증 − 학습 약 0.06 · tr0443 곡선이 4 만 → 8 만에서도 +0.040)</li>
+<li>③ 입력 해상도(1 화소 문턱 = 128² 1 화소)</li>
+<li>④ 꼴 안 약한 보임(틀림의 약 1/3 이 정체 층 비율을 넘는 몫 — 사분 1 틀림 138 − 420 × 0.106 ≈ 93 / 270)</li>
+<li>굳이 한 줄로 쓰면 이렇다: 「잘 보이는 표본에서도 1 ~ 2 화소 근소 틀림이 약 10 % 남는다. 손잡이 후보는 정밀도 · 데이터 · 해상도 · 보임이고, 이 결과는 보임 하나만으로는 안 된다는 것만 말한다.」</li>
+<li>[짐작] 넷을 가를 싼 셈을 적는다(검토 제안 · 학습 없음).</li>
+<li>같은 출력에서 숫자 바닥 · 자리 문턱을 2 화소로 넓힌 점수를 낸다(근소 틀림 몫). 숫자만 41/108 이 이미 풀린다.</li>
+<li>꼴 안 사분을 층으로 써서 검증 · 학습 정체 높이를 비교한다(일반화 몫). 위 표에서 0.894 대 0.952.</li>
+<li>tr0443 4 만 · 8 만 출력에서 같은 꼴 안 사분 점수를 비교한다. 정체 층이 데이터로 오르는지, 사분 1 이 오르는지를 본다.</li>
+</ul></main></body></html>
